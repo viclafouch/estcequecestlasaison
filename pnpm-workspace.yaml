@@ -14,5 +14,11 @@ minimumReleaseAge: 1440
 blockExoticSubdeps: true
 strictDepBuilds: true
 
+allowBuilds:
+  '@sentry/cli': false
+  esbuild: true
+  protobufjs: false
+  sharp: true
+
 minimumReleaseAgeExclude:
   - '@viclafouch/*'
