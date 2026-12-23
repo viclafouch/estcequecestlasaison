@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 ## Produit
 
@@ -18,7 +18,7 @@ apps/mobile/   → Expo
 packages/shared/ → Données + Types + Helpers
 ```
 
-Chaque app a son propre `CLAUDE.md`.
+Chaque app a son propre `AGENTS.md`.
 
 ---
 

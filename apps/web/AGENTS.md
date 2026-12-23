@@ -1,4 +1,4 @@
-# CLAUDE.md — Web
+# AGENTS.md — Web
 
 ## Stack
 

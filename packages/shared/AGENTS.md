@@ -1,4 +1,4 @@
-# CLAUDE.md - Shared Package
+# AGENTS.md - Shared Package
 
 Package partagé entre le web et le mobile.
 
