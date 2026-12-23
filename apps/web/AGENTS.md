@@ -41,19 +41,8 @@ JAMAIS importer `@estcequecestlasaison/shared` statiquement dans les server func
 
 ---
 
-## Agents
-
-| Agent               | Quand                           |
-| ------------------- | ------------------------------- |
-| `react-performance` | Après implémentation composants |
-| `tailwind-audit`    | Après modification styles       |
-
----
-
 ## Skills
 
-| Skill                          | Usage                           |
-| ------------------------------ | ------------------------------- |
-| `/frontend-design`             | Interfaces haute qualité        |
-| `/vercel-react-best-practices` | Performance React/Next patterns |
-| `/react-useeffect`             | Audit hooks                     |
+| Skill              | Usage                    |
+| ------------------ | ------------------------ |
+| `/frontend-design` | Interfaces haute qualité |

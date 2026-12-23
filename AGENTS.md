@@ -66,27 +66,12 @@ npx eas-cli submit --platform ios --latest               # Soumettre à l'App St
 
 ---
 
-## Agents
-
-| Agent               | Quand l'utiliser             |
-| ------------------- | ---------------------------- |
-| `code-refactoring`  | **Après chaque tâche**       |
-| `Explore`           | Recherche dans le codebase   |
-| `Plan`              | Planifier une tâche complexe |
-| `react-performance` | Après implémentation React   |
-| `tailwind-audit`    | Après modification styles    |
-| `dead-code`         | Nettoyage périodique         |
-
----
-
 ## Skills
 
-| Skill                          | Scope     |
-| ------------------------------ | --------- |
-| `/frontend-design`             | Web       |
-| `/react-useeffect`             | Universel |
-| `/vercel-react-best-practices` | Web       |
-| `/react-native-best-practices` | Mobile    |
+| Skill                          | Scope  |
+| ------------------------------ | ------ |
+| `/frontend-design`             | Web    |
+| `/react-native-best-practices` | Mobile |
 
 ---
 
@@ -101,4 +86,4 @@ npx eas-cli submit --platform ios --latest               # Soumettre à l'App St
 
 1. `pnpm lint:fix`
 2. Mettre à jour le plan : cocher `[x]` les items terminés
-3. Lancer `code-refactoring` si code significatif
+3. Lancer `/simplify` si code significatif

@@ -58,20 +58,11 @@ Pas de server functions. Données dans le binary, 100% offline.
 
 ---
 
-## Agents
-
-| Agent               | Quand                           |
-| ------------------- | ------------------------------- |
-| `react-performance` | Après implémentation composants |
-
----
-
 ## Skills
 
 | Skill                          | Usage          |
 | ------------------------------ | -------------- |
 | `/react-native-best-practices` | Performance RN |
-| `/react-useeffect`             | Audit hooks    |
 
 ---
 
