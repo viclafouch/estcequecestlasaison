@@ -11,7 +11,7 @@
     "export": "EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1 EXPO_UNSTABLE_TREE_SHAKING=1 expo export",
     "web": "expo start --web",
     "lint": "tsc && oxlint",
-    "lint:fix": "tsc && oxlint --fix"
+    "lint:fix": "oxlint --fix"
   },
   "dependencies": {
     "@estcequecestlasaison/shared": "workspace:*",

@@ -1,15 +1,13 @@
-import type { Variants } from 'motion/react'
-import { motion, useReducedMotion } from 'motion/react'
-import type {
-  Month,
-  Produce,
-  ProduceSection
-} from '@estcequecestlasaison/shared'
+import { type Variants, motion, useReducedMotion } from 'motion/react'
 import {
+  type Month,
+  type Produce,
+  type ProduceSection,
   getDefaultProduceBadge,
   getProduceBadge
 } from '@estcequecestlasaison/shared'
 import { Link } from '@tanstack/react-router'
+import { STANDARD_EASING } from '@/constants/animation'
 import { ProduceImage } from './produce-image'
 
 type ProduceCardProps = {
@@ -21,7 +19,7 @@ type ProduceCardProps = {
 
 const HOVER_TRANSITION = {
   duration: 0.3,
-  ease: [0.4, 0, 0.2, 1]
+  ease: STANDARD_EASING
 } as const
 
 const IMAGE_VARIANTS = {

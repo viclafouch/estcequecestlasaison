@@ -1,7 +1,4 @@
-import { access, readFile } from 'node:fs/promises'
-import type { Produce } from '../packages/shared/src/types'
-
-const PRODUCE_JSON_PATH = './packages/shared/src/data/produce.json'
+import { access } from 'node:fs/promises'
 
 export async function matchIsExistingFile(path: string) {
   try {
@@ -11,10 +8,4 @@ export async function matchIsExistingFile(path: string) {
   } catch {
     return false
   }
-}
-
-export async function loadProduceData() {
-  const raw = await readFile(PRODUCE_JSON_PATH, 'utf8')
-
-  return JSON.parse(raw) as Produce[]
 }

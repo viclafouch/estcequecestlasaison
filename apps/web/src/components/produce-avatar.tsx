@@ -1,6 +1,6 @@
-import { getProduceImageSrc } from '../helpers/produce-image'
+import { getProduceImageSrc } from '@/utils/produce-image'
 
-type ProduceAvatarParams = {
+type ProduceAvatarProps = {
   slug: string
   name: string
   className?: string
@@ -10,7 +10,7 @@ export const ProduceAvatar = ({
   slug,
   name,
   className
-}: ProduceAvatarParams) => {
+}: ProduceAvatarProps) => {
   return (
     <img
       src={getProduceImageSrc(slug)}

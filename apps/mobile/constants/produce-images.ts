@@ -1,96 +1,185 @@
-import type { ImageSourcePropType } from 'react-native'
+import abricot from '@/assets/produce/abricot.webp'
+import ail from '@/assets/produce/ail.webp'
+import amande from '@/assets/produce/amande.webp'
+import artichaut from '@/assets/produce/artichaut.webp'
+import asperge from '@/assets/produce/asperge.webp'
+import aubergine from '@/assets/produce/aubergine.webp'
+import banane from '@/assets/produce/banane.webp'
+import betterave from '@/assets/produce/betterave.webp'
+import blette from '@/assets/produce/blette.webp'
+import brocoli from '@/assets/produce/brocoli.webp'
+import butternut from '@/assets/produce/butternut.webp'
+import carotte from '@/assets/produce/carotte.webp'
+import cassis from '@/assets/produce/cassis.webp'
+import celeriBranche from '@/assets/produce/celeri-branche.webp'
+import celeriRave from '@/assets/produce/celeri-rave.webp'
+import cerise from '@/assets/produce/cerise.webp'
+import champignonDeParis from '@/assets/produce/champignon-de-paris.webp'
+import chataigne from '@/assets/produce/chataigne.webp'
+import chouChinois from '@/assets/produce/chou-chinois.webp'
+import chouDeBruxelles from '@/assets/produce/chou-de-bruxelles.webp'
+import chouFleur from '@/assets/produce/chou-fleur.webp'
+import chouKale from '@/assets/produce/chou-kale.webp'
+import chouRave from '@/assets/produce/chou-rave.webp'
+import chouRouge from '@/assets/produce/chou-rouge.webp'
+import chouVert from '@/assets/produce/chou-vert.webp'
+import citron from '@/assets/produce/citron.webp'
+import clementine from '@/assets/produce/clementine.webp'
+import coing from '@/assets/produce/coing.webp'
+import concombre from '@/assets/produce/concombre.webp'
+import courgeSpaghetti from '@/assets/produce/courge-spaghetti.webp'
+import courgette from '@/assets/produce/courgette.webp'
+import cresson from '@/assets/produce/cresson.webp'
+import crosne from '@/assets/produce/crosne.webp'
+import echalote from '@/assets/produce/echalote.webp'
+import endive from '@/assets/produce/endive.webp'
+import epinard from '@/assets/produce/epinard.webp'
+import fenouil from '@/assets/produce/fenouil.webp'
+import feve from '@/assets/produce/feve.webp'
+import figue from '@/assets/produce/figue.webp'
+import fraise from '@/assets/produce/fraise.webp'
+import framboise from '@/assets/produce/framboise.webp'
+import fruitDeLaPassion from '@/assets/produce/fruit-de-la-passion.webp'
+import grenade from '@/assets/produce/grenade.webp'
+import groseille from '@/assets/produce/groseille.webp'
+import haricotVert from '@/assets/produce/haricot-vert.webp'
+import kaki from '@/assets/produce/kaki.webp'
+import kiwi from '@/assets/produce/kiwi.webp'
+import mache from '@/assets/produce/mache.webp'
+import mais from '@/assets/produce/mais.webp'
+import mandarine from '@/assets/produce/mandarine.webp'
+import melon from '@/assets/produce/melon.webp'
+import mirabelle from '@/assets/produce/mirabelle.webp'
+import mure from '@/assets/produce/mure.webp'
+import myrtille from '@/assets/produce/myrtille.webp'
+import navet from '@/assets/produce/navet.webp'
+import nectarine from '@/assets/produce/nectarine.webp'
+import noisette from '@/assets/produce/noisette.webp'
+import noix from '@/assets/produce/noix.webp'
+import oignon from '@/assets/produce/oignon.webp'
+import olive from '@/assets/produce/olive.webp'
+import orange from '@/assets/produce/orange.webp'
+import pamplemousse from '@/assets/produce/pamplemousse.webp'
+import panais from '@/assets/produce/panais.webp'
+import pasteque from '@/assets/produce/pasteque.webp'
+import patateDouce from '@/assets/produce/patate-douce.webp'
+import peche from '@/assets/produce/peche.webp'
+import petitPois from '@/assets/produce/petit-pois.webp'
+import poire from '@/assets/produce/poire.webp'
+import poireau from '@/assets/produce/poireau.webp'
+import poivron from '@/assets/produce/poivron.webp'
+import pomelo from '@/assets/produce/pomelo.webp'
+import pommeDeTerre from '@/assets/produce/pomme-de-terre.webp'
+import pomme from '@/assets/produce/pomme.webp'
+import potimarron from '@/assets/produce/potimarron.webp'
+import potiron from '@/assets/produce/potiron.webp'
+import prune from '@/assets/produce/prune.webp'
+import radisNoir from '@/assets/produce/radis-noir.webp'
+import radis from '@/assets/produce/radis.webp'
+import raisin from '@/assets/produce/raisin.webp'
+import rhubarbe from '@/assets/produce/rhubarbe.webp'
+import roquette from '@/assets/produce/roquette.webp'
+import rutabaga from '@/assets/produce/rutabaga.webp'
+import salade from '@/assets/produce/salade.webp'
+import salsifis from '@/assets/produce/salsifis.webp'
+import tomate from '@/assets/produce/tomate.webp'
+import topinambour from '@/assets/produce/topinambour.webp'
 
 const PRODUCE_IMAGE_MAP = {
-  abricot: require('../assets/produce/abricot.webp'),
-  ail: require('../assets/produce/ail.webp'),
-  amande: require('../assets/produce/amande.webp'),
-  artichaut: require('../assets/produce/artichaut.webp'),
-  asperge: require('../assets/produce/asperge.webp'),
-  aubergine: require('../assets/produce/aubergine.webp'),
-  banane: require('../assets/produce/banane.webp'),
-  betterave: require('../assets/produce/betterave.webp'),
-  blette: require('../assets/produce/blette.webp'),
-  brocoli: require('../assets/produce/brocoli.webp'),
-  butternut: require('../assets/produce/butternut.webp'),
-  carotte: require('../assets/produce/carotte.webp'),
-  cassis: require('../assets/produce/cassis.webp'),
-  'celeri-branche': require('../assets/produce/celeri-branche.webp'),
-  'celeri-rave': require('../assets/produce/celeri-rave.webp'),
-  cerise: require('../assets/produce/cerise.webp'),
-  'champignon-de-paris': require('../assets/produce/champignon-de-paris.webp'),
-  chataigne: require('../assets/produce/chataigne.webp'),
-  'chou-chinois': require('../assets/produce/chou-chinois.webp'),
-  'chou-de-bruxelles': require('../assets/produce/chou-de-bruxelles.webp'),
-  'chou-fleur': require('../assets/produce/chou-fleur.webp'),
-  'chou-kale': require('../assets/produce/chou-kale.webp'),
-  'chou-rave': require('../assets/produce/chou-rave.webp'),
-  'chou-rouge': require('../assets/produce/chou-rouge.webp'),
-  'chou-vert': require('../assets/produce/chou-vert.webp'),
-  citron: require('../assets/produce/citron.webp'),
-  clementine: require('../assets/produce/clementine.webp'),
-  coing: require('../assets/produce/coing.webp'),
-  concombre: require('../assets/produce/concombre.webp'),
-  'courge-spaghetti': require('../assets/produce/courge-spaghetti.webp'),
-  courgette: require('../assets/produce/courgette.webp'),
-  cresson: require('../assets/produce/cresson.webp'),
-  crosne: require('../assets/produce/crosne.webp'),
-  echalote: require('../assets/produce/echalote.webp'),
-  endive: require('../assets/produce/endive.webp'),
-  epinard: require('../assets/produce/epinard.webp'),
-  fenouil: require('../assets/produce/fenouil.webp'),
-  feve: require('../assets/produce/feve.webp'),
-  figue: require('../assets/produce/figue.webp'),
-  fraise: require('../assets/produce/fraise.webp'),
-  framboise: require('../assets/produce/framboise.webp'),
-  'fruit-de-la-passion': require('../assets/produce/fruit-de-la-passion.webp'),
-  grenade: require('../assets/produce/grenade.webp'),
-  groseille: require('../assets/produce/groseille.webp'),
-  'haricot-vert': require('../assets/produce/haricot-vert.webp'),
-  kaki: require('../assets/produce/kaki.webp'),
-  kiwi: require('../assets/produce/kiwi.webp'),
-  mache: require('../assets/produce/mache.webp'),
-  mais: require('../assets/produce/mais.webp'),
-  mandarine: require('../assets/produce/mandarine.webp'),
-  melon: require('../assets/produce/melon.webp'),
-  mirabelle: require('../assets/produce/mirabelle.webp'),
-  mure: require('../assets/produce/mure.webp'),
-  myrtille: require('../assets/produce/myrtille.webp'),
-  navet: require('../assets/produce/navet.webp'),
-  nectarine: require('../assets/produce/nectarine.webp'),
-  noisette: require('../assets/produce/noisette.webp'),
-  noix: require('../assets/produce/noix.webp'),
-  oignon: require('../assets/produce/oignon.webp'),
-  olive: require('../assets/produce/olive.webp'),
-  orange: require('../assets/produce/orange.webp'),
-  pamplemousse: require('../assets/produce/pamplemousse.webp'),
-  panais: require('../assets/produce/panais.webp'),
-  pasteque: require('../assets/produce/pasteque.webp'),
-  'patate-douce': require('../assets/produce/patate-douce.webp'),
-  peche: require('../assets/produce/peche.webp'),
-  'petit-pois': require('../assets/produce/petit-pois.webp'),
-  poire: require('../assets/produce/poire.webp'),
-  poireau: require('../assets/produce/poireau.webp'),
-  poivron: require('../assets/produce/poivron.webp'),
-  pomelo: require('../assets/produce/pomelo.webp'),
-  pomme: require('../assets/produce/pomme.webp'),
-  'pomme-de-terre': require('../assets/produce/pomme-de-terre.webp'),
-  potimarron: require('../assets/produce/potimarron.webp'),
-  potiron: require('../assets/produce/potiron.webp'),
-  prune: require('../assets/produce/prune.webp'),
-  radis: require('../assets/produce/radis.webp'),
-  'radis-noir': require('../assets/produce/radis-noir.webp'),
-  raisin: require('../assets/produce/raisin.webp'),
-  rhubarbe: require('../assets/produce/rhubarbe.webp'),
-  roquette: require('../assets/produce/roquette.webp'),
-  rutabaga: require('../assets/produce/rutabaga.webp'),
-  salade: require('../assets/produce/salade.webp'),
-  salsifis: require('../assets/produce/salsifis.webp'),
-  tomate: require('../assets/produce/tomate.webp'),
-  topinambour: require('../assets/produce/topinambour.webp')
-} as const satisfies Record<string, ImageSourcePropType>
+  abricot,
+  ail,
+  amande,
+  artichaut,
+  asperge,
+  aubergine,
+  banane,
+  betterave,
+  blette,
+  brocoli,
+  butternut,
+  carotte,
+  cassis,
+  'celeri-branche': celeriBranche,
+  'celeri-rave': celeriRave,
+  cerise,
+  'champignon-de-paris': champignonDeParis,
+  chataigne,
+  'chou-chinois': chouChinois,
+  'chou-de-bruxelles': chouDeBruxelles,
+  'chou-fleur': chouFleur,
+  'chou-kale': chouKale,
+  'chou-rave': chouRave,
+  'chou-rouge': chouRouge,
+  'chou-vert': chouVert,
+  citron,
+  clementine,
+  coing,
+  concombre,
+  'courge-spaghetti': courgeSpaghetti,
+  courgette,
+  cresson,
+  crosne,
+  echalote,
+  endive,
+  epinard,
+  fenouil,
+  feve,
+  figue,
+  fraise,
+  framboise,
+  'fruit-de-la-passion': fruitDeLaPassion,
+  grenade,
+  groseille,
+  'haricot-vert': haricotVert,
+  kaki,
+  kiwi,
+  mache,
+  mais,
+  mandarine,
+  melon,
+  mirabelle,
+  mure,
+  myrtille,
+  navet,
+  nectarine,
+  noisette,
+  noix,
+  oignon,
+  olive,
+  orange,
+  pamplemousse,
+  panais,
+  pasteque,
+  'patate-douce': patateDouce,
+  peche,
+  'petit-pois': petitPois,
+  poire,
+  poireau,
+  poivron,
+  pomelo,
+  pomme,
+  'pomme-de-terre': pommeDeTerre,
+  potimarron,
+  potiron,
+  prune,
+  radis,
+  'radis-noir': radisNoir,
+  raisin,
+  rhubarbe,
+  roquette,
+  rutabaga,
+  salade,
+  salsifis,
+  tomate,
+  topinambour
+} as const satisfies Record<string, number>
 
-export type ProduceImageSlug = keyof typeof PRODUCE_IMAGE_MAP
+type ProduceImageSlug = keyof typeof PRODUCE_IMAGE_MAP
 
-export function getProduceImage(slug: ProduceImageSlug): ImageSourcePropType {
-  return PRODUCE_IMAGE_MAP[slug]
+function matchIsProduceImageSlug(slug: string): slug is ProduceImageSlug {
+  return Object.hasOwn(PRODUCE_IMAGE_MAP, slug)
+}
+
+export function getProduceImage(slug: string) {
+  return matchIsProduceImageSlug(slug) ? PRODUCE_IMAGE_MAP[slug] : undefined
 }

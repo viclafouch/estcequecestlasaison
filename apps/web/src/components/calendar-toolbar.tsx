@@ -1,10 +1,9 @@
 import React from 'react'
 import { ArrowUpDown, Search, X } from 'lucide-react'
-import type { Month } from '@estcequecestlasaison/shared'
-import { getMonthName } from '@estcequecestlasaison/shared'
+import { type Month, getMonthName } from '@estcequecestlasaison/shared'
 import { SORT_OPTIONS, type SortOption } from './calendar-table-helpers'
 
-type CalendarToolbarParams = {
+type CalendarToolbarProps = {
   globalFilter: string
   sortOption: SortOption
   selectedMonth: Month | null
@@ -20,7 +19,7 @@ export const CalendarToolbar = ({
   onSearchChange,
   onSortChange,
   onClearSelectedMonth
-}: CalendarToolbarParams) => {
+}: CalendarToolbarProps) => {
   return (
     <div className="mb-4 flex flex-col gap-3 md:mb-6 md:flex-row print:hidden">
       <div className="relative md:flex-1">
@@ -28,12 +27,17 @@ export const CalendarToolbar = ({
           className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-gray-400"
           aria-hidden="true"
         />
-        <label htmlFor="calendar-search" className="sr-only">
+        <label
+          id="calendar-search-label"
+          htmlFor="calendar-search"
+          className="sr-only"
+        >
           Rechercher un produit
         </label>
         <input
           id="calendar-search"
           type="search"
+          aria-labelledby="calendar-search-label"
           placeholder="Rechercher un produit..."
           value={globalFilter}
           onChange={onSearchChange}

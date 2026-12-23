@@ -1,5 +1,4 @@
-import type { LucideIcon } from 'lucide-react'
-import { CalendarDays, CircleHelp } from 'lucide-react'
+import { type LucideIcon, CalendarDays, CircleHelp } from 'lucide-react'
 import type { LinkOptions } from '@tanstack/react-router'
 
 type NavLink = LinkOptions & {

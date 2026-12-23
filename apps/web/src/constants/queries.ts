@@ -5,7 +5,7 @@ import {
   getGroupedProduceData,
   getMonthStatsData,
   getSearchSuggestions
-} from '@/server/produce'
+} from '@/server/produce.functions'
 
 type GroupedProduceParams = {
   searchQuery: string

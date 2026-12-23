@@ -21,7 +21,6 @@ export const GlassSheetBackground = ({ style }: GlassSheetBackgroundProps) => {
 }
 
 const styles = StyleSheet.create({
-  // BlurView/GlassView need overflow hidden + borderRadius for proper clipping
   glass: {
     borderTopLeftRadius: BORDER_RADIUS,
     borderTopRightRadius: BORDER_RADIUS,

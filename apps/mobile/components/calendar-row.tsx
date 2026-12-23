@@ -9,7 +9,6 @@ import {
   type SeasonStatus
 } from '@estcequecestlasaison/shared'
 import { ProduceAvatar } from '@/components/produce-avatar'
-import type { ProduceImageSlug } from '@/constants/produce-images'
 import { SEASON_DOT_STYLES } from '@/constants/season'
 
 type CalendarRowProps = {
@@ -32,11 +31,7 @@ export const CalendarRow = React.memo(
           accessibilityRole="link"
           accessibilityLabel={name}
         >
-          <ProduceAvatar
-            slug={slug as ProduceImageSlug}
-            name={name}
-            size="sm"
-          />
+          <ProduceAvatar slug={slug} name={name} size="sm" />
           <Text
             className="flex-1 text-sm font-medium text-black"
             numberOfLines={1}

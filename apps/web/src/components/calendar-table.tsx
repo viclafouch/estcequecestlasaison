@@ -1,7 +1,7 @@
 import React from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import type { Month, SeasonStatus } from '@estcequecestlasaison/shared'
 import {
+  type Month,
   getMonthName,
   SEASON_STATUS_LABELS
 } from '@estcequecestlasaison/shared'
@@ -12,12 +12,13 @@ import {
   useReactTable
 } from '@tanstack/react-table'
 import { INSTANT_TRANSITION } from '@/constants/animation'
+import type { CalendarItem } from '@/types/calendar'
 import { PrintLegend, SeasonLegend } from './calendar-legend'
 import {
   buildColumns,
-  type CalendarColumnMeta,
-  type CalendarItem,
+  getSeasonType,
   globalFilterFn,
+  SORT_OPTIONS,
   type SortOption,
   sortProduceList,
   SPRING_TRANSITION,
@@ -25,6 +26,8 @@ import {
   TOTAL_COLUMNS
 } from './calendar-table-helpers'
 import { CalendarToolbar } from './calendar-toolbar'
+
+const MONTH_LIFT_PX = 2
 
 type CalendarTableProps = {
   produceList: CalendarItem[]
@@ -78,7 +81,13 @@ export const CalendarTable = ({
   }
 
   const handleSortChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    setSortOption(event.target.value as SortOption)
+    const selectedOption = SORT_OPTIONS.find((option) => {
+      return option.value === event.target.value
+    })
+
+    if (selectedOption) {
+      setSortOption(selectedOption.value)
+    }
   }
 
   const handleClearSelectedMonth = () => {
@@ -107,10 +116,10 @@ export const CalendarTable = ({
           : `${rows.length} produits affichés sur ${produceList.length}`}
       </span>
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white print:overflow-visible print:rounded-none print:border-none">
-        <div
+        <section
           className="overflow-auto max-h-[calc(100vh-13rem)] md:max-h-[calc(100vh-11rem)] print:overflow-visible print:max-h-none"
-          tabIndex={0} // oxlint-disable-line jsx-a11y/no-noninteractive-tabindex
-          role="region"
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the keyboard scrolls the region only once it takes the focus
+          tabIndex={0}
           aria-label="Tableau du calendrier, défilable horizontalement"
         >
           <table
@@ -123,7 +132,9 @@ export const CalendarTable = ({
                 return (
                   <tr key={headerGroup.id}>
                     {headerGroup.headers.map((header) => {
-                      if (header.column.id === 'name') {
+                      const month = header.column.columnDef.meta?.month
+
+                      if (month === undefined) {
                         return (
                           <th
                             key={header.id}
@@ -138,10 +149,8 @@ export const CalendarTable = ({
                         )
                       }
 
-                      const meta = header.column.columnDef
-                        .meta as CalendarColumnMeta
-                      const isCurrentMonth = meta.month === currentMonth
-                      const isSelectedMonth = meta.month === selectedMonth
+                      const isCurrentMonth = month === currentMonth
+                      const isSelectedMonth = month === selectedMonth
                       const isHighlightedAsCurrent =
                         isCurrentMonth && !hasSelectedMonth
                       const shouldShowIndicator =
@@ -158,17 +167,21 @@ export const CalendarTable = ({
                           <button
                             type="button"
                             onClick={() => {
-                              handleMonthToggle(meta.month)
+                              handleMonthToggle(month)
                             }}
                             aria-pressed={isSelectedMonth}
-                            aria-label={`Filtrer par ${getMonthName(meta.month)}`}
+                            aria-label={`Filtrer par ${getMonthName(month)}`}
                             className="focus-ring inline-flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm"
                           >
                             <motion.span
                               animate={
                                 isReducedMotion
                                   ? undefined
-                                  : { y: shouldShowIndicator ? -2 : 0 }
+                                  : {
+                                      y: shouldShowIndicator
+                                        ? -MONTH_LIFT_PX
+                                        : 0
+                                    }
                               }
                               transition={
                                 isReducedMotion
@@ -210,7 +223,9 @@ export const CalendarTable = ({
                     className="group border-t border-gray-100 transition-colors hover:bg-gray-50"
                   >
                     {row.getVisibleCells().map((cell) => {
-                      if (cell.column.id === 'name') {
+                      const month = cell.column.columnDef.meta?.month
+
+                      if (month === undefined) {
                         return (
                           <th
                             key={cell.id}
@@ -225,11 +240,12 @@ export const CalendarTable = ({
                         )
                       }
 
-                      const meta = cell.column.columnDef
-                        .meta as CalendarColumnMeta
-                      const seasonType = cell.getValue() as SeasonStatus
-                      const isCurrentMonth = meta.month === currentMonth
-                      const isSelectedMonth = meta.month === selectedMonth
+                      const seasonType = getSeasonType(
+                        row.original.seasons,
+                        month
+                      )
+                      const isCurrentMonth = month === currentMonth
+                      const isSelectedMonth = month === selectedMonth
                       const isHighlightedAsCurrent =
                         isCurrentMonth && !hasSelectedMonth
 
@@ -264,7 +280,7 @@ export const CalendarTable = ({
               ) : null}
             </tbody>
           </table>
-        </div>
+        </section>
         <div className="sticky bottom-0 flex items-center justify-between gap-4 border-t border-gray-200 bg-white px-4 py-3 rounded-b-xl print:static print:rounded-none print:border-none">
           <SeasonLegend />
           {isFiltered ? (

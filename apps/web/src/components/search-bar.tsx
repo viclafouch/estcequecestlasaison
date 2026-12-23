@@ -1,6 +1,5 @@
 import { X } from 'lucide-react'
-import type { Month } from '@estcequecestlasaison/shared'
-import { getMonthName } from '@estcequecestlasaison/shared'
+import { type Month, getMonthName } from '@estcequecestlasaison/shared'
 import { ProduceIcon } from './icons'
 import { IconButton } from './ui/icon-button'
 

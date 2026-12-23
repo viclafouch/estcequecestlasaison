@@ -1,7 +1,7 @@
 import React from 'react'
 import { z } from 'zod'
-import type { ProduceType } from '@estcequecestlasaison/shared'
 import {
+  type ProduceType,
   getCurrentMonth,
   getMonthName,
   getNextMonth
@@ -33,13 +33,14 @@ const Home = () => {
     ProduceType | 'all'
   >('all')
   const [searchQuery, setSearchQuery] = React.useState(q ?? '')
+  // oxlint-disable-next-line react/hook-use-state -- the state freezes the month of the first render, nothing ever sets it
   const [currentMonth] = React.useState(getCurrentMonth)
   const [selectedMonth, setSelectedMonth] = React.useState(getCurrentMonth)
   const [isDrawerOpen, setIsDrawerOpen] = React.useState(false)
 
   const [debouncedSearch] = useDebouncedValue(searchQuery, { wait: 200 })
 
-  const lastCommittedMonth = React.useRef(selectedMonth)
+  const [lastLoadedMonth, setLastLoadedMonth] = React.useState(selectedMonth)
 
   const groupedProduceQuery = useQuery({
     ...groupedProduceOptions({
@@ -50,12 +51,15 @@ const Home = () => {
     placeholderData: keepPreviousData
   })
 
-  if (!groupedProduceQuery.isPlaceholderData) {
-    lastCommittedMonth.current = selectedMonth
+  if (
+    !groupedProduceQuery.isPlaceholderData &&
+    lastLoadedMonth !== selectedMonth
+  ) {
+    setLastLoadedMonth(selectedMonth)
   }
 
   const displayMonth = groupedProduceQuery.isPlaceholderData
-    ? lastCommittedMonth.current
+    ? lastLoadedMonth
     : selectedMonth
 
   const monthStatsQuery = useQuery({
@@ -68,18 +72,20 @@ const Home = () => {
   const currentMonthName = getMonthName(displayMonth)
   const nextMonthName = getMonthName(nextMonth)
   const categoryLabel = CATEGORY_SUBTITLE_LABELS[activeCategory]
-  const hasMonthVowelStart = /^[aeiouàâéèêëïîôùûü]/i.test(currentMonthName)
+  const hasMonthVowelStart = /^[aeiouàâéèêëïîôùûü]/iu.test(currentMonthName)
   const seasonTitle = `En pleine saison d${hasMonthVowelStart ? "'" : 'e '}${currentMonthName}`
 
   const handleOpenDrawer = () => {
     setIsDrawerOpen(true)
   }
 
-  const hasInSeason = (groupedProduceQuery.data?.inSeason.length ?? 0) > 0
-  const hasOffSeason = (groupedProduceQuery.data?.offSeason.length ?? 0) > 0
-  const hasComingNextMonth =
-    isCurrentMonth &&
-    (groupedProduceQuery.data?.comingNextMonth.length ?? 0) > 0
+  const inSeason = groupedProduceQuery.data?.inSeason ?? []
+  const comingNextMonth = groupedProduceQuery.data?.comingNextMonth ?? []
+  const offSeason = groupedProduceQuery.data?.offSeason ?? []
+
+  const hasInSeason = inSeason.length > 0
+  const hasOffSeason = offSeason.length > 0
+  const hasComingNextMonth = isCurrentMonth && comingNextMonth.length > 0
 
   const hasResults = hasInSeason || hasComingNextMonth || hasOffSeason
 
@@ -114,7 +120,7 @@ const Home = () => {
               <ProduceCarousel
                 title={seasonTitle}
                 subtitle={`${categoryLabel} disponibles en ${currentMonthName}`}
-                produceList={groupedProduceQuery.data!.inSeason}
+                produceList={inSeason}
                 month={displayMonth}
                 section="in-season"
                 priority
@@ -125,7 +131,7 @@ const Home = () => {
               <ProduceCarousel
                 title={`Nouveautés en ${nextMonthName}`}
                 subtitle="Bientôt de saison, à découvrir le mois prochain"
-                produceList={groupedProduceQuery.data!.comingNextMonth}
+                produceList={comingNextMonth}
                 month={nextMonth}
                 section="coming-next-month"
               />
@@ -134,7 +140,7 @@ const Home = () => {
               <ProduceCarousel
                 title="Hors saison"
                 subtitle="Pas disponibles en ce moment"
-                produceList={groupedProduceQuery.data!.offSeason}
+                produceList={offSeason}
                 month={displayMonth}
                 section="off-season"
               />
@@ -142,6 +148,7 @@ const Home = () => {
           </>
         ) : (
           <div
+            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an `output` only takes phrasing content, this status holds two paragraphs
             role="status"
             className="flex flex-col items-center gap-2 py-20 text-center"
           >
@@ -174,14 +181,15 @@ export const Route = createFileRoute('/')({
     const month = getCurrentMonth()
 
     await Promise.all([
-      queryClient.ensureQueryData(
-        groupedProduceOptions({
+      queryClient.query({
+        ...groupedProduceOptions({
           searchQuery: q ?? '',
           category: 'all',
           month
-        })
-      ),
-      queryClient.ensureQueryData(monthStatsOptions(month))
+        }),
+        staleTime: 'static'
+      }),
+      queryClient.query({ ...monthStatsOptions(month), staleTime: 'static' })
     ])
   },
   head: () => {

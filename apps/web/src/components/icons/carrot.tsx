@@ -1,6 +1,8 @@
 import type { IconProps } from './types'
 
-export const IconCarrot = ({ className }: IconProps) => {
+type IconCarrotProps = IconProps
+
+export const IconCarrot = ({ className }: IconCarrotProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

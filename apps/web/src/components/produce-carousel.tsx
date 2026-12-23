@@ -5,7 +5,7 @@ import type {
   Produce,
   ProduceSection
 } from '@estcequecestlasaison/shared'
-import { useCarouselScroll } from '../hooks/use-carousel-scroll'
+import { useCarouselScroll } from '@/hooks/use-carousel-scroll'
 import { ProduceCard } from './produce-card'
 import { CountingNumber } from './ui/counting-number'
 import { IconButton } from './ui/icon-button'
@@ -15,10 +15,10 @@ const PRIORITY_COUNT = 4
 
 type ProduceCarouselProps = {
   title: string
-  subtitle?: string
   produceList: Produce[]
   month: Month
   section: ProduceSection
+  subtitle?: string
   variant?: 'default' | 'muted'
   priority?: boolean
   hero?: boolean
@@ -44,6 +44,7 @@ export const ProduceCarousel = ({
 
   React.useEffect(() => {
     scrollContainerRef.current?.scrollTo({ left: 0, behavior: 'instant' })
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- a new list brings the carousel back to its start
   }, [produceList, scrollContainerRef])
 
   const countLabel = produceList.length === 1 ? 'produit' : 'produits'
@@ -96,11 +97,11 @@ export const ProduceCarousel = ({
         ) : null}
       </div>
       <div className="-mx-6 overflow-x-clip">
-        <div
+        <section
           ref={scrollContainerRef}
-          role="region"
           aria-label={`${title}, défilable horizontalement`}
-          tabIndex={0} // oxlint-disable-line jsx-a11y/no-noninteractive-tabindex
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the keyboard scrolls the region only once it takes the focus
+          tabIndex={0}
           className="focus-ring scrollbar-hide flex snap-x snap-mandatory gap-2 overflow-x-auto scroll-px-6 px-6 sm:gap-3"
         >
           {produceList.map((produce, index) => {
@@ -121,7 +122,7 @@ export const ProduceCarousel = ({
               </div>
             )
           })}
-        </div>
+        </section>
       </div>
     </section>
   )

@@ -67,12 +67,12 @@ export const CalendarPageContent = ({
       </main>
       <script
         type="application/ld+json"
-        // oxlint-disable-next-line react/no-danger
+        // oxlint-disable-next-line react/no-danger -- the JSON-LD is serialized from our own data, and React has no other way to fill a script
         dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
       />
       <script
         type="application/ld+json"
-        // oxlint-disable-next-line react/no-danger
+        // oxlint-disable-next-line react/no-danger -- the JSON-LD is serialized from our own data, and React has no other way to fill a script
         dangerouslySetInnerHTML={{ __html: itemListJsonLd }}
       />
     </>

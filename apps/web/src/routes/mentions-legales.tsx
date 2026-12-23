@@ -51,8 +51,8 @@ const MentionsLegalesPage = () => {
           Directeur de la publication
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-gray-700">
-          <strong>Victor de la Fouchardière</strong>, en qualité d'éditeur du
-          site.
+          <strong>Victor de la Fouchardière</strong>, en qualité d&apos;éditeur
+          du site.
         </p>
         <h2 className="mt-8 text-xl font-semibold text-gray-900">Hébergeur</h2>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-gray-700">
@@ -94,10 +94,10 @@ const MentionsLegalesPage = () => {
           Propriété intellectuelle
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-gray-700">
-          L'ensemble du contenu de ce site (textes, données, graphismes, mise en
-          page) est protégé par le droit d'auteur. Toute reproduction ou
-          représentation, totale ou partielle, sans autorisation préalable est
-          interdite.
+          L&apos;ensemble du contenu de ce site (textes, données, graphismes,
+          mise en page) est protégé par le droit d&apos;auteur. Toute
+          reproduction ou représentation, totale ou partielle, sans autorisation
+          préalable est interdite.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-gray-700">
           Le code source du site est disponible en open source sur{' '}
@@ -128,7 +128,8 @@ const MentionsLegalesPage = () => {
             >
               APRIFEL
             </a>{' '}
-            — Agence pour la recherche et l'information en fruits et légumes
+            — Agence pour la recherche et l&apos;information en fruits et
+            légumes
           </li>
           <li>
             <a
@@ -148,7 +149,7 @@ const MentionsLegalesPage = () => {
               rel="noopener noreferrer"
               className="text-link"
             >
-              Ministère de l'Agriculture
+              Ministère de l&apos;Agriculture
             </a>
           </li>
           <li>
@@ -173,7 +174,7 @@ export const Route = createFileRoute('/mentions-legales')({
     return seo({
       title: 'Mentions légales',
       description:
-        'Mentions légales du site estcequecestlasaison.fr\u00a0: éditeur, hébergeur, propriété intellectuelle et crédits.',
+        'Mentions légales du site estcequecestlasaison.fr\u00A0: éditeur, hébergeur, propriété intellectuelle et crédits.',
       keywords: 'mentions légales, éditeur, hébergeur',
       pathname: '/mentions-legales'
     })

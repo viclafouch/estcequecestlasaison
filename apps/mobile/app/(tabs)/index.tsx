@@ -70,7 +70,7 @@ const HomeScreen = () => {
 
   const handleListScroll = React.useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-      scrollY.value = event.nativeEvent.contentOffset.y
+      scrollY.set(event.nativeEvent.contentOffset.y)
     },
     [scrollY]
   )
@@ -184,11 +184,11 @@ const HomeScreen = () => {
 }
 
 const styles = StyleSheet.create({
-  // contentContainerStyle is a FlashList/ScrollView prop, not className
   scrollContent: {
     paddingHorizontal: 16,
     paddingBottom: 32
   }
 })
 
+// oxlint-disable-next-line import/no-default-export -- Expo Router reads a route from its default export
 export default HomeScreen

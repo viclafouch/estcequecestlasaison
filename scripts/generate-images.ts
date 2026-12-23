@@ -4,12 +4,14 @@ import { join } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { generateImage } from '@tanstack/ai'
 import { geminiImage } from '@tanstack/ai-gemini'
-import type { Produce } from '../packages/shared/src/types'
-import { loadProduceData, matchIsExistingFile } from './utils'
+import { PRODUCE_LIST } from '#shared/services/produce-data'
+import type { Produce } from '#shared/types'
+import { matchIsExistingFile } from './utils'
 
 const OUTPUT_DIR = './generated-images'
 const DELAY_MS = 2000
 
+// oxlint-disable-next-line node/no-process-env -- the CLI reads the key that `tsx --env-file` loads
 if (!process.env.GOOGLE_API_KEY && !process.env.GEMINI_API_KEY) {
   console.error('Missing GOOGLE_API_KEY environment variable.')
   console.error('Get your key at https://aistudio.google.com/apikey')
@@ -123,11 +125,9 @@ async function generateWithValidation(item: Produce) {
   }
 }
 
-const produceData = await loadProduceData()
-
 await mkdir(OUTPUT_DIR, { recursive: true })
 
-console.log(`${produceData.length} produits à traiter\n`)
+console.log(`${PRODUCE_LIST.length} produits à traiter\n`)
 console.log('Chaque image sera ouverte dans Aperçu pour validation.')
 console.log('  o = valider  |  n = régénérer  |  s = skip\n')
 
@@ -135,7 +135,7 @@ let generatedCount = 0
 let skippedCount = 0
 let failedCount = 0
 
-for (const item of produceData) {
+for (const item of PRODUCE_LIST) {
   try {
     const result = await generateWithValidation(item)
 
@@ -157,5 +157,5 @@ for (const item of produceData) {
 rl.close()
 
 console.log(
-  `\nTerminé : ${generatedCount} générés, ${skippedCount} skippés, ${failedCount} échoués (${produceData.length} total)`
+  `\nTerminé : ${generatedCount} générés, ${skippedCount} skippés, ${failedCount} échoués (${PRODUCE_LIST.length} total)`
 )

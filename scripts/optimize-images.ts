@@ -6,7 +6,9 @@ import { matchIsExistingFile } from './utils'
 const INPUT_DIR = './generated-images'
 const WEB_OUTPUT_DIR = './apps/web/public/images/produce'
 const MOBILE_OUTPUT_DIR = './apps/mobile/assets/produce'
-const WEB_SIZES = [256, 512]
+const WEB_SMALL_SIZE = 256
+const WEB_LARGE_SIZE = 512
+const WEB_SIZES = [WEB_SMALL_SIZE, WEB_LARGE_SIZE]
 const MOBILE_SIZE = 1024
 const WEBP_QUALITY = 80
 
@@ -95,4 +97,8 @@ async function optimizeImages() {
   )
 }
 
-optimizeImages().catch(console.error)
+try {
+  await optimizeImages()
+} catch (error) {
+  console.error(error)
+}

@@ -1,5 +1,11 @@
 import React from 'react'
-import type { Month } from '@estcequecestlasaison/shared'
+import {
+  getNextMonth,
+  getPreviousMonth,
+  type Month,
+  MONTHS_IN_YEAR,
+  toMonth
+} from '@estcequecestlasaison/shared'
 import { useIsomorphicLayoutEffect } from './use-isomorphic-layout-effect'
 
 const CENTER_SET = '1'
@@ -60,6 +66,21 @@ function scrollToCenter(
   container.scrollBy({ left: offset, behavior })
 }
 
+function getMonthFromKey(key: string, selectedMonth: Month) {
+  switch (key) {
+    case 'ArrowRight':
+      return getNextMonth(selectedMonth)
+    case 'ArrowLeft':
+      return getPreviousMonth(selectedMonth)
+    case 'Home':
+      return 1
+    case 'End':
+      return MONTHS_IN_YEAR
+    default:
+      return null
+  }
+}
+
 type UseMonthBarScrollParams = {
   selectedMonth: Month
   onMonthChange: (month: Month) => void
@@ -109,7 +130,7 @@ export function useMonthBarScroll({
         return
       }
 
-      const month = Number(snappedElement.dataset.month) as Month
+      const month = toMonth(Number(snappedElement.dataset.month))
       const isOutsideCenterSet = snappedElement.dataset.set !== CENTER_SET
 
       if (isOutsideCenterSet) {
@@ -133,31 +154,20 @@ export function useMonthBarScroll({
   }, [selectedMonth])
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
-    let nextMonth: Month | null = null
+    const nextMonth = getMonthFromKey(event.key, selectedMonth)
 
-    switch (event.key) {
-      case 'ArrowRight':
-        nextMonth = ((selectedMonth % 12) + 1) as Month
-        break
-      case 'ArrowLeft':
-        nextMonth = (((selectedMonth - 2 + 12) % 12) + 1) as Month
-        break
-      case 'Home':
-        nextMonth = 1 as Month
-        break
-      case 'End':
-        nextMonth = 12 as Month
-        break
-      default:
-        return
+    if (nextMonth === null) {
+      return
     }
 
     event.preventDefault()
     handleMonthChange(nextMonth)
 
-    const target = findCenterElement(scrollContainerRef.current!, nextMonth)
-
-    target?.focus({ preventScroll: true })
+    if (scrollContainerRef.current) {
+      findCenterElement(scrollContainerRef.current, nextMonth)?.focus({
+        preventScroll: true
+      })
+    }
   }
 
   return { scrollContainerRef, isReady, handleKeyDown }

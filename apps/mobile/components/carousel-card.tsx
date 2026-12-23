@@ -3,10 +3,7 @@ import { Image } from 'expo-image'
 import { LinearGradient } from 'expo-linear-gradient'
 import { Link } from 'expo-router'
 import { useCSSVariable } from 'uniwind'
-import {
-  getProduceImage,
-  type ProduceImageSlug
-} from '@/constants/produce-images'
+import { getProduceImage } from '@/constants/produce-images'
 
 type CarouselCardProps = {
   slug: string
@@ -14,7 +11,7 @@ type CarouselCardProps = {
 }
 
 export const CarouselCard = ({ slug, name }: CarouselCardProps) => {
-  const imageSource = getProduceImage(slug as ProduceImageSlug)
+  const imageSource = getProduceImage(slug)
   const [gradientCarousel] = useCSSVariable(['--color-gradient-carousel'])
 
   return (
@@ -48,7 +45,6 @@ export const CarouselCard = ({ slug, name }: CarouselCardProps) => {
 }
 
 const styles = StyleSheet.create({
-  // Percentage height on LinearGradient doesn't resolve via Uniwind className
   gradient: {
     position: 'absolute',
     bottom: 0,

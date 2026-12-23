@@ -25,14 +25,20 @@ type BentoGridProps = {
 
 const WIDGET_ROW_HEIGHT = 48
 const WIDGET_GAP = 6
-const GRID_TOTAL_HEIGHT = WIDGET_ROW_HEIGHT * 3 + WIDGET_GAP * 2
+const WIDGET_ROW_COUNT = 3
+const GRID_TOTAL_HEIGHT =
+  WIDGET_ROW_HEIGHT * WIDGET_ROW_COUNT + WIDGET_GAP * (WIDGET_ROW_COUNT - 1)
 const CONTAINER_PADDING_TOP = 8
 const CONTAINER_PADDING_BOTTOM = 12
 const SCROLL_START_OFFSET = 250
 const SCROLL_COLLAPSE_DISTANCE = 80
 
-const LEFT_COLUMN_FADE_DISTANCE = SCROLL_COLLAPSE_DISTANCE * 0.8
-const RIGHT_COLUMN_FADE_DISTANCE = SCROLL_COLLAPSE_DISTANCE * 0.5
+const LEFT_COLUMN_FADE_RATIO = 0.8
+const RIGHT_COLUMN_FADE_RATIO = 0.5
+const LEFT_COLUMN_FADE_DISTANCE =
+  SCROLL_COLLAPSE_DISTANCE * LEFT_COLUMN_FADE_RATIO
+const RIGHT_COLUMN_FADE_DISTANCE =
+  SCROLL_COLLAPSE_DISTANCE * RIGHT_COLUMN_FADE_RATIO
 const LEFT_COLUMN_TRANSLATE_OFFSET = -10
 const RIGHT_COLUMN_TRANSLATE_OFFSET = -20
 
@@ -149,16 +155,13 @@ export const BentoGrid = React.memo(
 )
 
 const styles = StyleSheet.create({
-  // Combined with Reanimated animated style via style prop
   collapsible: {
     overflow: 'hidden'
   },
-  // Combined with Reanimated animated style; height uses computed constant
   leftColumn: {
     flex: 1,
     height: GRID_TOTAL_HEIGHT
   },
-  // Combined with Reanimated animated style; height/gap use computed constants
   rightColumn: {
     flex: 1,
     gap: WIDGET_GAP,

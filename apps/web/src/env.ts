@@ -6,6 +6,9 @@ export const clientEnv = createEnv({
   client: {
     VITE_SITE_URL: z.url()
   },
+  shared: {
+    PROD: z.boolean()
+  },
   runtimeEnv: import.meta.env,
   emptyStringAsUndefined: true
 })

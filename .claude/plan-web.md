@@ -213,7 +213,7 @@ Coeur du projet, donnees et helpers partages.
 Pattern : **Server Function** → **Query Options** → **Loader (SSR prefetch)** → **useQuery (client)**
 
 - `packages/shared/src/services/` : logique metier pure (PRODUCE_LIST, Fuse.js, 5 fonctions service)
-- `src/server/produce.ts` : thin wrappers `createServerFn` avec Zod validation, dynamic import de shared
+- `src/server/produce.functions.ts` : thin wrappers `createServerFn` avec Zod validation, dynamic import de shared
 - `src/constants/queries.ts` : wraps les server functions en `queryOptions` (TanStack Query)
 - Les routes utilisent `loader` pour precharger via `queryClient.ensureQueryData()`
 - Les composants consomment via `useQuery()` / `Route.useLoaderData()`
@@ -408,7 +408,7 @@ Shared n'est JAMAIS importe statiquement dans les server functions (dynamic impo
 | `VITE_SITE_URL` | URL du site (localhost en dev, domaine en prod) |
 | `GOOGLE_API_KEY` | API Google (generation images, root seulement) |
 
-Validation via `@t3-oss/env-core` + Zod dans `src/constants/env.ts`.
+Validation via `@t3-oss/env-core` + Zod dans `src/env.ts`.
 
 ### Scripts (root)
 

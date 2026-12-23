@@ -15,7 +15,7 @@ Run this agent:
 | Type | Search Pattern | Target Location |
 |------|---------------|-----------------|
 | Constants | `const [A-Z_]+ =` | `src/constants/` |
-| Helpers | `function` / `const fn =` repeated | `src/helpers/` |
+| Helpers | `function` / `const fn =` repeated | `src/utils/` |
 | Utils | Business logic functions | `src/utils/` |
 | Types | `type X =` / `interface X` | `src/constants/types.ts` |
 | Components | Similar JSX structures | `src/components/` |

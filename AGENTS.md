@@ -33,12 +33,6 @@ Chaque app a son propre `AGENTS.md`.
 
 ---
 
-## Rules
-
-Fichiers dans `.claude/rules/` — TOUJOURS respecter.
-
----
-
 ## Commandes
 
 ```bash

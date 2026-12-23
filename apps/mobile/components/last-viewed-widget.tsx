@@ -6,10 +6,7 @@ import { Link } from 'expo-router'
 import { useCSSVariable } from 'uniwind'
 import type { Produce } from '@estcequecestlasaison/shared'
 import { PRODUCE_LIST } from '@estcequecestlasaison/shared/services'
-import {
-  getProduceImage,
-  type ProduceImageSlug
-} from '@/constants/produce-images'
+import { getProduceImage } from '@/constants/produce-images'
 import { squircle } from '@/constants/styles'
 
 type LastViewedWidgetProps = {
@@ -35,7 +32,7 @@ export const LastViewedWidget = React.memo(
 
     const isLastViewed = targetProduce !== null && targetProduce !== undefined
     const label = isLastViewed ? 'Vu récemment' : 'À découvrir'
-    const imageSource = getProduceImage(displayProduce.slug as ProduceImageSlug)
+    const imageSource = getProduceImage(displayProduce.slug)
 
     return (
       <View
@@ -81,11 +78,9 @@ export const LastViewedWidget = React.memo(
 const TALL_WIDGET_HEIGHT = 156
 
 const styles = StyleSheet.create({
-  // Computed height: 3 rows (48px each) + 2 gaps (6px each) = 156px
   tallWidget: {
     height: TALL_WIDGET_HEIGHT
   },
-  // Percentage height on LinearGradient doesn't resolve via Uniwind className
   gradient: {
     position: 'absolute',
     bottom: 0,

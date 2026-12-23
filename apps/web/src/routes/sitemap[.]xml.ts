@@ -1,6 +1,6 @@
 import type { Produce } from '@estcequecestlasaison/shared'
 import { createFileRoute } from '@tanstack/react-router'
-import { clientEnv } from '@/constants/env'
+import { clientEnv } from '@/env'
 
 function buildUrlEntry(produce: Produce, lastmod: string) {
   const loc = `${clientEnv.VITE_SITE_URL}/${produce.slug}`

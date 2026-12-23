@@ -13,13 +13,17 @@ import { SITE_DOMAIN, SITE_NAME, THEME_COLOR } from '@/constants/site'
 import { SearchProvider } from '@/hooks/use-search'
 import appCss from '@/styles.css?url'
 
-const RootDocument = ({ children }: { children: React.ReactNode }) => {
+type RootDocumentProps = {
+  children: React.ReactNode
+}
+
+const RootDocument = ({ children }: RootDocumentProps) => {
   return (
     <html lang="fr">
       <head>
         <script
           type="application/ld+json"
-          // oxlint-disable-next-line react/no-danger
+          // oxlint-disable-next-line react/no-danger -- the JSON-LD is serialized from our own data, and React has no other way to fill a script
           dangerouslySetInnerHTML={{ __html: WEBSITE_JSON_LD }}
         />
         <HeadContent />
@@ -50,7 +54,7 @@ const RootError = () => {
         to="/"
         className="focus-ring mt-8 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white hover:bg-gray-800"
       >
-        Retour à l'accueil
+        Retour à l&apos;accueil
       </Link>
     </div>
   )

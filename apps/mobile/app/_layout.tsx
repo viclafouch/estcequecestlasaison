@@ -3,22 +3,27 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { ReducedMotionConfig, ReduceMotion } from 'react-native-reanimated'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { Stack } from 'expo-router'
-import * as SplashScreen from 'expo-splash-screen'
+import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen'
 import { StatusBar } from 'expo-status-bar'
-import type { HeroUINativeConfig } from 'heroui-native'
-import { HeroUINativeProvider } from 'heroui-native'
-import * as Sentry from '@sentry/react-native'
+import { type HeroUINativeConfig, HeroUINativeProvider } from 'heroui-native'
+import {
+  init as initSentry,
+  wrap as wrapWithSentry
+} from '@sentry/react-native'
+import { installToSortedPolyfill } from '@/polyfills'
 import { initializeReviewTracking } from '@/utils/review-tracker'
-import '../polyfills'
-import '../global.css'
+import '@/global.css'
 
 export { ErrorBoundary } from 'expo-router'
 
+// oxlint-disable-next-line react/only-export-components -- Expo Router reads the initial route from the exports of the layout
 export const unstable_settings = {
   initialRouteName: '(tabs)'
 }
 
-Sentry.init({
+installToSortedPolyfill()
+
+initSentry({
   dsn: __DEV__
     ? undefined
     : 'https://1c1e24beedf3453198675e6889636014@o4510925983514624.ingest.de.sentry.io/4511128496439376',
@@ -27,7 +32,7 @@ Sentry.init({
   enableAppStartTracking: true
 })
 
-void SplashScreen.preventAutoHideAsync()
+void preventAutoHideAsync()
 
 const heroUIConfig: HeroUINativeConfig = {
   devInfo: { stylingPrinciples: false }
@@ -36,7 +41,7 @@ const heroUIConfig: HeroUINativeConfig = {
 const RootLayout = () => {
   React.useEffect(() => {
     initializeReviewTracking()
-    void SplashScreen.hideAsync()
+    void hideAsync()
   }, [])
 
   return (
@@ -55,7 +60,7 @@ const RootLayout = () => {
             <Stack.Screen name="product/[slug]" options={{ title: '' }} />
             <Stack.Screen name="faq" options={{ title: 'FAQ' }} />
           </Stack>
-          {/* oxlint-disable-next-line react/style-prop-object */}
+          {/* oxlint-disable-next-line react/style-prop-object -- the `style` of the Expo StatusBar is a named theme, not a style object */}
           <StatusBar style="dark" />
         </HeroUINativeProvider>
       </GestureHandlerRootView>
@@ -63,4 +68,7 @@ const RootLayout = () => {
   )
 }
 
-export default Sentry.wrap(RootLayout)
+const RootLayoutWithSentry = wrapWithSentry(RootLayout)
+
+// oxlint-disable-next-line import/no-default-export -- Expo Router reads a route from its default export
+export default RootLayoutWithSentry

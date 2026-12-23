@@ -20,12 +20,15 @@
     "url": "https://github.com/viclafouch/estcequecestlasaison.git"
   },
   "type": "module",
+  "imports": {
+    "#shared/*": "./packages/shared/src/*.ts"
+  },
   "scripts": {
     "dev": "pnpm --filter @estcequecestlasaison/web dev",
     "build": "pnpm --filter @estcequecestlasaison/web build",
     "start": "pnpm --filter @estcequecestlasaison/web start",
     "lint": "tsc -p tsconfig.json && oxlint scripts/ && pnpm -r lint",
-    "lint:fix": "tsc -p tsconfig.json && oxlint --fix scripts/ && pnpm -r lint:fix && oxfmt",
+    "lint:fix": "oxlint --fix scripts/ && pnpm -r lint:fix && oxfmt",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "vitest run",
@@ -39,11 +42,14 @@
     "@tanstack/ai-gemini": "^0.3.2"
   },
   "devDependencies": {
-    "@viclafouch/oxc-config": "1.0.0-alpha.4",
+    "@tanstack/eslint-plugin-query": "^5.108.9",
+    "@tanstack/eslint-plugin-router": "^1.163.1",
+    "@viclafouch/oxc-config": "3.0.0",
     "eslint-plugin-react-native": "^5.0.0",
     "husky": "^9.1.7",
-    "oxfmt": "^0.42.0",
-    "oxlint": "^1.57.0",
+    "oxfmt": "~0.78.0",
+    "oxlint": "~1.93.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "satori": "^0.19.1",
     "sharp": "^0.34.5",
     "typescript": "^5.9.3",

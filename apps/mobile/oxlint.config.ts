@@ -15,10 +15,6 @@ export default defineConfig({
     'babel.config.cjs'
   ],
   rules: {
-    'id-length': [
-      'error',
-      { exceptions: ['_', 'T', 'K', 'V', 'a', 'b', 'x', 'y'] }
-    ],
     'react-native/no-raw-text': [
       'error',
       {

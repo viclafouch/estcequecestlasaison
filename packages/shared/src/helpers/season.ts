@@ -1,9 +1,10 @@
-import type { Month, Produce, SeasonStatus } from '../types'
+import type { Month, Produce, SeasonStatus } from '#src/types'
 import {
   ALL_MONTHS,
   getMonthName,
   getNextMonth,
-  getPreviousMonth
+  getPreviousMonth,
+  MONTHS_IN_YEAR
 } from './date'
 
 function capitalize(text: string) {
@@ -101,10 +102,10 @@ export function getArrivingProduce({
   const previousMonth = getPreviousMonth(month)
 
   return produceList.filter((produce) => {
-    const wasInSeasonLastMonth = matchIsInSeason(produce, previousMonth)
+    const isInSeasonLastMonth = matchIsInSeason(produce, previousMonth)
     const isInSeasonThisMonth = matchIsInSeason(produce, month)
 
-    return !wasInSeasonLastMonth && isInSeasonThisMonth
+    return !isInSeasonLastMonth && isInSeasonThisMonth
   })
 }
 
@@ -121,9 +122,9 @@ export function getLeavingProduce({
 
   return produceList.filter((produce) => {
     const isInSeasonThisMonth = matchIsInSeason(produce, month)
-    const willBeInSeasonNextMonth = matchIsInSeason(produce, nextMonth)
+    const isInSeasonNextMonth = matchIsInSeason(produce, nextMonth)
 
-    return isInSeasonThisMonth && !willBeInSeasonNextMonth
+    return isInSeasonThisMonth && !isInSeasonNextMonth
   })
 }
 
@@ -163,7 +164,7 @@ export function getMonthStats({ produceList, month }: GetMonthStatsParams) {
 }
 
 function getMonthDistance(from: Month, to: Month) {
-  return to >= from ? to - from : 12 - from + to
+  return to >= from ? to - from : MONTHS_IN_YEAR - from + to
 }
 
 type GetNextSeasonStartMonthParams = {
@@ -177,7 +178,7 @@ function getNextSeasonStartMonth({
 }: GetNextSeasonStartMonthParams) {
   let current = fromMonth
 
-  for (let step = 0; step < 12; step += 1) {
+  for (let step = 0; step < MONTHS_IN_YEAR; step += 1) {
     if (matchIsInSeason(produce, current)) {
       return current
     }
@@ -296,8 +297,13 @@ export function getSeasonEndMonth({
   return current
 }
 
+type SeasonRange = {
+  start: Month
+  end: Month
+}
+
 function getSeasonRanges(produce: Produce) {
-  const ranges: { start: Month; end: Month }[] = []
+  const ranges: SeasonRange[] = []
   const visited = new Set<Month>()
 
   for (const month of ALL_MONTHS) {
@@ -326,7 +332,9 @@ function getSeasonRanges(produce: Produce) {
   return ranges
 }
 
-function formatSeasonRange({ start, end }: { start: Month; end: Month }) {
+type FormatSeasonRangeParams = SeasonRange
+
+function formatSeasonRange({ start, end }: FormatSeasonRangeParams) {
   if (start === end) {
     return capitalize(getMonthName(start))
   }
@@ -368,16 +376,16 @@ export function getProduceBadge({
   }
 
   const previousMonth = getPreviousMonth(month)
-  const wasInSeasonLastMonth = matchIsInSeason(produce, previousMonth)
+  const isInSeasonLastMonth = matchIsInSeason(produce, previousMonth)
 
-  if (!wasInSeasonLastMonth) {
+  if (!isInSeasonLastMonth) {
     return { label: 'Nouveau', variant: 'positive' as const }
   }
 
   const nextMonth = getNextMonth(month)
-  const willBeInSeasonNextMonth = matchIsInSeason(produce, nextMonth)
+  const isInSeasonNextMonth = matchIsInSeason(produce, nextMonth)
 
-  if (!willBeInSeasonNextMonth) {
+  if (!isInSeasonNextMonth) {
     return { label: 'Dernier mois', variant: 'warning' as const }
   }
 

@@ -70,6 +70,10 @@ const DISABLE_MAINTAIN_POSITION = { disabled: true } as const satisfies {
   disabled: boolean
 }
 
+const handleDismissKeyboard = () => {
+  Keyboard.dismiss()
+}
+
 const CalendarScreen = () => {
   const insets = useSafeAreaInsets()
   const currentMonth = getCurrentMonth()
@@ -147,7 +151,14 @@ const CalendarScreen = () => {
   }
 
   const handleCategoryChange = (value: string) => {
-    setCategory(value as CategoryFilter)
+    const selectedCategory = CATEGORIES.find((categoryOption) => {
+      return categoryOption.value === value
+    })
+
+    if (selectedCategory) {
+      setCategory(selectedCategory.value)
+    }
+
     scrollToTopIfNeeded()
   }
 
@@ -246,7 +257,7 @@ const CalendarScreen = () => {
       {hasNoResults ? (
         <Pressable
           className="flex-1 items-center justify-center px-8"
-          onPress={Keyboard.dismiss}
+          onPress={handleDismissKeyboard}
           accessibilityLiveRegion="assertive"
         >
           <Text className="text-base text-gray-500 text-center">
@@ -272,4 +283,5 @@ const CalendarScreen = () => {
   )
 }
 
+// oxlint-disable-next-line import/no-default-export -- Expo Router reads a route from its default export
 export default CalendarScreen

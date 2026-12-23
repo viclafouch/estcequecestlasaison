@@ -14,10 +14,7 @@ import {
   BADGE_DOT_CLASSES,
   BADGE_TEXT_CLASSES
 } from '@/components/season-badge'
-import {
-  getProduceImage,
-  type ProduceImageSlug
-} from '@/constants/produce-images'
+import { getProduceImage } from '@/constants/produce-images'
 
 type ProduceCardProps = {
   produce: Produce
@@ -35,7 +32,7 @@ const formatVitamins = (vitamins: string[]) => {
 
 export const ProduceCard = ({ produce, month, section }: ProduceCardProps) => {
   const badge = getProduceBadge({ produce, month, section })
-  const imageSource = getProduceImage(produce.slug as ProduceImageSlug)
+  const imageSource = getProduceImage(produce.slug)
   const typeLabel = produce.type === 'fruit' ? 'FRUIT' : 'LÉGUME'
   const hasVitamins = produce.nutrition.vitamins.length > 0
   const [gradientDark] = useCSSVariable(['--color-gradient-dark'])
@@ -104,7 +101,6 @@ export const ProduceCard = ({ produce, month, section }: ProduceCardProps) => {
 }
 
 const styles = StyleSheet.create({
-  // Percentage height on LinearGradient doesn't resolve via Uniwind className
   gradient: {
     position: 'absolute',
     bottom: 0,
@@ -112,7 +108,6 @@ const styles = StyleSheet.create({
     right: 0,
     height: '65%'
   },
-  // letterSpacing crashes Uniwind serializer (tracking-[2px])
   typeLabel: {
     letterSpacing: 2
   }

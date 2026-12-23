@@ -1,12 +1,28 @@
 import { defineConfig } from 'oxlint'
-import { imports, jsxA11y, react, typescript } from '@viclafouch/oxc-config'
+import {
+  typescript,
+  react,
+  hooks,
+  jsxA11y,
+  tanstackQuery,
+  tanstackStart,
+  imports
+} from '@viclafouch/oxc-config'
 
 export default defineConfig({
-  extends: [typescript, react, jsxA11y, imports],
+  extends: [
+    typescript,
+    react,
+    hooks,
+    jsxA11y,
+    tanstackQuery,
+    tanstackStart,
+    imports
+  ],
   ignorePatterns: [
     '.tanstack/**',
-    'oxlint.config.ts',
-    'vite.config.ts',
+    '.output/**',
+    '.vercel/**',
     'src/routeTree.gen.ts'
   ]
 })

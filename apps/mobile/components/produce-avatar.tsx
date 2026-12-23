@@ -1,12 +1,9 @@
 import React from 'react'
 import { Image } from 'expo-image'
-import {
-  getProduceImage,
-  type ProduceImageSlug
-} from '@/constants/produce-images'
+import { getProduceImage } from '@/constants/produce-images'
 
 type ProduceAvatarProps = {
-  slug: ProduceImageSlug
+  slug: string
   name: string
   size?: 'sm' | 'md' | 'lg'
 }

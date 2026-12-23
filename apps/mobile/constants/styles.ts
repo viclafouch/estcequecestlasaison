@@ -4,5 +4,8 @@ export const squircle = {
   borderCurve: 'continuous'
 } as const satisfies Pick<ViewStyle, 'borderCurve'>
 
-export const SUPPORTS_TOOLBAR =
-  Platform.OS === 'ios' && Number(Platform.Version) >= 26
+const FIRST_IOS_VERSION_WITH_TOOLBAR = 26
+
+export const HAS_TOOLBAR_SUPPORT =
+  Platform.OS === 'ios' &&
+  Number(Platform.Version) >= FIRST_IOS_VERSION_WITH_TOOLBAR

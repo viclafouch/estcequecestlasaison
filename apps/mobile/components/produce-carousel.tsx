@@ -7,11 +7,12 @@ import { squircle } from '@/constants/styles'
 
 type ProduceCarouselProps = {
   title: string
-  subtitle?: string
   produceList: Produce[]
+  subtitle?: string
 }
 
 const CAROUSEL_CARD_WIDTH = 140
+const CAROUSEL_CARD_ASPECT_RATIO = 0.75
 
 const ItemSeparator = () => {
   return <View className="w-3" importantForAccessibility="no" />
@@ -69,15 +70,12 @@ export const ProduceCarousel = ({
 }
 
 const styles = StyleSheet.create({
-  // contentContainerStyle is a FlashList prop, not className
   listContent: {
     paddingHorizontal: 16
   },
-  // Style composition with squircle (borderCurve) requires style prop,
-  // aspect ratio via Uniwind (aspect-[3/4]) not supported for computed ratios
   cardWrapper: {
     width: CAROUSEL_CARD_WIDTH,
-    aspectRatio: 3 / 4,
+    aspectRatio: CAROUSEL_CARD_ASPECT_RATIO,
     borderRadius: 16,
     overflow: 'hidden'
   }

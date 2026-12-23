@@ -2,13 +2,13 @@ import { ChevronRight } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import { ProduceAvatar } from '@/components/produce-avatar'
 
-type SeasonAlternativesParams = {
+type SeasonAlternativesProps = {
   alternatives: { slug: string; name: string }[]
 }
 
 export const SeasonAlternatives = ({
   alternatives
-}: SeasonAlternativesParams) => {
+}: SeasonAlternativesProps) => {
   return (
     <div className="rounded-2xl border border-primary-200 bg-primary-50 p-3">
       <div className="mb-2.5 flex items-center gap-2">

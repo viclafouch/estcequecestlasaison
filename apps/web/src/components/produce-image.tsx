@@ -2,7 +2,7 @@ import type { Produce } from '@estcequecestlasaison/shared'
 import {
   getProduceImageSrc,
   getProduceImageSrcSet
-} from '../helpers/produce-image'
+} from '@/utils/produce-image'
 
 const DEFAULT_SIZES = '(max-width: 640px) 144px, 170px'
 

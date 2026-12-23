@@ -1,6 +1,5 @@
 import React from 'react'
-import type { TextInput } from 'react-native'
-import { Keyboard, Pressable, Text, View } from 'react-native'
+import { type TextInput, Keyboard, Pressable, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Input } from 'heroui-native'
 import { getCurrentMonth, type Produce } from '@estcequecestlasaison/shared'
@@ -21,6 +20,10 @@ const ItemSeparator = () => {
 
 const keyExtractor = (item: Produce) => {
   return item.id
+}
+
+const handleDismissKeyboard = () => {
+  Keyboard.dismiss()
 }
 
 const SearchScreen = () => {
@@ -104,7 +107,7 @@ const SearchScreen = () => {
       {hasNoResults ? (
         <Pressable
           className="flex-1 items-center justify-center px-8"
-          onPress={Keyboard.dismiss}
+          onPress={handleDismissKeyboard}
           accessibilityLiveRegion="assertive"
         >
           <Text className="text-base text-gray-500 text-center">
@@ -135,4 +138,5 @@ const SearchScreen = () => {
   )
 }
 
+// oxlint-disable-next-line import/no-default-export -- Expo Router reads a route from its default export
 export default SearchScreen

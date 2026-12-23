@@ -5,14 +5,15 @@ import type {
   Thing,
   WithContext
 } from 'schema-dts'
-import type { Month, Produce } from '@estcequecestlasaison/shared'
 import {
+  type Month,
+  type Produce,
   getMonthName,
   getSeasonRangeLabel,
   matchIsInSeasonAllYear
 } from '@estcequecestlasaison/shared'
-import { clientEnv } from '@/constants/env'
 import { SITE_NAME } from '@/constants/site'
+import { clientEnv } from '@/env'
 
 const OG_IMAGE_WIDTH = 1200
 const OG_IMAGE_HEIGHT = 630

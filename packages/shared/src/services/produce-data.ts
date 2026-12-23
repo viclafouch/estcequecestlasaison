@@ -1,7 +1,8 @@
 import Fuse from 'fuse.js'
-import produceJson from '../data/produce.json' with { type: 'json' }
-import type { Produce } from '../types'
+import produceJson from '#src/data/produce.json' with { type: 'json' }
+import type { Produce } from '#src/types'
 
+// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- TypeScript widens the literals of a JSON import to string, and this JSON ships with the package
 export const PRODUCE_LIST = produceJson as Produce[]
 
 const fuseInstance = new Fuse(PRODUCE_LIST, {

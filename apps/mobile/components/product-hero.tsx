@@ -15,10 +15,7 @@ import {
   type ProduceBadge
 } from '@estcequecestlasaison/shared'
 import { BADGE_DOT_CLASSES } from '@/components/season-badge'
-import {
-  getProduceImage,
-  type ProduceImageSlug
-} from '@/constants/produce-images'
+import { getProduceImage } from '@/constants/produce-images'
 
 const HERO_HEIGHT = 400
 
@@ -59,8 +56,8 @@ const getSeasonDisplay = ({
 
   if (intensity === 'partial') {
     const previousMonth = getPreviousMonth(month)
-    const wasInSeasonLastMonth = matchIsInSeason(produce, previousMonth)
-    const label = wasInSeasonLastMonth ? 'Fin de saison' : 'Début de saison'
+    const isInSeasonLastMonth = matchIsInSeason(produce, previousMonth)
+    const label = isInSeasonLastMonth ? 'Fin de saison' : 'Début de saison'
 
     return {
       label,
@@ -95,11 +92,11 @@ export const ProductHero = ({ produce, currentMonth }: ProductHeroProps) => {
     month: currentMonth,
     badge
   })
-  const imageSource = getProduceImage(produce.slug as ProduceImageSlug)
+  const imageSource = getProduceImage(produce.slug)
   const [gradientHero] = useCSSVariable(['--color-gradient-hero'])
 
   return (
-    <View className="overflow-hidden" style={styles.container}>
+    <View className="overflow-hidden" style={styles.percentageHeightParent}>
       <Link.AppleZoomTarget>
         <Image
           source={imageSource}
@@ -153,12 +150,9 @@ export const ProductHero = ({ produce, currentMonth }: ProductHeroProps) => {
 }
 
 const styles = StyleSheet.create({
-  // Height needed as StyleSheet: child gradient uses percentage height
-  // which doesn't resolve when parent height is set via Uniwind className
-  container: {
+  percentageHeightParent: {
     height: HERO_HEIGHT
   },
-  // Percentage height on LinearGradient doesn't resolve via Uniwind className
   gradient: {
     position: 'absolute',
     bottom: 0,
@@ -166,7 +160,6 @@ const styles = StyleSheet.create({
     right: 0,
     height: '70%'
   },
-  // letterSpacing crashes Uniwind serializer (tracking-[2px])
   typeLabel: {
     letterSpacing: 2
   }

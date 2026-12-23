@@ -4,7 +4,6 @@ import { Link } from 'expo-router'
 import { useThemeColor } from 'heroui-native'
 import Ionicons from '@expo/vector-icons/Ionicons'
 import { ProduceAvatar } from '@/components/produce-avatar'
-import type { ProduceImageSlug } from '@/constants/produce-images'
 import { squircle } from '@/constants/styles'
 
 type SeasonAlternativesProps = {
@@ -42,11 +41,7 @@ export const SeasonAlternatives = ({
                 className="flex-row items-center gap-2 rounded-xl border border-gray-200 bg-white py-1.5 pr-2.5 pl-1.5"
                 style={squircle}
               >
-                <ProduceAvatar
-                  slug={item.slug as ProduceImageSlug}
-                  name={item.name}
-                  size="sm"
-                />
+                <ProduceAvatar slug={item.slug} name={item.name} size="sm" />
                 <Text
                   className="text-sm font-medium text-black flex-1"
                   numberOfLines={1}

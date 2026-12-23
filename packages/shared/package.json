@@ -13,6 +13,10 @@
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
+  "imports": {
+    "#src/*.json": "./src/*.json",
+    "#src/*": "./src/*.ts"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./services": "./src/services/index.ts",
@@ -20,7 +24,7 @@
   },
   "scripts": {
     "lint": "tsc && oxlint",
-    "lint:fix": "tsc && oxlint --fix"
+    "lint:fix": "oxlint --fix"
   },
   "dependencies": {
     "fuse.js": "^7.1.0",

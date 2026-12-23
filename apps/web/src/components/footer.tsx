@@ -1,6 +1,5 @@
 import { getCurrentYear } from '@estcequecestlasaison/shared'
-import type { LinkOptions } from '@tanstack/react-router'
-import { Link } from '@tanstack/react-router'
+import { type LinkOptions, Link } from '@tanstack/react-router'
 import { SITE_NAME_DISPLAY } from '@/constants/site'
 import { FrenchFlag } from './french-flag'
 
@@ -37,12 +36,12 @@ const LEGAL_LINKS = [
   { to: '/cgu', label: 'CGU' }
 ] as const satisfies readonly FooterNavLink[]
 
-type ProduceLinkListParams = {
+type ProduceLinkListProps = {
   items: readonly ProduceLink[]
   label: string
 }
 
-const ProduceLinkList = ({ items, label }: ProduceLinkListParams) => {
+const ProduceLinkList = ({ items, label }: ProduceLinkListProps) => {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm font-semibold text-gray-900">{label}</p>

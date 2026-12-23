@@ -41,13 +41,13 @@ const ConfidentialitePage = () => {
         <p className="mt-3 text-sm leading-relaxed text-gray-700">
           Le site <strong>estcequecestlasaison.fr</strong> ne collecte
           actuellement <strong>aucune donnée personnelle</strong>. Aucun
-          formulaire d'inscription, aucun compte utilisateur, aucun tracking
-          analytique n'est mis en place.
+          formulaire d&apos;inscription, aucun compte utilisateur, aucun
+          tracking analytique n&apos;est mis en place.
         </p>
         <h2 className="mt-8 text-xl font-semibold text-gray-900">Cookies</h2>
         <p className="mt-3 text-sm leading-relaxed text-gray-700">
-          Ce site n'utilise <strong>aucun cookie de suivi</strong>, ni cookie
-          publicitaire, ni cookie analytique.
+          Ce site n&apos;utilise <strong>aucun cookie de suivi</strong>, ni
+          cookie publicitaire, ni cookie analytique.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-gray-700">
           Le réseau{' '}
@@ -66,18 +66,18 @@ const ConfidentialitePage = () => {
         </p>
         <p className="mt-3 text-sm leading-relaxed text-gray-700">
           Cette politique sera mise à jour si des cookies supplémentaires sont
-          introduits à l'avenir (par exemple lors de l'intégration de Google
-          AdSense).
+          introduits à l&apos;avenir (par exemple lors de l&apos;intégration de
+          Google AdSense).
         </p>
         <h2 className="mt-8 text-xl font-semibold text-gray-900">
           Base légale du traitement
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-gray-700">
-          En l'absence de collecte de données personnelles, aucune base légale
-          spécifique n'est requise. Si des données venaient à être collectées à
-          l'avenir (cookies publicitaires, analytics), la base légale serait le{' '}
-          <strong>consentement</strong> de l'utilisateur, recueilli via un
-          bandeau de consentement conforme au RGPD.
+          En l&apos;absence de collecte de données personnelles, aucune base
+          légale spécifique n&apos;est requise. Si des données venaient à être
+          collectées à l&apos;avenir (cookies publicitaires, analytics), la base
+          légale serait le <strong>consentement</strong> de l&apos;utilisateur,
+          recueilli via un bandeau de consentement conforme au RGPD.
         </p>
         <h2 className="mt-8 text-xl font-semibold text-gray-900">
           Droits des utilisateurs
@@ -88,24 +88,24 @@ const ConfidentialitePage = () => {
         </p>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-gray-700">
           <li>
-            <strong>Droit d'accès</strong> : obtenir la confirmation que vos
-            données sont ou ne sont pas traitées
+            <strong>Droit d&apos;accès</strong> : obtenir la confirmation que
+            vos données sont ou ne sont pas traitées
           </li>
           <li>
             <strong>Droit de rectification</strong> : demander la correction de
             données inexactes
           </li>
           <li>
-            <strong>Droit à l'effacement</strong> : demander la suppression de
-            vos données
+            <strong>Droit à l&apos;effacement</strong> : demander la suppression
+            de vos données
           </li>
           <li>
             <strong>Droit à la portabilité</strong> : recevoir vos données dans
             un format structuré et lisible
           </li>
           <li>
-            <strong>Droit d'opposition</strong> : vous opposer au traitement de
-            vos données
+            <strong>Droit d&apos;opposition</strong> : vous opposer au
+            traitement de vos données
           </li>
           <li>
             <strong>Droit à la limitation</strong> : demander la limitation du
@@ -113,7 +113,7 @@ const ConfidentialitePage = () => {
           </li>
         </ul>
         <p className="mt-3 text-sm leading-relaxed text-gray-700">
-          Pour exercer ces droits, contactez-nous à l'adresse :{' '}
+          Pour exercer ces droits, contactez-nous à l&apos;adresse :{' '}
           <a
             href="mailto:contact@estcequecestlasaison.fr"
             className="text-link"
@@ -144,20 +144,21 @@ const ConfidentialitePage = () => {
             Cloudflare
           </a>{' '}
           (San Francisco, États-Unis) comme CDN et gestionnaire DNS. Bien
-          qu'aucune donnée personnelle ne soit actuellement collectée, les
+          qu&apos;aucune donnée personnelle ne soit actuellement collectée, les
           requêtes HTTP transitent par les serveurs de ces prestataires. Vercel
-          et Cloudflare s'engagent à respecter des garanties adéquates en
+          et Cloudflare s&apos;engagent à respecter des garanties adéquates en
           matière de protection des données.
         </p>
         <h2 className="mt-8 text-xl font-semibold text-gray-900">
           Application mobile
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-gray-700">
-          L'application mobile estcequecestlasaison fonctionne{' '}
+          L&apos;application mobile estcequecestlasaison fonctionne{' '}
           <strong>100&nbsp;% hors-ligne</strong>. Elle ne collecte{' '}
-          <strong>aucune donnée personnelle</strong>, n'utilise aucun cookie et
-          ne communique avec aucun serveur. Toutes les données sont incluses
-          dans l'application et stockées localement sur votre appareil.
+          <strong>aucune donnée personnelle</strong>, n&apos;utilise aucun
+          cookie et ne communique avec aucun serveur. Toutes les données sont
+          incluses dans l&apos;application et stockées localement sur votre
+          appareil.
         </p>
         <h2 className="mt-8 text-xl font-semibold text-gray-900">
           Crash reports (futur)
@@ -173,10 +174,10 @@ const ConfidentialitePage = () => {
             Sentry
           </a>{' '}
           est prévue pour le suivi des erreurs techniques. Les données
-          collectées seront strictement anonymisées (traces d'erreur, type
-          d'appareil, version de l'application) et ne permettront pas
-          d'identifier un utilisateur. Cette section sera mise à jour lors de
-          l'activation de Sentry.
+          collectées seront strictement anonymisées (traces d&apos;erreur, type
+          d&apos;appareil, version de l&apos;application) et ne permettront pas
+          d&apos;identifier un utilisateur. Cette section sera mise à jour lors
+          de l&apos;activation de Sentry.
         </p>
         <h2 className="mt-8 text-xl font-semibold text-gray-900">
           Contact CNIL
@@ -192,8 +193,8 @@ const ConfidentialitePage = () => {
           >
             CNIL
           </a>{' '}
-          (Commission Nationale de l'Informatique et des Libertés), 3 Place de
-          Fontenoy, TSA 80715, 75334 Paris Cedex 07.
+          (Commission Nationale de l&apos;Informatique et des Libertés), 3 Place
+          de Fontenoy, TSA 80715, 75334 Paris Cedex 07.
         </p>
         <h2 className="mt-8 text-xl font-semibold text-gray-900">
           Modifications de cette politique
@@ -213,7 +214,7 @@ export const Route = createFileRoute('/confidentialite')({
     return seo({
       title: 'Politique de confidentialité',
       description:
-        'Politique de confidentialité RGPD du site estcequecestlasaison.fr\u00a0: données collectées, cookies, droits des utilisateurs et contact.',
+        'Politique de confidentialité RGPD du site estcequecestlasaison.fr\u00A0: données collectées, cookies, droits des utilisateurs et contact.',
       keywords: 'politique confidentialité, rgpd, données personnelles',
       pathname: '/confidentialite'
     })

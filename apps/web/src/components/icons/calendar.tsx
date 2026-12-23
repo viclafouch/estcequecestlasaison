@@ -1,6 +1,8 @@
 import type { IconProps } from './types'
 
-export const IconCalendar = ({ className }: IconProps) => {
+type IconCalendarProps = IconProps
+
+export const IconCalendar = ({ className }: IconCalendarProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

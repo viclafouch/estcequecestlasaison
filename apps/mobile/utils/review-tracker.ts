@@ -22,7 +22,19 @@ function getDaysSince(isoDate: string) {
 function getViewedSlugs() {
   const viewedSlugsJson = Storage.getItemSync(KEYS.viewedSlugs)
 
-  return viewedSlugsJson ? (JSON.parse(viewedSlugsJson) as string[]) : []
+  if (!viewedSlugsJson) {
+    return []
+  }
+
+  const viewedSlugs: unknown = JSON.parse(viewedSlugsJson)
+
+  if (!Array.isArray(viewedSlugs)) {
+    return []
+  }
+
+  return viewedSlugs.filter((slug) => {
+    return typeof slug === 'string'
+  })
 }
 
 function getRequestCount() {

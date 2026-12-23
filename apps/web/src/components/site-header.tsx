@@ -6,9 +6,9 @@ import { SITE_NAME_DISPLAY } from '@/constants/site'
 import { useSearch } from '@/hooks/use-search'
 import { cn } from '@/lib/cn'
 import { BurgerMenu } from './burger-menu'
-import type { AvailableIconName } from './icons'
-import { ProduceIcon } from './icons'
-import { IconButton, iconButtonVariants } from './ui/icon-button'
+import { type AvailableIconName, ProduceIcon } from './icons'
+import { IconButton } from './ui/icon-button'
+import { iconButtonVariants } from './ui/icon-button-variants'
 
 type CategoryTab = {
   type: ProduceType | 'all'

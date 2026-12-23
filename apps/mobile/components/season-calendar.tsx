@@ -1,8 +1,10 @@
 import React from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { cn } from 'heroui-native'
-import type { Month, Produce, SeasonStatus } from '@estcequecestlasaison/shared'
 import {
+  type Month,
+  type Produce,
+  type SeasonStatus,
   ALL_MONTHS,
   getSeasonRangeLabel,
   getShortMonthName,

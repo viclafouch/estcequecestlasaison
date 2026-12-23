@@ -1,16 +1,18 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import type { Font } from 'satori'
-import satori from 'satori'
+import satori, { type Font } from 'satori'
 import sharp from 'sharp'
-import type { Month, Produce } from '../packages/shared/src/types'
-import { loadProduceData, matchIsExistingFile } from './utils'
+import { ALL_MONTHS } from '#shared/helpers/date'
+import { PRODUCE_LIST } from '#shared/services/produce-data'
+import type { Produce } from '#shared/types'
+import { matchIsExistingFile } from './utils'
 
 const OUTPUT_DIR = './apps/web/public/images/og'
 const PRODUCE_IMAGES_DIR = './apps/web/public/images/produce'
 const LOGO_PATH = './apps/web/public/logo.png'
 const OG_WIDTH = 1200
 const OG_HEIGHT = 630
+const PRODUCE_IMAGE_SIZE = 280
 
 const GRAY_50 = '#f9fafb'
 const GRAY_200 = '#e5e7eb'
@@ -63,16 +65,12 @@ async function loadProduceImageAsBase64(slug: string) {
   }
 
   const pngBuffer = await sharp(imagePath)
-    .resize(280, 280, { fit: 'cover' })
+    .resize(PRODUCE_IMAGE_SIZE, PRODUCE_IMAGE_SIZE, { fit: 'cover' })
     .png()
     .toBuffer()
 
   return `data:image/png;base64,${pngBuffer.toString('base64')}`
 }
-
-const ALL_MONTHS = [
-  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
-] as const satisfies readonly Month[]
 
 function getSeasonMonths(produce: Produce) {
   return new Set(
@@ -110,8 +108,8 @@ function buildImageColumn(imageBase64: string) {
   return div(
     {
       display: 'flex',
-      width: 280,
-      height: 280,
+      width: PRODUCE_IMAGE_SIZE,
+      height: PRODUCE_IMAGE_SIZE,
       borderRadius: 24,
       overflow: 'hidden',
       marginLeft: 40,
@@ -121,10 +119,10 @@ function buildImageColumn(imageBase64: string) {
       type: 'img',
       props: {
         src: imageBase64,
-        width: 280,
-        height: 280
+        width: PRODUCE_IMAGE_SIZE,
+        height: PRODUCE_IMAGE_SIZE
       }
-    } as SatoriNode
+    }
   )
 }
 
@@ -303,6 +301,7 @@ async function buildDefaultImage() {
 }
 
 async function generatePng(element: SatoriNode, fonts: Font[]) {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- satori renders plain { type, props } objects but types its input as a ReactNode
   const svg = await satori(element as Parameters<typeof satori>[0], {
     width: OG_WIDTH,
     height: OG_HEIGHT,
@@ -372,8 +371,6 @@ async function run() {
 
   await mkdir(OUTPUT_DIR, { recursive: true })
 
-  const produceList = await loadProduceData()
-
   const defaultResult = await generateImageIfMissing({
     outputPath: join(OUTPUT_DIR, 'default.png'),
     element: await buildDefaultImage(),
@@ -383,7 +380,7 @@ async function run() {
 
   const produceResults = []
 
-  for (const produce of produceList) {
+  for (const produce of PRODUCE_LIST) {
     const result = await generateImageIfMissing({
       outputPath: join(OUTPUT_DIR, `${produce.slug}.png`),
       element: await buildProduceImage(produce),
@@ -406,4 +403,8 @@ async function run() {
   )
 }
 
-run().catch(console.error)
+try {
+  await run()
+} catch (error) {
+  console.error(error)
+}

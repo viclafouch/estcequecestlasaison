@@ -57,7 +57,7 @@ export const BurgerMenu = () => {
               {BURGER_NAV_LINKS.map((link) => {
                 const isActive = link.exact
                   ? location.pathname === link.to
-                  : location.pathname.startsWith(link.to as string)
+                  : location.pathname.startsWith(link.to)
                 const Icon = link.icon
 
                 return (

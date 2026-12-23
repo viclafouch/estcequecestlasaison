@@ -1,12 +1,10 @@
 import React from 'react'
 import { ChevronDown } from 'lucide-react'
-import type {
-  BadgeVariant,
-  Month,
-  Produce,
-  ProduceBadge
-} from '@estcequecestlasaison/shared'
 import {
+  type BadgeVariant,
+  type Month,
+  type Produce,
+  type ProduceBadge,
   getDefaultProduceBadge,
   getPreviousMonth,
   matchIsInSeason,
@@ -21,7 +19,7 @@ import { SeasonCalendar } from '@/components/season-calendar'
 import { SiteHeader } from '@/components/site-header'
 import { BADGE_VARIANT_TO_SEASON, SEASON_DOT_STYLES } from '@/constants/season'
 import { produceSeo } from '@/lib/seo'
-import { getSlugPageData } from '@/server/produce'
+import { getSlugPageData } from '@/server/produce.functions'
 
 type SeasonDisplay = {
   label: string
@@ -60,8 +58,8 @@ function getSeasonDisplay({
 
   if (intensity === 'partial') {
     const previousMonth = getPreviousMonth(month)
-    const wasInSeasonLastMonth = matchIsInSeason(produce, previousMonth)
-    const label = wasInSeasonLastMonth ? 'Fin de saison' : 'Début de saison'
+    const isInSeasonLastMonth = matchIsInSeason(produce, previousMonth)
+    const label = isInSeasonLastMonth ? 'Fin de saison' : 'Début de saison'
 
     return {
       label,
@@ -93,12 +91,12 @@ const ProductPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <SiteHeader />
-      {jsonLd.map((schema, index) => {
+      {jsonLd.map((schema) => {
         return (
           <script
-            key={index}
+            key={schema}
             type="application/ld+json"
-            // oxlint-disable-next-line react/no-danger
+            // oxlint-disable-next-line react/no-danger -- the JSON-LD is serialized from our own data, and React has no other way to fill a script
             dangerouslySetInnerHTML={{ __html: schema }}
           />
         )

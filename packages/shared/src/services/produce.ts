@@ -1,4 +1,4 @@
-import { getCurrentMonth } from '../helpers/date'
+import { getCurrentMonth } from '#src/helpers/date'
 import {
   filterProduceByType,
   getDefaultProduceBadge,
@@ -8,8 +8,8 @@ import {
   matchIsInSeason,
   sortProduceByNextSeason,
   sortProduceBySeasonEnd
-} from '../helpers/season'
-import type { Month, Produce } from '../types'
+} from '#src/helpers/season'
+import type { Month, Produce } from '#src/types'
 import { PRODUCE_LIST, searchProduce } from './produce-data'
 
 const MAX_SEARCH_SUGGESTIONS = 5

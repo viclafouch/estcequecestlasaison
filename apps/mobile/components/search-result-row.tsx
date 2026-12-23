@@ -9,7 +9,6 @@ import {
 } from '@estcequecestlasaison/shared'
 import { ProduceAvatar } from '@/components/produce-avatar'
 import { BADGE_TEXT_CLASSES } from '@/components/season-badge'
-import type { ProduceImageSlug } from '@/constants/produce-images'
 
 type SearchResultRowProps = {
   produce: Produce
@@ -27,11 +26,7 @@ export const SearchResultRow = React.memo(
           accessibilityRole="link"
           accessibilityLabel={produce.name}
         >
-          <ProduceAvatar
-            slug={produce.slug as ProduceImageSlug}
-            name={produce.name}
-            size="md"
-          />
+          <ProduceAvatar slug={produce.slug} name={produce.name} size="md" />
           <Text
             className="flex-1 text-base font-medium text-black"
             numberOfLines={1}

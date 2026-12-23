@@ -1,7 +1,10 @@
 import { ChevronUp } from 'lucide-react'
-import type { Month } from '@estcequecestlasaison/shared'
-import { ALL_MONTHS, getMonthName } from '@estcequecestlasaison/shared'
-import { useMonthBarScroll } from '../hooks/use-month-bar-scroll'
+import {
+  type Month,
+  ALL_MONTHS,
+  getMonthName
+} from '@estcequecestlasaison/shared'
+import { useMonthBarScroll } from '@/hooks/use-month-bar-scroll'
 
 const MONTH_SETS = [0, 1, 2] as const
 

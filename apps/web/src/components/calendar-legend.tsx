@@ -5,7 +5,7 @@ type LegendEntry = {
   label: string
 }
 
-export const LEGEND_ENTRIES = [
+const LEGEND_ENTRIES = [
   {
     dotClassName: `size-2.5 ${SEASON_DOT_STYLES.peak.className}`,
     label: SEASON_DOT_STYLES.peak.label

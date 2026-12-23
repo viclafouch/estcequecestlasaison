@@ -12,7 +12,7 @@ type UseCarouselScrollParams = {
 export function useCarouselScroll({
   gap = DEFAULT_GAP
 }: UseCarouselScrollParams = {}) {
-  const scrollContainerRef = React.useRef<HTMLDivElement>(null)
+  const scrollContainerRef = React.useRef<HTMLElement>(null)
   const [canScrollLeft, setCanScrollLeft] = React.useState(false)
   const [canScrollRight, setCanScrollRight] = React.useState(false)
   const [hasOverflow, setHasOverflow] = React.useState(false)

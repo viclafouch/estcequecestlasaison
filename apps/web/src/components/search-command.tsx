@@ -8,8 +8,8 @@ import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { INSTANT_TRANSITION, SCALE_TRANSITION } from '@/constants/animation'
 import { searchSuggestionsOptions } from '@/constants/queries'
-import { matchIsMacPlatform } from '@/helpers/platform'
 import { cn } from '@/lib/cn'
+import { matchIsMacPlatform } from '@/utils/platform'
 import { ProduceAvatar } from './produce-avatar'
 import { ProduceBadge } from './produce-badge'
 
@@ -151,19 +151,14 @@ const SearchCommandContent = ({ onClose }: SearchCommandContentProps) => {
                 <div className="flex flex-col items-center gap-2 px-4 py-10">
                   <Search className="size-8 text-gray-300" aria-hidden="true" />
                   <p className="text-sm text-gray-400">
-                    Tapez le nom d'un fruit ou légume
+                    Tapez le nom d&apos;un fruit ou légume
                   </p>
                 </div>
               )}
             </Command.List>
-            <div
-              role="status"
-              aria-live="polite"
-              aria-atomic="true"
-              className="sr-only"
-            >
+            <output aria-live="polite" aria-atomic="true" className="sr-only">
               {getResultMessage()}
-            </div>
+            </output>
           </Command>
           <div className="hidden items-center justify-between border-t border-gray-200 px-4 py-2.5 md:flex">
             <span className="text-xs text-gray-400">

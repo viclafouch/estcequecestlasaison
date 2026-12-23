@@ -1,9 +1,14 @@
 import React from 'react'
-import type { LucideIcon } from 'lucide-react'
-import { ChevronLeft, ChevronRight, Leaf, Sprout } from 'lucide-react'
-import { Drawer } from 'vaul'
-import type { Month } from '@estcequecestlasaison/shared'
 import {
+  type LucideIcon,
+  ChevronLeft,
+  ChevronRight,
+  Leaf,
+  Sprout
+} from 'lucide-react'
+import { Drawer } from 'vaul'
+import {
+  type Month,
   getMonthName,
   getNextMonth,
   getPreviousMonth
@@ -11,7 +16,8 @@ import {
 import { ProduceIcon } from './icons'
 import { ProduceAvatar } from './produce-avatar'
 import { CardSection } from './ui/card-section'
-import { IconButton, iconButtonVariants } from './ui/icon-button'
+import { IconButton } from './ui/icon-button'
+import { iconButtonVariants } from './ui/icon-button-variants'
 import { Pill } from './ui/pill'
 
 const MAX_VISIBLE_ICONS = 5

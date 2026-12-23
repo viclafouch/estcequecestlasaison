@@ -24,8 +24,6 @@ Versions exactes → voir `package.json` ou `.claude/plan-mobile.md`
 - `StyleSheet.absoluteFill` sur Image/Pressable dans un `<Link asChild>`
 - Propriétés non supportées par Uniwind (`letterSpacing`, percentage heights sur LinearGradient)
 
-Quand `StyleSheet` est utilisé, **chaque clé doit être justifiée par un commentaire au-dessus** expliquant pourquoi Tailwind n'est pas possible.
-
 ---
 
 ## Plan

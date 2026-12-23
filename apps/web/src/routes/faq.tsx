@@ -5,11 +5,15 @@ import { SiteHeader } from '@/components/site-header'
 import { FAQ_ITEMS } from '@/constants/faq'
 import { seo } from '@/lib/seo'
 
-const FAQ_RICH_ANSWERS: Partial<Record<string, React.ReactNode>> = {
+type FaqRichAnswers = Partial<
+  Record<(typeof FAQ_ITEMS)[number]['id'], React.ReactNode>
+>
+
+const FAQ_RICH_ANSWERS: FaqRichAnswers = {
   presentation: (
     <>
       <strong>estcequecestlasaison.fr</strong> est un outil{' '}
-      <strong>gratuit</strong> que j'ai créé pour vous aider à connaître la{' '}
+      <strong>gratuit</strong> que j&apos;ai créé pour vous aider à connaître la{' '}
       <strong>saisonnalité</strong> des fruits et légumes en{' '}
       <strong>France métropolitaine</strong>. Consultez le calendrier interactif
       mois par mois pour savoir quels produits sont de saison et faire de
@@ -19,7 +23,7 @@ const FAQ_RICH_ANSWERS: Partial<Record<string, React.ReactNode>> = {
   sources: (
     <>
       Les données sont issues de <strong>sources officielles</strong> et
-      reconnues&nbsp;: l'
+      reconnues&nbsp;: l&apos;
       <a
         href="https://www.aprifel.com"
         target="_blank"
@@ -28,7 +32,7 @@ const FAQ_RICH_ANSWERS: Partial<Record<string, React.ReactNode>> = {
       >
         APRIFEL
       </a>{' '}
-      (Agence pour la recherche et l'information en fruits et légumes),{' '}
+      (Agence pour la recherche et l&apos;information en fruits et légumes),{' '}
       <a
         href="https://www.lesfruitsetlegumesfrais.com"
         target="_blank"
@@ -44,9 +48,9 @@ const FAQ_RICH_ANSWERS: Partial<Record<string, React.ReactNode>> = {
         rel="noopener noreferrer"
         className="text-link"
       >
-        Ministère de l'Agriculture
+        Ministère de l&apos;Agriculture
       </a>{' '}
-      et l'
+      et l&apos;
       <a
         href="https://ciqual.anses.fr"
         target="_blank"
@@ -62,8 +66,8 @@ const FAQ_RICH_ANSWERS: Partial<Record<string, React.ReactNode>> = {
     <>
       Oui, les données sont <strong>croisées</strong> à partir de plusieurs{' '}
       <strong>sources officielles françaises</strong> pour garantir leur
-      exactitude. Si vous constatez une erreur, n'hésitez pas à me le signaler
-      via{' '}
+      exactitude. Si vous constatez une erreur, n&apos;hésitez pas à me le
+      signaler via{' '}
       <a
         href="https://www.linkedin.com/in/victordelafouchardiere"
         target="_blank"
@@ -90,7 +94,7 @@ const FAQ_RICH_ANSWERS: Partial<Record<string, React.ReactNode>> = {
       <strong>pic de disponibilité</strong>, avec le meilleur goût et le
       meilleur prix. <strong>Début ou fin de saison</strong>&nbsp;: le produit
       est disponible mais pas à son pic, la qualité et le prix peuvent varier.{' '}
-      <strong>Hors saison</strong>&nbsp;: le produit n'est pas disponible
+      <strong>Hors saison</strong>&nbsp;: le produit n&apos;est pas disponible
       localement en France.
     </>
   ),
@@ -99,16 +103,16 @@ const FAQ_RICH_ANSWERS: Partial<Record<string, React.ReactNode>> = {
       Manger de saison présente de <strong>nombreux avantages</strong>&nbsp;: un{' '}
       <strong>meilleur goût</strong> car les produits sont récoltés à maturité,
       une <strong>valeur nutritionnelle supérieure</strong>, des{' '}
-      <strong>prix plus avantageux</strong> grâce à l'abondance de l'offre, et
-      un <strong>impact environnemental réduit</strong> avec moins de transport
-      et de stockage.
+      <strong>prix plus avantageux</strong> grâce à l&apos;abondance de
+      l&apos;offre, et un <strong>impact environnemental réduit</strong> avec
+      moins de transport et de stockage.
     </>
   ),
   createur: (
     <>
       <strong>estcequecestlasaison.fr</strong> est un projet créé par{' '}
       <strong>Victor de la Fouchardière</strong>, développeur web passionné par
-      l'alimentation de saison. Retrouvez-moi sur{' '}
+      l&apos;alimentation de saison. Retrouvez-moi sur{' '}
       <a
         href="https://www.linkedin.com/in/victordelafouchardiere"
         target="_blank"
@@ -185,7 +189,7 @@ const FAQ_RICH_ANSWERS: Partial<Record<string, React.ReactNode>> = {
   )
 }
 
-type FaqAccordionItemParams = {
+type FaqAccordionItemProps = {
   id: string
   question: string
   children: React.ReactNode
@@ -199,7 +203,7 @@ const FaqAccordionItem = ({
   children,
   isExpanded,
   onToggle
-}: FaqAccordionItemParams) => {
+}: FaqAccordionItemProps) => {
   return (
     <div
       itemScope
@@ -230,12 +234,11 @@ const FaqAccordionItem = ({
           />
         </button>
       </h2>
-      <div
+      <section
         itemScope
         itemProp="acceptedAnswer"
         itemType="https://schema.org/Answer"
         id={`faq-panel-${id}`}
-        role="region"
         aria-labelledby={`faq-heading-${id}`}
         data-expanded={isExpanded || undefined}
         className="faq-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 data-expanded:grid-rows-[1fr]"
@@ -248,7 +251,7 @@ const FaqAccordionItem = ({
             {children}
           </p>
         </div>
-      </div>
+      </section>
     </div>
   )
 }
@@ -307,7 +310,7 @@ export const Route = createFileRoute('/faq')({
     return seo({
       title: 'Questions fréquentes',
       description:
-        'Retrouvez les réponses à vos questions sur estcequecestlasaison.fr\u00a0: sources des données, saisonnalité, contact et plus encore.',
+        'Retrouvez les réponses à vos questions sur estcequecestlasaison.fr\u00A0: sources des données, saisonnalité, contact et plus encore.',
       keywords:
         'faq, questions fréquentes, saisonnalité, fruits et légumes de saison, sources données',
       pathname: '/faq'

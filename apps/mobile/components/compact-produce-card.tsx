@@ -14,10 +14,7 @@ import {
   BADGE_DOT_CLASSES,
   BADGE_TEXT_CLASSES
 } from '@/components/season-badge'
-import {
-  getProduceImage,
-  type ProduceImageSlug
-} from '@/constants/produce-images'
+import { getProduceImage } from '@/constants/produce-images'
 import { squircle } from '@/constants/styles'
 
 type CompactProduceCardProps = {
@@ -28,7 +25,7 @@ type CompactProduceCardProps = {
 export const CompactProduceCard = React.memo(
   ({ produce, month }: CompactProduceCardProps) => {
     const badge = getProduceBadge({ produce, month, section: 'in-season' })
-    const imageSource = getProduceImage(produce.slug as ProduceImageSlug)
+    const imageSource = getProduceImage(produce.slug)
     const [gradientDark] = useCSSVariable(['--color-gradient-dark'])
 
     return (
@@ -87,11 +84,9 @@ export const CompactProduceCard = React.memo(
 const CARD_HEIGHT = 220
 
 const styles = StyleSheet.create({
-  // Runtime-computed fixed height for FlashList layout
   card: {
     height: CARD_HEIGHT
   },
-  // Percentage height on LinearGradient doesn't resolve via Uniwind className
   gradient: {
     position: 'absolute',
     bottom: 0,

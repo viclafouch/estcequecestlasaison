@@ -1,10 +1,39 @@
-import type { Month } from '../types'
+import type { Month } from '#src/types'
 
 const PARIS_TIMEZONE = 'Europe/Paris'
 
-export const ALL_MONTHS = [
-  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
-] as const satisfies Month[]
+const MONTH_NUMBERS = {
+  january: 1,
+  february: 2,
+  march: 3,
+  april: 4,
+  may: 5,
+  june: 6,
+  july: 7,
+  august: 8,
+  september: 9,
+  october: 10,
+  november: 11,
+  december: 12
+} as const satisfies Record<string, Month>
+
+const SHORT_MONTH_NAME_LENGTH = 3
+const REFERENCE_YEAR = 2024
+
+export const ALL_MONTHS = Object.values(MONTH_NUMBERS)
+export const MONTHS_IN_YEAR = 12
+
+export function toMonth(value: number) {
+  const matchingMonth = ALL_MONTHS.find((month) => {
+    return month === value
+  })
+
+  if (matchingMonth === undefined) {
+    throw new RangeError(`${value} is not a month between 1 and 12`)
+  }
+
+  return matchingMonth
+}
 
 export function getCurrentMonth() {
   const parisMonth = new Intl.DateTimeFormat('fr-FR', {
@@ -12,7 +41,7 @@ export function getCurrentMonth() {
     month: 'numeric'
   }).format(new Date())
 
-  return Number(parisMonth) as Month
+  return toMonth(Number(parisMonth))
 }
 
 export function getCurrentYear() {
@@ -25,11 +54,11 @@ export function getCurrentYear() {
 }
 
 export function getPreviousMonth(month: Month) {
-  return (month === 1 ? 12 : month - 1) as Month
+  return toMonth(month === 1 ? MONTHS_IN_YEAR : month - 1)
 }
 
 export function getNextMonth(month: Month) {
-  return (month === 12 ? 1 : month + 1) as Month
+  return toMonth(month === MONTHS_IN_YEAR ? 1 : month + 1)
 }
 
 const MONTH_NAME_CACHE = new Map<Month, string>()
@@ -42,12 +71,14 @@ export function getMonthName(month: Month) {
     return cached
   }
 
-  const name = MONTH_NAME_FORMATTER.format(new Date(2024, month - 1, 1))
+  const name = MONTH_NAME_FORMATTER.format(
+    new Date(REFERENCE_YEAR, month - 1, 1)
+  )
   MONTH_NAME_CACHE.set(month, name)
 
   return name
 }
 
 export function getShortMonthName(month: Month) {
-  return getMonthName(month).slice(0, 3)
+  return getMonthName(month).slice(0, SHORT_MONTH_NAME_LENGTH)
 }

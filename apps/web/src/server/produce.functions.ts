@@ -3,8 +3,15 @@ import type { Month } from '@estcequecestlasaison/shared'
 import { createServerFn } from '@tanstack/react-start'
 import { produceJsonLd } from '@/lib/seo'
 
+const MAX_QUERY_LENGTH = 200
+const LAST_MONTH = 12
+
+function matchIsMonth(value: number): value is Month {
+  return Number.isInteger(value) && value >= 1 && value <= LAST_MONTH
+}
+
 const searchSuggestionsInputSchema = z.object({
-  query: z.string().max(200)
+  query: z.string().max(MAX_QUERY_LENGTH)
 })
 
 const calendarInputSchema = z.object({
@@ -15,17 +22,10 @@ const slugInputSchema = z.object({
   slug: z.string().min(1).trim().toLowerCase()
 })
 
-const monthSchema = z
-  .number()
-  .int()
-  .min(1)
-  .max(12)
-  .transform((value) => {
-    return value as Month
-  })
+const monthSchema = z.number().int().min(1).max(LAST_MONTH).refine(matchIsMonth)
 
 const groupedProduceInputSchema = z.object({
-  searchQuery: z.string().max(200),
+  searchQuery: z.string().max(MAX_QUERY_LENGTH),
   category: z.enum(['all', 'fruit', 'vegetable']),
   month: monthSchema
 })

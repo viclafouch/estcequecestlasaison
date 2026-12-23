@@ -1,4 +1,4 @@
-import { clientEnv } from '@/constants/env'
+import { clientEnv } from '@/env'
 
 export const SITE_NAME = 'Estcequecestlasaison'
 export const SITE_NAME_DISPLAY = 'estcequecestlasaison'

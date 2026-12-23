@@ -1,7 +1,7 @@
 import React from 'react'
 import { Pressable, ScrollView, Share, Text, View } from 'react-native'
 import { Stack, useLocalSearchParams } from 'expo-router'
-import * as StoreReview from 'expo-store-review'
+import { isAvailableAsync, requestReview } from 'expo-store-review'
 import { Surface } from 'heroui-native'
 import {
   getShareText,
@@ -14,7 +14,7 @@ import { ProduceCarousel } from '@/components/produce-carousel'
 import { ProductHero } from '@/components/product-hero'
 import { SeasonAlternatives } from '@/components/season-alternatives'
 import { SeasonCalendar } from '@/components/season-calendar'
-import { SUPPORTS_TOOLBAR } from '@/constants/styles'
+import { HAS_TOOLBAR_SUPPORT } from '@/constants/styles'
 import { saveLastViewedSlug } from '@/utils/last-viewed'
 import {
   recordReviewRequest,
@@ -22,12 +22,21 @@ import {
   trackProductView
 } from '@/utils/review-tracker'
 
+async function requestReviewWhenAvailable() {
+  const isAvailable = await isAvailableAsync()
+
+  if (isAvailable) {
+    void requestReview()
+    recordReviewRequest()
+  }
+}
+
 const NotFoundScreen = () => {
   return (
     <View className="flex-1 items-center justify-center bg-white px-4">
       <Stack.Screen options={{ title: 'Produit introuvable' }} />
       <Text className="text-lg font-semibold text-black text-center">
-        Ce produit n'existe pas.
+        Ce produit n&apos;existe pas.
       </Text>
     </View>
   )
@@ -42,12 +51,7 @@ const ProductScreen = () => {
     saveLastViewedSlug(slug)
 
     if (shouldRequestReview()) {
-      void StoreReview.isAvailableAsync().then((isAvailable) => {
-        if (isAvailable) {
-          void StoreReview.requestReview()
-          recordReviewRequest()
-        }
-      })
+      void requestReviewWhenAvailable()
     }
   }, [slug])
 
@@ -150,9 +154,10 @@ const ProductScreen = () => {
           headerTransparent: true,
           headerShadowVisible: false,
           headerTintColor: '#FFFFFF',
-          headerRight: SUPPORTS_TOOLBAR
+          headerRight: HAS_TOOLBAR_SUPPORT
             ? undefined
-            : () => {
+            : // oxlint-disable-next-line react/no-unstable-nested-components -- React Navigation calls headerRight as a function, it never mounts it as a component
+              () => {
                 return (
                   <Pressable
                     onPress={handleShare}
@@ -166,7 +171,7 @@ const ProductScreen = () => {
               }
         }}
       />
-      {SUPPORTS_TOOLBAR ? (
+      {HAS_TOOLBAR_SUPPORT ? (
         <Stack.Toolbar placement="right">
           <Stack.Toolbar.Button
             icon="square.and.arrow.up"
@@ -179,4 +184,5 @@ const ProductScreen = () => {
   )
 }
 
+// oxlint-disable-next-line import/no-default-export -- Expo Router reads a route from its default export
 export default ProductScreen

@@ -6,9 +6,9 @@ import {
   useMotionValue,
   useSpring
 } from 'motion/react'
-import { cn } from '../../lib/cn'
+import { cn } from '@/lib/cn'
 
-type CountingNumberProps = React.ComponentProps<'span'> & {
+export type CountingNumberProps = React.ComponentProps<'span'> & {
   number: number
   fromNumber?: number
   padStart?: boolean
@@ -55,7 +55,7 @@ function formatNumber({
 
 const DEFAULT_TRANSITION: SpringOptions = { stiffness: 500, damping: 50 }
 
-const CountingNumber = ({
+export const CountingNumber = ({
   ref,
   number,
   fromNumber,
@@ -70,9 +70,12 @@ const CountingNumber = ({
   ...props
 }: CountingNumberProps) => {
   const localRef = React.useRef<HTMLSpanElement>(null)
-  React.useImperativeHandle(ref as React.Ref<HTMLSpanElement>, () => {
-    return localRef.current as HTMLSpanElement
-  })
+  React.useImperativeHandle<HTMLSpanElement | null, HTMLSpanElement | null>(
+    ref,
+    () => {
+      return localRef.current
+    }
+  )
 
   const finalIntLength = Math.floor(Math.abs(number)).toString().length
 
@@ -122,12 +125,9 @@ const CountingNumber = ({
       className={cn('tabular-nums', className)}
       data-slot="counting-number"
       ref={localRef}
-      {...(props as Record<string, unknown>)}
+      {...props}
     >
       {initialText}
     </span>
   )
 }
-
-export { CountingNumber, type CountingNumberProps }
-export default CountingNumber
