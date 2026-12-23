@@ -49,6 +49,17 @@ pnpm format:check # OxFormat check
 pnpm test        # Vitest
 ```
 
+### Builds mobile (EAS CLI)
+
+```bash
+cd apps/mobile
+npx eas-cli build --platform ios --profile production    # Build iOS (cloud)
+npx eas-cli build --platform android --profile production # Build Android (cloud)
+npx eas-cli submit --platform ios --latest               # Soumettre à l'App Store
+```
+
+> Ne pas utiliser Xcode Archive local (bloqué par `com.apple.provenance` sur macOS 26).
+
 ---
 
 ## MCP Servers
