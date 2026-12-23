@@ -35,7 +35,7 @@ const monthStatsInputSchema = z.object({
 })
 
 export const getSearchSuggestions = createServerFn({ method: 'GET' })
-  .inputValidator(searchSuggestionsInputSchema)
+  .validator(searchSuggestionsInputSchema)
   .handler(async ({ data }) => {
     const { getSearchSuggestions: getSearchSuggestionsShared } =
       await import('@estcequecestlasaison/shared/services')
@@ -44,7 +44,7 @@ export const getSearchSuggestions = createServerFn({ method: 'GET' })
   })
 
 export const getSlugPageData = createServerFn({ method: 'GET' })
-  .inputValidator(slugInputSchema)
+  .validator(slugInputSchema)
   .handler(async ({ data }) => {
     const { getProductBySlug } =
       await import('@estcequecestlasaison/shared/services')
@@ -64,7 +64,7 @@ export const getSlugPageData = createServerFn({ method: 'GET' })
   })
 
 export const getGroupedProduceData = createServerFn({ method: 'GET' })
-  .inputValidator(groupedProduceInputSchema)
+  .validator(groupedProduceInputSchema)
   .handler(async ({ data }) => {
     const { getGroupedProduce } =
       await import('@estcequecestlasaison/shared/services')
@@ -77,7 +77,7 @@ export const getGroupedProduceData = createServerFn({ method: 'GET' })
   })
 
 export const getMonthStatsData = createServerFn({ method: 'GET' })
-  .inputValidator(monthStatsInputSchema)
+  .validator(monthStatsInputSchema)
   .handler(async ({ data }) => {
     const { getMonthStatsData: getMonthStatsDataShared } =
       await import('@estcequecestlasaison/shared/services')
@@ -86,7 +86,7 @@ export const getMonthStatsData = createServerFn({ method: 'GET' })
   })
 
 export const getCalendarData = createServerFn({ method: 'GET' })
-  .inputValidator(calendarInputSchema)
+  .validator(calendarInputSchema)
   .handler(async ({ data }) => {
     const { getCalendarData: getCalendarDataShared } =
       await import('@estcequecestlasaison/shared/services')
