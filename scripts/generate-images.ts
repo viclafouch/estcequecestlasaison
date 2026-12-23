@@ -4,14 +4,14 @@ import { join } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { generateImage } from '@tanstack/ai'
 import { geminiImage } from '@tanstack/ai-gemini'
+import { matchIsExistingFile } from '#scripts/utils'
 import { PRODUCE_LIST } from '#shared/services/produce-data'
 import type { Produce } from '#shared/types'
-import { matchIsExistingFile } from './utils'
 
 const OUTPUT_DIR = './generated-images'
 const DELAY_MS = 2000
 
-// oxlint-disable-next-line node/no-process-env -- the CLI reads the key that `tsx --env-file` loads
+// oxlint-disable-next-line node/no-process-env -- the CLI reads the key that `node --env-file` loads
 if (!process.env.GOOGLE_API_KEY && !process.env.GEMINI_API_KEY) {
   console.error('Missing GOOGLE_API_KEY environment variable.')
   console.error('Get your key at https://aistudio.google.com/apikey')

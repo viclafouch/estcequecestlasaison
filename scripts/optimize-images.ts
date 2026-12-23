@@ -1,7 +1,7 @@
 import { mkdir, readdir } from 'node:fs/promises'
 import { join, parse } from 'node:path'
 import sharp from 'sharp'
-import { matchIsExistingFile } from './utils'
+import { matchIsExistingFile } from '#scripts/utils'
 
 const INPUT_DIR = './generated-images'
 const WEB_OUTPUT_DIR = './apps/web/public/images/produce'

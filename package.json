@@ -21,6 +21,7 @@
   },
   "type": "module",
   "imports": {
+    "#scripts/*": "./scripts/*.ts",
     "#shared/*": "./packages/shared/src/*.ts"
   },
   "scripts": {
@@ -33,9 +34,9 @@
     "format:check": "oxfmt --check",
     "test": "vitest run",
     "prepare": "husky",
-    "generate-images": "npx tsx --env-file=.env.local scripts/generate-images.ts",
-    "optimize-images": "npx tsx scripts/optimize-images.ts",
-    "generate-og": "npx tsx scripts/generate-og-images.ts"
+    "generate-images": "node --env-file=.env.local scripts/generate-images.ts",
+    "optimize-images": "node scripts/optimize-images.ts",
+    "generate-og": "node scripts/generate-og-images.ts"
   },
   "dependencies": {
     "@tanstack/ai": "^0.3.0",
@@ -44,6 +45,7 @@
   "devDependencies": {
     "@tanstack/eslint-plugin-query": "^5.108.9",
     "@tanstack/eslint-plugin-router": "^1.163.1",
+    "@types/node": "^26.6.12",
     "@viclafouch/oxc-config": "3.0.0",
     "eslint-plugin-react-native": "^5.0.0",
     "husky": "^9.1.7",
@@ -56,7 +58,7 @@
     "vitest": "^4.0.18"
   },
   "engines": {
-    "node": ">=22.18"
+    "node": "26.x"
   },
   "packageManager": "pnpm@10.30.0+sha512.2b5753de015d480eeb88f5b5b61e0051f05b4301808a82ec8b840c9d2adf7748eb352c83f5c1593ca703ff1017295bc3fdd3119abb9686efc96b9fcb18200937"
 }

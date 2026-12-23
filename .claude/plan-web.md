@@ -21,7 +21,7 @@ Site web permettant de connaitre la saisonnalite des fruits et legumes en France
 | Recherche | Fuse.js (fuzzy search server-side) |
 | Donnees | JSON statique (80 produits, saisons ne changent pas) |
 | Langue | Francais uniquement |
-| Node | >= 20 (22.12.0 en dev) |
+| Node | 26 |
 
 ---
 
