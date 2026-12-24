@@ -6,6 +6,6 @@ export default defineConfig({
   ignorePatterns: [
     'apps/web/src/routeTree.gen.ts',
     'apps/mobile/uniwind-types.d.ts',
-    '.claude/**'
+    '**/*.md'
   ]
 })
