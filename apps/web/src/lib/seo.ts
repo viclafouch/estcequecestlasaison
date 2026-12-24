@@ -26,7 +26,6 @@ type SeoParams = {
   imageAlt?: string
   keywords?: string
   pathname?: string
-  ogType?: string
 }
 
 function buildUrl(pathname: string) {
@@ -53,8 +52,7 @@ export function seo({
   keywords,
   image,
   imageAlt,
-  pathname = '/',
-  ogType = 'website'
+  pathname = '/'
 }: SeoParams) {
   const url = buildUrl(pathname)
   const ogImage = buildOgImageUrl(image)
@@ -62,7 +60,7 @@ export function seo({
 
   const baseMeta = [
     { title },
-    { property: 'og:type', content: ogType },
+    { property: 'og:type', content: 'website' },
     { property: 'og:site_name', content: SITE_NAME },
     { property: 'og:title', content: title },
     { property: 'og:url', content: url },

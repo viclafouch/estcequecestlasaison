@@ -95,9 +95,3 @@
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | BottomSheet rose/rouge au lieu de frosted glass       | `tint="systemMaterial"` capte les couleurs du contenu derrière (images de produits colorés) | Utiliser `tint="extraLight"` pour un frosted glass blanc neutre      |
 | `WARN Unable to get the view config for ExpoBlurView` | Module natif non inclus dans le dev build actuel                                            | Rebuild natif (`npx expo run:ios`) après installation de `expo-blur` |
-
-## Deps cachées
-
-| Package  | Requis par                                                    | Note                                                 |
-| -------- | ------------------------------------------------------------- | ---------------------------------------------------- |
-| `buffer` | `react-native-svg@15.15.1` (import interne dans fetchData.ts) | Ne pas supprimer, pas documenté par react-native-svg |

@@ -27,7 +27,7 @@ export const CalendarPageContent = ({
   pathname,
   breadcrumbs
 }: CalendarPageContentProps) => {
-  const calendarQuery = useSuspenseQuery(calendarOptions('all'))
+  const calendarQuery = useSuspenseQuery(calendarOptions())
 
   const breadcrumbJsonLd = calendarBreadcrumbJsonLd(breadcrumbs)
   const itemListJsonLd = calendarItemListJsonLd({

@@ -51,13 +51,11 @@ export function monthStatsOptions(month: Month) {
   })
 }
 
-type CalendarType = 'all' | ProduceType
-
-export function calendarOptions(type: CalendarType) {
+export function calendarOptions() {
   return queryOptions({
-    queryKey: ['calendar', type],
+    queryKey: ['calendar'],
     queryFn: () => {
-      return getCalendarData({ data: { type } })
+      return getCalendarData({ data: { type: 'all' } })
     }
   })
 }

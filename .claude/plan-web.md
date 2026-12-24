@@ -81,10 +81,7 @@ Coeur du projet, donnees et helpers partages.
 | `filterProduceByType({ produceList, type })` | Filtrer par fruit/legume/all |
 | `groupProduceBySeason({ produceList, currentMonth })` | Grouper en 3 sections (inSeason, comingNextMonth, offSeason) |
 | `sortProduceBySeasonEnd({ produceList, month })` | Trier par fin de saison (nouveaux en premier, annuels en dernier) |
-| `getArrivingProduce({ produceList, month })` | Produits qui arrivent ce mois |
-| `getLeavingProduce({ produceList, month })` | Produits qui partent ce mois |
 | `getMonthStats({ produceList, month })` | Statistiques du mois (total, fruits, legumes, arrivants, partants) |
-| `getSeasonEndMonth({ produce, month })` | Dernier mois consecutif en saison |
 | `getSeasonRangeLabel(produce)` | Label lisible ("Juin a Aout", "Mars") |
 | `getProduceBadge({ produce, month, section })` | Badge contextuel par section |
 | `getDefaultProduceBadge({ produce, month })` | Badge par defaut (sans section) |
@@ -107,7 +104,6 @@ Coeur du projet, donnees et helpers partages.
 | Librairie | Usage |
 |-----------|-------|
 | `fuse.js` | Recherche fuzzy |
-| `zod` | Validation des donnees |
 
 ---
 

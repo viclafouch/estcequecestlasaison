@@ -4,8 +4,6 @@ type FaqItem = {
   answer: string
 }
 
-export type { FaqItem }
-
 export const FAQ_ITEMS = [
   {
     value: 'what-is-season',

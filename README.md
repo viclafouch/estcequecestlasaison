@@ -13,7 +13,7 @@ Fruits and vegetables, static JSON data, French only.
 | ------------------ | --------------------------------------------- |
 | `apps/web/`        | TanStack Start, React 19, Tailwind CSS 4      |
 | `apps/mobile/`     | Expo 55, React Native, HeroUI Native, Uniwind |
-| `packages/shared/` | Data, types, helpers (Fuse.js, Zod)           |
+| `packages/shared/` | Data, types, helpers (Fuse.js)           |
 | `scripts/`         | Image generation and optimization             |
 
 **Package manager**: pnpm 10 — **Node**: 26
@@ -45,6 +45,7 @@ Fruits and vegetables, static JSON data, French only.
 | `pnpm lint:fix`        | Lint + auto-fix + OxFormat                       |
 | `pnpm format`          | Format code (OxFormat)                           |
 | `pnpm format:check`    | Check formatting                                 |
+| `pnpm fallow`          | Find dead code, copies and complexity (Fallow)   |
 | `pnpm test`            | Unit tests (Vitest)                              |
 | `pnpm generate-images` | Generate produce images (Gemini AI, interactive) |
 | `pnpm optimize-images` | Optimize PNG to WebP (web + mobile)              |

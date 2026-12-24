@@ -7,71 +7,14 @@ import { useCSSVariable } from 'uniwind'
 import {
   type BadgeVariant,
   getDefaultProduceBadge,
-  getPreviousMonth,
-  matchIsInSeason,
-  matchIsInSeasonAllYear,
+  getSeasonDisplay,
   type Month,
-  type Produce,
-  type ProduceBadge
+  type Produce
 } from '@estcequecestlasaison/shared'
 import { BADGE_DOT_CLASSES } from '@/components/season-badge'
 import { getProduceImage } from '@/constants/produce-images'
 
 const HERO_HEIGHT = 400
-
-type SeasonDisplay = {
-  label: string
-  detail: string | null
-  variant: BadgeVariant
-}
-
-type GetSeasonDisplayParams = {
-  produce: Produce
-  month: Month
-  badge: ProduceBadge
-}
-
-const getSeasonDisplay = ({
-  produce,
-  month,
-  badge
-}: GetSeasonDisplayParams): SeasonDisplay => {
-  if (matchIsInSeasonAllYear(produce)) {
-    return {
-      label: "Disponible toute l'année",
-      detail: null,
-      variant: 'positive'
-    }
-  }
-
-  const intensity = produce.seasons[month]
-
-  if (intensity === 'peak') {
-    return {
-      label: 'En pleine saison',
-      detail: badge.label,
-      variant: badge.variant
-    }
-  }
-
-  if (intensity === 'partial') {
-    const previousMonth = getPreviousMonth(month)
-    const isInSeasonLastMonth = matchIsInSeason(produce, previousMonth)
-    const label = isInSeasonLastMonth ? 'Fin de saison' : 'Début de saison'
-
-    return {
-      label,
-      detail: badge.label,
-      variant: badge.variant
-    }
-  }
-
-  return {
-    label: 'Hors saison',
-    detail: badge.label,
-    variant: 'neutral'
-  }
-}
 
 const SEASON_DETAIL_CLASSES = {
   positive: 'text-season-positive',

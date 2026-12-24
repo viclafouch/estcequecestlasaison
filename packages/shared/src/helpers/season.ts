@@ -15,7 +15,7 @@ export type ProduceSection = 'in-season' | 'coming-next-month' | 'off-season'
 
 export type BadgeVariant = 'positive' | 'warning' | 'neutral'
 
-export type ProduceBadge = {
+type ProduceBadge = {
   label: string
   variant: BadgeVariant
 }
@@ -36,7 +36,7 @@ export function matchIsInSeason(produce: Produce, month: Month) {
   return intensity === 'peak' || intensity === 'partial'
 }
 
-export type FilterProduceByTypeParams = {
+type FilterProduceByTypeParams = {
   produceList: Produce[]
   type: Produce['type'] | 'all'
 }
@@ -54,15 +54,9 @@ export function filterProduceByType({
   })
 }
 
-export type GroupProduceBySeasonParams = {
+type GroupProduceBySeasonParams = {
   produceList: Produce[]
   currentMonth: Month
-}
-
-export type GroupedProduce = {
-  inSeason: Produce[]
-  comingNextMonth: Produce[]
-  offSeason: Produce[]
 }
 
 export function groupProduceBySeason({
@@ -90,15 +84,12 @@ export function groupProduceBySeason({
   }
 }
 
-export type GetArrivingProduceParams = {
+type GetArrivingProduceParams = {
   produceList: Produce[]
   month: Month
 }
 
-export function getArrivingProduce({
-  produceList,
-  month
-}: GetArrivingProduceParams) {
+function getArrivingProduce({ produceList, month }: GetArrivingProduceParams) {
   const previousMonth = getPreviousMonth(month)
 
   return produceList.filter((produce) => {
@@ -109,15 +100,12 @@ export function getArrivingProduce({
   })
 }
 
-export type GetLeavingProduceParams = {
+type GetLeavingProduceParams = {
   produceList: Produce[]
   month: Month
 }
 
-export function getLeavingProduce({
-  produceList,
-  month
-}: GetLeavingProduceParams) {
+function getLeavingProduce({ produceList, month }: GetLeavingProduceParams) {
   const nextMonth = getNextMonth(month)
 
   return produceList.filter((produce) => {
@@ -128,15 +116,7 @@ export function getLeavingProduce({
   })
 }
 
-export type MonthStats = {
-  fruits: number
-  vegetables: number
-  total: number
-  arriving: Produce[]
-  leaving: Produce[]
-}
-
-export type GetMonthStatsParams = {
+type GetMonthStatsParams = {
   produceList: Produce[]
   month: Month
 }
@@ -189,7 +169,7 @@ function getNextSeasonStartMonth({
   return fromMonth
 }
 
-export type SortProduceByNextSeasonParams = {
+type SortProduceByNextSeasonParams = {
   produceList: Produce[]
   month: Month
 }
@@ -221,7 +201,7 @@ export function sortProduceByNextSeason({
     })
 }
 
-export type SortProduceBySeasonEndParams = {
+type SortProduceBySeasonEndParams = {
   produceList: Produce[]
   month: Month
 }
@@ -280,10 +260,7 @@ type GetSeasonEndMonthParams = {
   fromMonth: Month
 }
 
-export function getSeasonEndMonth({
-  produce,
-  fromMonth
-}: GetSeasonEndMonthParams) {
+function getSeasonEndMonth({ produce, fromMonth }: GetSeasonEndMonthParams) {
   let current = fromMonth
 
   for (
@@ -399,7 +376,7 @@ export function getProduceBadge({
 
 const MAX_ALTERNATIVES = 4
 
-export type GetSeasonAlternativesParams = {
+type GetSeasonAlternativesParams = {
   produce: Produce
   month: Month
   allProduce: Produce[]
@@ -444,4 +421,58 @@ export function getDefaultProduceBadge({
   }
 
   return getProduceBadge({ produce, month, section: 'in-season' })
+}
+
+type SeasonDisplay = {
+  label: string
+  detail: string | null
+  variant: BadgeVariant
+}
+
+type GetSeasonDisplayParams = {
+  produce: Produce
+  month: Month
+  badge: ProduceBadge
+}
+
+export function getSeasonDisplay({
+  produce,
+  month,
+  badge
+}: GetSeasonDisplayParams): SeasonDisplay {
+  if (matchIsInSeasonAllYear(produce)) {
+    return {
+      label: "Disponible toute l'année",
+      detail: null,
+      variant: 'positive'
+    }
+  }
+
+  const intensity = produce.seasons[month]
+
+  if (intensity === 'peak') {
+    return {
+      label: 'En pleine saison',
+      detail: badge.label,
+      variant: badge.variant
+    }
+  }
+
+  if (intensity === 'partial') {
+    const previousMonth = getPreviousMonth(month)
+    const isInSeasonLastMonth = matchIsInSeason(produce, previousMonth)
+    const label = isInSeasonLastMonth ? 'Fin de saison' : 'Début de saison'
+
+    return {
+      label,
+      detail: badge.label,
+      variant: badge.variant
+    }
+  }
+
+  return {
+    label: 'Hors saison',
+    detail: badge.label,
+    variant: 'neutral'
+  }
 }

@@ -45,6 +45,44 @@ const RIGHT_COLUMN_TRANSLATE_OFFSET = -20
 const BENTO_GRID_HEIGHT =
   GRID_TOTAL_HEIGHT + CONTAINER_PADDING_TOP + CONTAINER_PADDING_BOTTOM
 
+type UseColumnFadeParams = {
+  scrollY: SharedValue<number>
+  fadeDistance: number
+  translateOffset: number
+}
+
+const useColumnFade = ({
+  scrollY,
+  fadeDistance,
+  translateOffset
+}: UseColumnFadeParams) => {
+  return useAnimatedStyle(() => {
+    const scrollRange = [
+      SCROLL_START_OFFSET,
+      SCROLL_START_OFFSET + fadeDistance
+    ]
+
+    return {
+      opacity: interpolate(
+        scrollY.value,
+        scrollRange,
+        [1, 0],
+        Extrapolation.CLAMP
+      ),
+      transform: [
+        {
+          translateY: interpolate(
+            scrollY.value,
+            scrollRange,
+            [0, translateOffset],
+            Extrapolation.CLAMP
+          )
+        }
+      ]
+    }
+  })
+}
+
 export const BentoGrid = React.memo(
   ({
     lastViewedSlug,
@@ -68,58 +106,16 @@ export const BentoGrid = React.memo(
       }
     })
 
-    const leftColumnStyle = useAnimatedStyle(() => {
-      return {
-        opacity: interpolate(
-          scrollY.value,
-          [
-            SCROLL_START_OFFSET,
-            SCROLL_START_OFFSET + LEFT_COLUMN_FADE_DISTANCE
-          ],
-          [1, 0],
-          Extrapolation.CLAMP
-        ),
-        transform: [
-          {
-            translateY: interpolate(
-              scrollY.value,
-              [
-                SCROLL_START_OFFSET,
-                SCROLL_START_OFFSET + LEFT_COLUMN_FADE_DISTANCE
-              ],
-              [0, LEFT_COLUMN_TRANSLATE_OFFSET],
-              Extrapolation.CLAMP
-            )
-          }
-        ]
-      }
+    const leftColumnStyle = useColumnFade({
+      scrollY,
+      fadeDistance: LEFT_COLUMN_FADE_DISTANCE,
+      translateOffset: LEFT_COLUMN_TRANSLATE_OFFSET
     })
 
-    const rightColumnStyle = useAnimatedStyle(() => {
-      return {
-        opacity: interpolate(
-          scrollY.value,
-          [
-            SCROLL_START_OFFSET,
-            SCROLL_START_OFFSET + RIGHT_COLUMN_FADE_DISTANCE
-          ],
-          [1, 0],
-          Extrapolation.CLAMP
-        ),
-        transform: [
-          {
-            translateY: interpolate(
-              scrollY.value,
-              [
-                SCROLL_START_OFFSET,
-                SCROLL_START_OFFSET + RIGHT_COLUMN_FADE_DISTANCE
-              ],
-              [0, RIGHT_COLUMN_TRANSLATE_OFFSET],
-              Extrapolation.CLAMP
-            )
-          }
-        ]
-      }
+    const rightColumnStyle = useColumnFade({
+      scrollY,
+      fadeDistance: RIGHT_COLUMN_FADE_DISTANCE,
+      translateOffset: RIGHT_COLUMN_TRANSLATE_OFFSET
     })
 
     return (

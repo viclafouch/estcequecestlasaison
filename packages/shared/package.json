@@ -26,8 +26,7 @@
     "typecheck": "tsrs"
   },
   "dependencies": {
-    "fuse.js": "^7.1.0",
-    "zod": "^4.3.6"
+    "fuse.js": "^7.1.0"
   },
   "devDependencies": {}
 }
