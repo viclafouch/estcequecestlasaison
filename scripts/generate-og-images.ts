@@ -378,17 +378,16 @@ async function run() {
     label: 'default'
   })
 
-  const produceResults = []
-
-  for (const produce of PRODUCE_LIST) {
-    const result = await generateImageIfMissing({
-      outputPath: join(OUTPUT_DIR, `${produce.slug}.png`),
-      element: await buildProduceImage(produce),
-      fonts,
-      label: produce.name
+  const produceResults = await Promise.all(
+    PRODUCE_LIST.map(async (produce) => {
+      return generateImageIfMissing({
+        outputPath: join(OUTPUT_DIR, `${produce.slug}.png`),
+        element: await buildProduceImage(produce),
+        fonts,
+        label: produce.name
+      })
     })
-    produceResults.push(result)
-  }
+  )
 
   const results = [defaultResult, ...produceResults]
   const generatedCount = results.filter((result) => {

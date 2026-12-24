@@ -52,7 +52,7 @@ const CategoryTabList = ({
             role="tab"
             aria-selected={isActive}
             onClick={() => {
-              return config.onCategoryChange(tab.type)
+              config.onCategoryChange(tab.type)
             }}
             data-active={isActive || undefined}
             className={cn(

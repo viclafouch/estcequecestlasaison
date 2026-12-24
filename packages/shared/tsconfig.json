@@ -1,19 +1,7 @@
 {
+  "extends": "@viclafouch/tsconfig/base.json",
   "compilerOptions": {
-    "strict": true,
-    "esModuleInterop": true,
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "lib": ["ES2024"],
-    "isolatedModules": true,
-    "resolveJsonModule": true,
-    "allowImportingTsExtensions": true,
-    "skipLibCheck": true,
-    "target": "ES2024",
-    "noUncheckedIndexedAccess": true,
-    "forceConsistentCasingInFileNames": true,
-    "noEmit": true
+    "lib": ["es2023"]
   },
-  "include": ["src/**/*.ts", "src/**/*.json"],
-  "exclude": ["node_modules"]
+  "include": ["src", "*.config.ts"]
 }

@@ -46,7 +46,7 @@ export const SearchBar = ({
             autoComplete="off"
             value={searchQuery}
             onChange={(event) => {
-              return onSearchChange(event.target.value)
+              onSearchChange(event.target.value)
             }}
             placeholder="Rechercher un fruit ou légume…"
             aria-label="Rechercher un fruit ou légume"
@@ -57,7 +57,7 @@ export const SearchBar = ({
           <IconButton
             variant="ghost-muted"
             onClick={() => {
-              return onSearchChange('')
+              onSearchChange('')
             }}
             className="m-2.5"
             aria-label="Effacer la recherche"

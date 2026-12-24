@@ -1,5 +1,6 @@
 import { defineConfig } from 'oxlint'
 import {
+  createNodeFilesOverride,
   hooks,
   imports,
   react,
@@ -9,24 +10,14 @@ import {
 
 export default defineConfig({
   extends: [typescript, react, hooks, reactNative, imports],
-  ignorePatterns: [
-    'metro.config.cjs',
-    'uniwind-types.d.ts',
-    'babel.config.cjs'
-  ],
+  ignorePatterns: ['uniwind-types.d.ts'],
   rules: {
     'react-native/no-raw-text': [
       'error',
       {
-        skip: [
-          'Button.Label',
-          'Card.Title',
-          'Card.Description',
-          'Chip.Label',
-          'Tabs.Label',
-          'NativeTabs.Trigger.Label'
-        ]
+        skip: ['NativeTabs.Trigger.Label']
       }
     ]
-  }
+  },
+  overrides: [createNodeFilesOverride(['metro.config.ts'])]
 })

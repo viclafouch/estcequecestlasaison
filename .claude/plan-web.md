@@ -173,7 +173,7 @@ Coeur du projet, donnees et helpers partages.
 | `vitest` | Tests unitaires |
 | `oxlint` | Linting (config custom @viclafouch/oxc-config) |
 | `oxfmt` | Formatage code |
-| `typescript` | TypeScript 5.9 strict |
+| `tsrs` | TypeScript 7.1 strict, en Rust |
 
 ### Scripts (root)
 
@@ -440,7 +440,7 @@ Validation via `@t3-oss/env-core` + Zod dans `src/env.ts`.
 
 ### CI/CD
 
-- Pre-commit hook (Husky) : `pnpm lint && pnpm format:check` (TypeScript + OxLint + OxFormat)
+- Pre-commit hook (Husky) : `pnpm typecheck && pnpm lint && pnpm format:check` (tsrs + OxLint + OxFormat)
 - Push sur `main` = deploiement automatique Vercel
 
 ---

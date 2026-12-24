@@ -59,6 +59,7 @@ export const CalendarTable = ({
     return buildColumns()
   }, [])
 
+  // oxlint-disable-next-line react/incompatible-library -- TanStack Table 8 returns functions that cannot be memoized, and this app does not run the React Compiler
   const table = useReactTable({
     data: sortedData,
     columns,

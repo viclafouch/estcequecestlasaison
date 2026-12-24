@@ -52,14 +52,15 @@ Variables are defined in `.env.local` at the monorepo root and validated at buil
 
 Run from the monorepo root:
 
-| Command         | Description                       |
-| --------------- | --------------------------------- |
-| `pnpm dev`      | Start the dev server on port 3000 |
-| `pnpm build`    | Build for production              |
-| `pnpm start`    | Start the production server       |
-| `pnpm lint`     | TypeScript type checking + OxLint |
-| `pnpm lint:fix` | Lint with auto-fix                |
-| `pnpm test`     | Run tests with Vitest             |
+| Command          | Description                       |
+| ---------------- | --------------------------------- |
+| `pnpm dev`       | Start the dev server on port 3000 |
+| `pnpm build`     | Build for production              |
+| `pnpm start`     | Start the production server       |
+| `pnpm typecheck` | Check the types with `tsrs`       |
+| `pnpm lint`      | OxLint                            |
+| `pnpm lint:fix`  | Lint with auto-fix                |
+| `pnpm test`      | Run tests with Vitest             |
 
 ## Features
 

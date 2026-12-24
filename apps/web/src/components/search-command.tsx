@@ -127,7 +127,7 @@ const SearchCommandContent = ({ onClose }: SearchCommandContentProps) => {
                         key={item.slug}
                         value={item.slug}
                         onSelect={() => {
-                          return handleSelect(item.slug)
+                          handleSelect(item.slug)
                         }}
                         className="flex cursor-pointer items-center gap-3 px-4 py-3.5 text-gray-900 transition-colors hover:bg-gray-50"
                       >
@@ -195,7 +195,7 @@ export const SearchCommand = ({ isOpen, onOpenChange }: SearchCommandProps) => {
         {isOpen ? (
           <SearchCommandContent
             onClose={() => {
-              return onOpenChange(false)
+              onOpenChange(false)
             }}
           />
         ) : null}
