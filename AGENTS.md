@@ -41,6 +41,7 @@ pnpm lint        # OxLint sur tout le monorepo
 pnpm lint:fix    # Lint + auto-fix + OxFormat
 pnpm format      # OxFormat (formatting)
 pnpm format:check # OxFormat check
+pnpm fallow      # Fallow : code mort, copies, complexité
 pnpm test        # Vitest
 ```
 

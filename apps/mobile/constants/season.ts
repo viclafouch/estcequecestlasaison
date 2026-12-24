@@ -1,4 +1,4 @@
-import type { BadgeVariant, SeasonStatus } from '@estcequecestlasaison/shared'
+import type { SeasonStatus } from '@estcequecestlasaison/shared'
 
 type SeasonDotStyle = {
   className: string
@@ -19,9 +19,3 @@ export const SEASON_DOT_STYLES = {
     label: 'Hors saison'
   }
 } as const satisfies Record<SeasonStatus, SeasonDotStyle>
-
-export const BADGE_VARIANT_TO_SEASON = {
-  positive: 'peak',
-  warning: 'partial',
-  neutral: 'off'
-} as const satisfies Record<BadgeVariant, SeasonStatus>

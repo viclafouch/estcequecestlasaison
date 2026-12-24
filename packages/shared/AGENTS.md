@@ -9,7 +9,6 @@ Package partagé entre le web et le mobile.
 | Lib       | Usage                                            |
 | --------- | ------------------------------------------------ |
 | `fuse.js` | Recherche fuzzy (utilisé dans la couche service) |
-| `zod`     | Validation des données                           |
 
 ---
 
@@ -25,8 +24,6 @@ Package partagé entre le web et le mobile.
 | `ProduceBadge`    | Objet { label, variant } pour l'affichage contextuel                                                    |
 | `Month`           | 1 à 12                                                                                                  |
 | `Produce`         | Objet produit complet (id, slug, name, type, icon, seasons, nutrition, conservation, buyingTip, origin) |
-| `GroupedProduce`  | Objet { inSeason, comingNextMonth, offSeason }                                                          |
-| `MonthStats`      | Objet { fruits, vegetables, total, arriving, leaving }                                                  |
 
 ---
 
@@ -58,14 +55,12 @@ Logique business de saisonnalité, importe les utilitaires date depuis `date.ts`
 | `groupProduceBySeason(params)`    | Groupe par saison (inSeason, comingNextMonth, offSeason)               |
 | `sortProduceBySeasonEnd(params)`  | Trie par fin de saison (nouveaux en premier, toute l'année en dernier) |
 | `sortProduceByNextSeason(params)` | Trie hors-saison par proximité de la prochaine saison                  |
-| `getArrivingProduce(params)`      | Produits qui arrivent ce mois (nouveautés)                             |
-| `getLeavingProduce(params)`       | Produits qui partent ce mois (fin de saison)                           |
 | `getMonthStats(params)`           | Stats du mois (fruits, vegetables, arriving, leaving)                  |
-| `getSeasonEndMonth(params)`       | Dernier mois consécutif en saison à partir d'un mois donné             |
 | `getSeasonRangeLabel(produce)`    | Label des plages de saison ("Juin à Août", "Mars")                     |
 | `getProduceBadge(params)`         | Badge contextuel { label, variant } selon la section                   |
 | `getDefaultProduceBadge(params)`  | Badge par défaut (fallback sans section)                               |
 | `getSeasonAlternatives(params)`   | Alternatives en saison de la même catégorie (max 4, tri alpha)         |
+| `getSeasonDisplay(params)`        | Libellé, détail et variante du statut d'un produit pour un mois |
 | `SEASON_STATUS_LABELS`            | Labels humains par statut de saison (peak, partial, off)               |
 
 ---

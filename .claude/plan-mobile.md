@@ -136,7 +136,6 @@ Statut : **en cours (M0)**
 | Librairie | Version | Usage |
 |-----------|---------|-------|
 | fuse.js | existant | Recherche fuzzy (partage avec le web) |
-| zod | existant | Validation des donnees (partage avec le web) |
 
 ### Retention & Storage
 
@@ -193,7 +192,6 @@ apps/mobile/
 │   ├── category-toggle-widget.tsx → Widget toggle Fruits/Legumes
 │   ├── month-widget.tsx       → Widget mois courant
 │   ├── compact-produce-card.tsx → Carte compacte grille 2 colonnes
-│   ├── produce-card.tsx       → Carte produit immersive (page produit)
 │   ├── produce-carousel.tsx   → Carousel horizontal FlashList (petit format)
 │   ├── produce-avatar.tsx     → Image circulaire produit (bundlee)
 │   ├── produce-badge.tsx      → Badge de saison colore

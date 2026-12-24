@@ -8,7 +8,7 @@ import {
 } from 'motion/react'
 import { cn } from '@/lib/cn'
 
-export type CountingNumberProps = React.ComponentProps<'span'> & {
+type CountingNumberProps = React.ComponentProps<'span'> & {
   number: number
   fromNumber?: number
   padStart?: boolean

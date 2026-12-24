@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  "extends": "npm:@viclafouch/fallow-config",
+  // Oxlint reads the nearest config of each file it lints.
+  "supportEntry": ["{apps,packages}/*/oxlint.config.ts"],
+  // Written by TanStack Router.
+  "ignoreFindings": ["apps/web/src/routeTree.gen.ts"],
+  "ignoreExports": [
+    // Expo reads it, by the name of the file.
+    { "file": "apps/mobile/babel.config.ts", "exports": ["default"] }
+  ],
+  "ignoreDependencies": [
+    // app.json names it through `userInterfaceStyle`, which Android ignores until the app installs it.
+    "expo-system-ui"
+  ],
+  "duplication": {
+    // Uniwind requires the light and the dark variant to declare the same variables.
+    "ignoredClones": ["dup:2c8ce75b541a1b34:2"]
+  },
+  "overrides": [
+    {
+      // The JSON-LD is serialized from the produce data and the texts of this repository.
+      "files": [
+        "apps/web/src/components/calendar-page.tsx",
+        "apps/web/src/routes/$slug.tsx",
+        "apps/web/src/routes/__root.tsx"
+      ],
+      "rules": { "dangerous-html": "off" }
+    },
+    {
+      // The maintainer runs it by hand, on the address the image API returns.
+      "files": ["scripts/generate-images.ts"],
+      "rules": { "ssrf": "off" }
+    }
+  ]
+}

@@ -133,7 +133,7 @@ const SeasonChangeCard = ({
   )
 }
 
-export type MonthStatsData = {
+type MonthStatsData = {
   fruits: number
   vegetables: number
   total: number

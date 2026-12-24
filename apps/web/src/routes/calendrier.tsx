@@ -22,7 +22,7 @@ const CalendarPage = () => {
 export const Route = createFileRoute('/calendrier')({
   loader: async ({ context: { queryClient } }) => {
     await queryClient.query({
-      ...calendarOptions('all'),
+      ...calendarOptions(),
       staleTime: 'static'
     })
   },

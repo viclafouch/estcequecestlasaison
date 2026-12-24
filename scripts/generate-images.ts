@@ -1,4 +1,4 @@
-import { exec } from 'node:child_process'
+import { execFile } from 'node:child_process'
 import { mkdir, unlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline/promises'
@@ -24,7 +24,7 @@ const adapter = geminiImage('imagen-4.0-generate-001')
 const rl = createInterface({ input: process.stdin, output: process.stdout })
 
 function openInPreview(filePath: string) {
-  exec(`open "${filePath}"`)
+  execFile('open', [filePath])
 }
 
 function sleep(ms: number) {

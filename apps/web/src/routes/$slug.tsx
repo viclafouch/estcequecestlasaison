@@ -1,14 +1,8 @@
 import React from 'react'
 import { ChevronDown } from 'lucide-react'
 import {
-  type BadgeVariant,
-  type Month,
-  type Produce,
-  type ProduceBadge,
   getDefaultProduceBadge,
-  getPreviousMonth,
-  matchIsInSeason,
-  matchIsInSeasonAllYear
+  getSeasonDisplay
 } from '@estcequecestlasaison/shared'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { NotFound } from '@/components/not-found'
@@ -20,60 +14,6 @@ import { SiteHeader } from '@/components/site-header'
 import { BADGE_VARIANT_TO_SEASON, SEASON_DOT_STYLES } from '@/constants/season'
 import { produceSeo } from '@/lib/seo'
 import { getSlugPageData } from '@/server/produce.functions'
-
-type SeasonDisplay = {
-  label: string
-  detail: string | null
-  variant: BadgeVariant
-}
-
-type GetSeasonDisplayParams = {
-  produce: Produce
-  month: Month
-  badge: ProduceBadge
-}
-
-function getSeasonDisplay({
-  produce,
-  month,
-  badge
-}: GetSeasonDisplayParams): SeasonDisplay {
-  if (matchIsInSeasonAllYear(produce)) {
-    return {
-      label: "Disponible toute l'année",
-      detail: null,
-      variant: 'positive'
-    }
-  }
-
-  const intensity = produce.seasons[month]
-
-  if (intensity === 'peak') {
-    return {
-      label: 'En pleine saison',
-      detail: badge.label,
-      variant: badge.variant
-    }
-  }
-
-  if (intensity === 'partial') {
-    const previousMonth = getPreviousMonth(month)
-    const isInSeasonLastMonth = matchIsInSeason(produce, previousMonth)
-    const label = isInSeasonLastMonth ? 'Fin de saison' : 'Début de saison'
-
-    return {
-      label,
-      detail: badge.label,
-      variant: badge.variant
-    }
-  }
-
-  return {
-    label: 'Hors saison',
-    detail: badge.label,
-    variant: 'neutral'
-  }
-}
 
 const ProductPage = () => {
   const { produce, relatedProduce, currentMonth, jsonLd, alternatives } =

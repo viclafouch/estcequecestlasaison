@@ -1,18 +1,13 @@
 import React from 'react'
 import { z } from 'zod'
-import {
-  type ProduceType,
-  getCurrentMonth,
-  getMonthName,
-  getNextMonth
-} from '@estcequecestlasaison/shared'
+import { type ProduceType, getCurrentMonth } from '@estcequecestlasaison/shared'
 import { useDebouncedValue } from '@tanstack/react-pacer'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { MonthBar } from '@/components/month-bar'
 import { MonthDrawer } from '@/components/month-drawer'
-import { ProduceCarousel } from '@/components/produce-carousel'
 import { SearchBar } from '@/components/search-bar'
+import { SeasonSections } from '@/components/season-sections'
 import { SiteHeader } from '@/components/site-header'
 import { groupedProduceOptions, monthStatsOptions } from '@/constants/queries'
 import { seo } from '@/lib/seo'
@@ -68,26 +63,11 @@ const Home = () => {
   })
 
   const isCurrentMonth = selectedMonth === currentMonth
-  const nextMonth = getNextMonth(displayMonth)
-  const currentMonthName = getMonthName(displayMonth)
-  const nextMonthName = getMonthName(nextMonth)
   const categoryLabel = CATEGORY_SUBTITLE_LABELS[activeCategory]
-  const hasMonthVowelStart = /^[aeiouàâéèêëïîôùûü]/iu.test(currentMonthName)
-  const seasonTitle = `En pleine saison d${hasMonthVowelStart ? "'" : 'e '}${currentMonthName}`
 
   const handleOpenDrawer = () => {
     setIsDrawerOpen(true)
   }
-
-  const inSeason = groupedProduceQuery.data?.inSeason ?? []
-  const comingNextMonth = groupedProduceQuery.data?.comingNextMonth ?? []
-  const offSeason = groupedProduceQuery.data?.offSeason ?? []
-
-  const hasInSeason = inSeason.length > 0
-  const hasOffSeason = offSeason.length > 0
-  const hasComingNextMonth = isCurrentMonth && comingNextMonth.length > 0
-
-  const hasResults = hasInSeason || hasComingNextMonth || hasOffSeason
 
   return (
     <div className="bg-hero min-h-screen bg-gray-50">
@@ -114,52 +94,12 @@ const Home = () => {
         id="main-content"
         className="mx-auto max-w-7xl space-y-12 overflow-x-clip px-6 pt-6 pb-24 md:pt-0 md:pb-20"
       >
-        {hasResults ? (
-          <>
-            {hasInSeason ? (
-              <ProduceCarousel
-                title={seasonTitle}
-                subtitle={`${categoryLabel} disponibles en ${currentMonthName}`}
-                produceList={inSeason}
-                month={displayMonth}
-                section="in-season"
-                priority
-                hero
-              />
-            ) : null}
-            {hasComingNextMonth ? (
-              <ProduceCarousel
-                title={`Nouveautés en ${nextMonthName}`}
-                subtitle="Bientôt de saison, à découvrir le mois prochain"
-                produceList={comingNextMonth}
-                month={nextMonth}
-                section="coming-next-month"
-              />
-            ) : null}
-            {hasOffSeason ? (
-              <ProduceCarousel
-                title="Hors saison"
-                subtitle="Pas disponibles en ce moment"
-                produceList={offSeason}
-                month={displayMonth}
-                section="off-season"
-              />
-            ) : null}
-          </>
-        ) : (
-          <div
-            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an `output` only takes phrasing content, this status holds two paragraphs
-            role="status"
-            className="flex flex-col items-center gap-2 py-20 text-center"
-          >
-            <p className="text-lg font-semibold text-gray-900">
-              Aucun produit trouvé
-            </p>
-            <p className="text-sm text-gray-500">
-              Essayez avec un autre terme de recherche
-            </p>
-          </div>
-        )}
+        <SeasonSections
+          grouped={groupedProduceQuery.data}
+          displayMonth={displayMonth}
+          categoryLabel={categoryLabel}
+          isCurrentMonth={isCurrentMonth}
+        />
       </main>
       <MonthBar
         selectedMonth={selectedMonth}
