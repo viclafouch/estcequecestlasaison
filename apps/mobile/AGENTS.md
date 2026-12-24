@@ -60,9 +60,9 @@ Pas de server functions. Données dans le binary, 100% offline.
 
 ## Skills
 
-| Skill                          | Usage          |
-| ------------------------------ | -------------- |
-| `/react-native-best-practices` | Performance RN |
+| Skill          | Usage                            |
+| -------------- | -------------------------------- |
+| `/app-release` | Audit avant une release en store |
 
 ---
 
