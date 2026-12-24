@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@tanstack/eslint-plugin-query": "^5.108.9",
-    "@tanstack/eslint-plugin-router": "^1.163.1",
+    "@tanstack/eslint-plugin-router": "^1.163.0",
     "@types/node": "^26.6.12",
     "@viclafouch/oxc-config": "3.0.0",
     "eslint-plugin-react-native": "^5.0.0",
@@ -57,8 +57,14 @@
     "typescript": "^5.9.3",
     "vitest": "^4.0.18"
   },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "onFail": "download"
+    }
+  },
   "engines": {
     "node": "26.x"
-  },
-  "packageManager": "pnpm@10.30.0+sha512.2b5753de015d480eeb88f5b5b61e0051f05b4301808a82ec8b840c9d2adf7748eb352c83f5c1593ca703ff1017295bc3fdd3119abb9686efc96b9fcb18200937"
+  }
 }
