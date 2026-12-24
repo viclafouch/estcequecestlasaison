@@ -68,10 +68,10 @@ npx eas-cli submit --platform ios --latest               # Soumettre à l'App St
 
 ## Skills
 
-| Skill                          | Scope  |
-| ------------------------------ | ------ |
-| `/frontend-design`             | Web    |
-| `/react-native-best-practices` | Mobile |
+| Skill              | Scope  |
+| ------------------ | ------ |
+| `/frontend-design` | Web    |
+| `/app-release`     | Mobile |
 
 ---
 
