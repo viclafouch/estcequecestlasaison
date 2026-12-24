@@ -169,7 +169,7 @@ Coeur du projet, donnees et helpers partages.
 
 | Librairie | Usage |
 |-----------|-------|
-| `husky` | Git hooks (lint avant commit) |
+| `lefthook` | Git hooks (lint avant commit) |
 | `vitest` | Tests unitaires |
 | `oxlint` | Linting (config custom @viclafouch/oxc-config) |
 | `oxfmt` | Formatage code |
@@ -440,7 +440,7 @@ Validation via `@t3-oss/env-core` + Zod dans `src/env.ts`.
 
 ### CI/CD
 
-- Pre-commit hook (Husky) : `pnpm typecheck && pnpm lint && pnpm format:check` (tsrs + OxLint + OxFormat)
+- Pre-commit hook (Lefthook) : `pnpm run check` (tsrs + OxLint + OxFormat)
 - Push sur `main` = deploiement automatique Vercel
 
 ---
