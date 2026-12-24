@@ -107,7 +107,7 @@ export const CountingNumber = ({
     })
 
     return () => {
-      return unsubscribe()
+      unsubscribe()
     }
   }, [springVal, decimalPlaces, padStart, finalIntLength, decimalSeparator])
 

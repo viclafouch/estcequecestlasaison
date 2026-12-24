@@ -190,5 +190,4 @@ const styles = StyleSheet.create({
   }
 })
 
-// oxlint-disable-next-line import/no-default-export -- Expo Router reads a route from its default export
 export default HomeScreen

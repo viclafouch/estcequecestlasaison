@@ -72,57 +72,68 @@ async function saveImage(
   return false
 }
 
+type GenerateUntilValidParams = {
+  item: Produce
+  outputPath: string
+  attempt: number
+}
+
+async function generateUntilValid({
+  item,
+  outputPath,
+  attempt
+}: GenerateUntilValidParams): Promise<'generated' | 'failed'> {
+  const attemptLabel = attempt > 1 ? ` (tentative ${attempt})` : ''
+  console.log(`\nGENERATING ${item.name}${attemptLabel}...`)
+
+  const result = await generateImage({
+    adapter,
+    prompt: buildPrompt(item)
+  })
+  const image = result.images[0]
+
+  if (!image) {
+    console.error(`  FAIL ${item.name} — pas d'image retournée`)
+
+    return 'failed'
+  }
+
+  const isSaved = await saveImage(outputPath, image)
+
+  if (!isSaved) {
+    console.error(`  FAIL ${item.name} — format d'image non supporté`)
+
+    return 'failed'
+  }
+
+  console.log(`  ✓ Image sauvegardée → ${outputPath}`)
+  openInPreview(outputPath)
+
+  const isValid = await askValidation(item.name)
+
+  if (isValid) {
+    console.log(`  ✓ ${item.name} validé`)
+
+    return 'generated'
+  }
+
+  console.log(`  ✗ ${item.name} rejeté, régénération...`)
+  await unlink(outputPath)
+  await sleep(DELAY_MS)
+
+  return generateUntilValid({ item, outputPath, attempt: attempt + 1 })
+}
+
 async function generateWithValidation(item: Produce) {
   const outputPath = join(OUTPUT_DIR, `${item.slug}.png`)
 
   if (await matchIsExistingFile(outputPath)) {
     console.log(`SKIP ${item.name}`)
 
-    return 'skipped' as const
+    return 'skipped'
   }
 
-  let attempt = 1
-
-  while (true) {
-    const attemptLabel = attempt > 1 ? ` (tentative ${attempt})` : ''
-    console.log(`\nGENERATING ${item.name}${attemptLabel}...`)
-
-    const result = await generateImage({
-      adapter,
-      prompt: buildPrompt(item)
-    })
-    const image = result.images[0]
-
-    if (!image) {
-      console.error(`  FAIL ${item.name} — pas d'image retournée`)
-
-      return 'failed' as const
-    }
-
-    const saved = await saveImage(outputPath, image)
-
-    if (!saved) {
-      console.error(`  FAIL ${item.name} — format d'image non supporté`)
-
-      return 'failed' as const
-    }
-
-    console.log(`  ✓ Image sauvegardée → ${outputPath}`)
-    openInPreview(outputPath)
-
-    const isValid = await askValidation(item.name)
-
-    if (isValid) {
-      console.log(`  ✓ ${item.name} validé`)
-
-      return 'generated' as const
-    }
-
-    console.log(`  ✗ ${item.name} rejeté, régénération...`)
-    await unlink(outputPath)
-    attempt += 1
-    await sleep(DELAY_MS)
-  }
+  return generateUntilValid({ item, outputPath, attempt: 1 })
 }
 
 await mkdir(OUTPUT_DIR, { recursive: true })
@@ -137,10 +148,12 @@ let failedCount = 0
 
 for (const item of PRODUCE_LIST) {
   try {
+    // oxlint-disable-next-line no-await-in-loop -- the user validates one image at a time in the terminal
     const result = await generateWithValidation(item)
 
     if (result === 'generated') {
       generatedCount += 1
+      // oxlint-disable-next-line no-await-in-loop -- the pause paces the calls to the image API
       await sleep(DELAY_MS)
     } else if (result === 'skipped') {
       skippedCount += 1

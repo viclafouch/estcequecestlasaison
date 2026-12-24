@@ -23,8 +23,7 @@
     "./types": "./src/types.ts"
   },
   "scripts": {
-    "lint": "tsc && oxlint",
-    "lint:fix": "oxlint --fix"
+    "typecheck": "tsrs"
   },
   "dependencies": {
     "fuse.js": "^7.1.0",

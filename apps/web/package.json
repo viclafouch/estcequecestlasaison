@@ -16,8 +16,7 @@
     "dev": "vite dev --port 3000",
     "build": "vite build",
     "start": "node .output/server/index.mjs",
-    "lint": "tsc && oxlint",
-    "lint:fix": "oxlint --fix"
+    "typecheck": "tsrs"
   },
   "dependencies": {
     "@estcequecestlasaison/shared": "workspace:*",

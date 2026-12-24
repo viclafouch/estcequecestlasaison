@@ -36,12 +36,15 @@ Chaque app a son propre `AGENTS.md`.
 ## Commandes
 
 ```bash
-pnpm lint        # TypeScript + OxLint
+pnpm typecheck   # tsrs (TypeScript en Rust) sur la racine et chaque package
+pnpm lint        # OxLint sur tout le monorepo
 pnpm lint:fix    # Lint + auto-fix + OxFormat
 pnpm format      # OxFormat (formatting)
 pnpm format:check # OxFormat check
 pnpm test        # Vitest
 ```
+
+`typescript` reste dans `apps/mobile` seul : Expo CLI 55 lit les `paths` du tsconfig avec lui.
 
 ### Builds mobile (EAS CLI)
 

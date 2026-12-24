@@ -19,29 +19,28 @@ type GeneratedTarget = {
 }
 
 async function findMissingTargets(slug: string): Promise<GeneratedTarget[]> {
-  const targets: GeneratedTarget[] = []
-
-  for (const size of WEB_SIZES) {
-    const outputPath = join(WEB_OUTPUT_DIR, `${slug}-${size}w.webp`)
-    const isExisting = await matchIsExistingFile(outputPath)
-
-    if (!isExisting) {
-      targets.push({ label: `web ${size}w`, outputPath, size })
-    }
-  }
-
-  const mobileOutputPath = join(MOBILE_OUTPUT_DIR, `${slug}.webp`)
-  const isMobileExisting = await matchIsExistingFile(mobileOutputPath)
-
-  if (!isMobileExisting) {
-    targets.push({
+  const targets: GeneratedTarget[] = [
+    ...WEB_SIZES.map((size) => {
+      return {
+        label: `web ${size}w`,
+        outputPath: join(WEB_OUTPUT_DIR, `${slug}-${size}w.webp`),
+        size
+      }
+    }),
+    {
       label: `mobile ${MOBILE_SIZE}w`,
-      outputPath: mobileOutputPath,
+      outputPath: join(MOBILE_OUTPUT_DIR, `${slug}.webp`),
       size: MOBILE_SIZE
-    })
-  }
+    }
+  ]
 
-  return targets
+  const missingTargets = await Promise.all(
+    targets.map(async (target) => {
+      return (await matchIsExistingFile(target.outputPath)) ? [] : [target]
+    })
+  )
+
+  return missingTargets.flat()
 }
 
 async function processFile(file: string) {
@@ -53,12 +52,14 @@ async function processFile(file: string) {
     return 'skipped' as const
   }
 
-  for (const target of targets) {
-    await sharp(inputPath)
-      .resize(target.size, target.size, { fit: 'cover' })
-      .webp({ quality: WEBP_QUALITY })
-      .toFile(target.outputPath)
-  }
+  await Promise.all(
+    targets.map((target) => {
+      return sharp(inputPath)
+        .resize(target.size, target.size, { fit: 'cover' })
+        .webp({ quality: WEBP_QUALITY })
+        .toFile(target.outputPath)
+    })
+  )
 
   const labels = targets.map((target) => {
     return target.label
@@ -79,18 +80,15 @@ async function optimizeImages() {
 
   console.log(`Found ${pngFiles.length} PNG files\n`)
 
-  let generatedCount = 0
-  let skippedCount = 0
-
-  for (const file of pngFiles) {
-    const result = await processFile(file)
-
-    if (result === 'generated') {
-      generatedCount += 1
-    } else {
-      skippedCount += 1
-    }
-  }
+  const results = await Promise.all(
+    pngFiles.map((file) => {
+      return processFile(file)
+    })
+  )
+  const generatedCount = results.filter((result) => {
+    return result === 'generated'
+  }).length
+  const skippedCount = results.length - generatedCount
 
   console.log(
     `\nDone: ${generatedCount} optimized, ${skippedCount} skipped, ${pngFiles.length} total`

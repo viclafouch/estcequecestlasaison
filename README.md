@@ -40,7 +40,8 @@ Fruits and vegetables, static JSON data, French only.
 | ---------------------- | ------------------------------------------------ |
 | `pnpm dev`             | Web dev server (port 3000)                       |
 | `pnpm build`           | Production web build                             |
-| `pnpm lint`            | TypeScript + OxLint                              |
+| `pnpm typecheck`       | Check the types with `tsrs`                      |
+| `pnpm lint`            | OxLint on the whole monorepo                     |
 | `pnpm lint:fix`        | Lint + auto-fix + OxFormat                       |
 | `pnpm format`          | Format code (OxFormat)                           |
 | `pnpm format:check`    | Check formatting                                 |

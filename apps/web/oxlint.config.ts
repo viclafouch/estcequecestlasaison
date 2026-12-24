@@ -19,10 +19,5 @@ export default defineConfig({
     tanstackStart,
     imports
   ],
-  ignorePatterns: [
-    '.tanstack/**',
-    '.output/**',
-    '.vercel/**',
-    'src/routeTree.gen.ts'
-  ]
+  ignorePatterns: ['src/routeTree.gen.ts']
 })
