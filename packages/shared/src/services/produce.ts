@@ -1,7 +1,6 @@
 import { getCurrentMonth } from '#src/helpers/date'
 import {
   filterProduceByType,
-  getDefaultProduceBadge,
   getMonthStats,
   getSeasonAlternatives,
   groupProduceBySeason,
@@ -9,6 +8,7 @@ import {
   sortProduceByNextSeason,
   sortProduceBySeasonEnd
 } from '#src/helpers/season'
+import { getDefaultProduceBadge } from '#src/helpers/season-label'
 import type { Month, Produce } from '#src/types'
 import { PRODUCE_LIST, searchProduce } from './produce-data'
 

@@ -56,10 +56,19 @@ Logique business de saisonnalité, importe les utilitaires date depuis `date.ts`
 | `sortProduceBySeasonEnd(params)`  | Trie par fin de saison (nouveaux en premier, toute l'année en dernier) |
 | `sortProduceByNextSeason(params)` | Trie hors-saison par proximité de la prochaine saison                  |
 | `getMonthStats(params)`           | Stats du mois (fruits, vegetables, arriving, leaving)                  |
+| `getSeasonAlternatives(params)`   | Alternatives en saison de la même catégorie (max 4, tri alpha)         |
+
+---
+
+## Helpers (season-label.ts)
+
+Ce que l'écran dit de la saison d'un produit : libellés, plages et badges. S'importe par `@estcequecestlasaison/shared/season-label`.
+
+| Fonction | Description |
+| --- | --- |
 | `getSeasonRangeLabel(produce)`    | Label des plages de saison ("Juin à Août", "Mars")                     |
 | `getProduceBadge(params)`         | Badge contextuel { label, variant } selon la section                   |
 | `getDefaultProduceBadge(params)`  | Badge par défaut (fallback sans section)                               |
-| `getSeasonAlternatives(params)`   | Alternatives en saison de la même catégorie (max 4, tri alpha)         |
 | `getSeasonDisplay(params)`        | Libellé, détail et variante du statut d'un produit pour un mois |
 | `SEASON_STATUS_LABELS`            | Labels humains par statut de saison (peak, partial, off)               |
 

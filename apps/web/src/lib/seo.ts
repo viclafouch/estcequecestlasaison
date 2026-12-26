@@ -9,9 +9,9 @@ import {
   type Month,
   type Produce,
   getMonthName,
-  getSeasonRangeLabel,
   matchIsInSeasonAllYear
 } from '@estcequecestlasaison/shared'
+import { getSeasonRangeLabel } from '@estcequecestlasaison/shared/season-label'
 import { SITE_NAME } from '@/constants/site'
 import { clientEnv } from '@/env'
 

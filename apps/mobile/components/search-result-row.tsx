@@ -2,11 +2,8 @@ import React from 'react'
 import { Pressable, Text } from 'react-native'
 import { Link } from 'expo-router'
 import { cn } from 'heroui-native'
-import {
-  getDefaultProduceBadge,
-  type Month,
-  type Produce
-} from '@estcequecestlasaison/shared'
+import type { Month, Produce } from '@estcequecestlasaison/shared'
+import { getDefaultProduceBadge } from '@estcequecestlasaison/shared/season-label'
 import { ProduceAvatar } from '@/components/produce-avatar'
 import { BADGE_TEXT_CLASSES } from '@/components/season-badge'
 

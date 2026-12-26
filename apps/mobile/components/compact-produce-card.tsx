@@ -5,11 +5,8 @@ import { LinearGradient } from 'expo-linear-gradient'
 import { Link } from 'expo-router'
 import { cn } from 'heroui-native'
 import { useCSSVariable } from 'uniwind'
-import {
-  getProduceBadge,
-  type Month,
-  type Produce
-} from '@estcequecestlasaison/shared'
+import type { Month, Produce } from '@estcequecestlasaison/shared'
+import { getProduceBadge } from '@estcequecestlasaison/shared/season-label'
 import {
   BADGE_DOT_CLASSES,
   BADGE_TEXT_CLASSES

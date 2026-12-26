@@ -6,10 +6,12 @@ import {
   type Produce,
   type SeasonStatus,
   ALL_MONTHS,
-  getSeasonRangeLabel,
-  getShortMonthName,
-  SEASON_STATUS_LABELS
+  getShortMonthName
 } from '@estcequecestlasaison/shared'
+import {
+  getSeasonRangeLabel,
+  SEASON_STATUS_LABELS
+} from '@estcequecestlasaison/shared/season-label'
 import { SEASON_DOT_STYLES } from '@/constants/season'
 import { squircle } from '@/constants/styles'
 

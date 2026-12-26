@@ -1,10 +1,7 @@
 import React from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import {
-  type Month,
-  getMonthName,
-  SEASON_STATUS_LABELS
-} from '@estcequecestlasaison/shared'
+import { type Month, getMonthName } from '@estcequecestlasaison/shared'
+import { SEASON_STATUS_LABELS } from '@estcequecestlasaison/shared/season-label'
 import {
   flexRender,
   getCoreRowModel,

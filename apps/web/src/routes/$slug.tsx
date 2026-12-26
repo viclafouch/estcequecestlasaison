@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react'
 import {
   getDefaultProduceBadge,
   getSeasonDisplay
-} from '@estcequecestlasaison/shared'
+} from '@estcequecestlasaison/shared/season-label'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { NotFound } from '@/components/not-found'
 import { ProduceCarousel } from '@/components/produce-carousel'

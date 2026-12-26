@@ -1,11 +1,10 @@
 import { type Variants, motion, useReducedMotion } from 'motion/react'
+import type { Month, Produce } from '@estcequecestlasaison/shared'
 import {
-  type Month,
-  type Produce,
   type ProduceSection,
   getDefaultProduceBadge,
   getProduceBadge
-} from '@estcequecestlasaison/shared'
+} from '@estcequecestlasaison/shared/season-label'
 import { Link } from '@tanstack/react-router'
 import { STANDARD_EASING } from '@/constants/animation'
 import { ProduceImage } from './produce-image'

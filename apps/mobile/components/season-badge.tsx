@@ -1,4 +1,4 @@
-import type { BadgeVariant } from '@estcequecestlasaison/shared'
+import type { BadgeVariant } from '@estcequecestlasaison/shared/season-label'
 
 export const BADGE_DOT_CLASSES = {
   positive: 'bg-badge-positive',

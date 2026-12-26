@@ -4,8 +4,10 @@ import { oxfmtConfig } from '@viclafouch/oxc-config/formatting'
 export default defineConfig({
   ...oxfmtConfig,
   ignorePatterns: [
+    ...oxfmtConfig.ignorePatterns,
+    // Written by TanStack Router
     'apps/web/src/routeTree.gen.ts',
-    'apps/mobile/uniwind-types.d.ts',
-    '**/*.md'
+    // Written by Uniwind
+    'apps/mobile/uniwind-types.d.ts'
   ]
 })
