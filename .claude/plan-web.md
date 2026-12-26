@@ -82,10 +82,15 @@ Coeur du projet, donnees et helpers partages.
 | `groupProduceBySeason({ produceList, currentMonth })` | Grouper en 3 sections (inSeason, comingNextMonth, offSeason) |
 | `sortProduceBySeasonEnd({ produceList, month })` | Trier par fin de saison (nouveaux en premier, annuels en dernier) |
 | `getMonthStats({ produceList, month })` | Statistiques du mois (total, fruits, legumes, arrivants, partants) |
+| `getSeasonAlternatives({ produce, month, allProduce })` | Alternatives en saison de la meme categorie (max 4, tri alpha) |
+
+### Helpers libelles de saison (`helpers/season-label.ts`)
+
+| Fonction | Description |
+|----------|-------------|
 | `getSeasonRangeLabel(produce)` | Label lisible ("Juin a Aout", "Mars") |
 | `getProduceBadge({ produce, month, section })` | Badge contextuel par section |
 | `getDefaultProduceBadge({ produce, month })` | Badge par defaut (sans section) |
-| `getSeasonAlternatives({ produce, month, allProduce })` | Alternatives en saison de la meme categorie (max 4, tri alpha) |
 | `SEASON_STATUS_LABELS` | Constante : peak/partial/off → labels francais |
 
 ### Helpers partage (`helpers/share.ts`)

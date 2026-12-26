@@ -1,8 +1,6 @@
 {
   "$schema": "./node_modules/fallow/schema.json",
   "extends": "npm:@viclafouch/fallow-config",
-  // Oxlint reads the nearest config of each file it lints.
-  "supportEntry": ["{apps,packages}/*/oxlint.config.ts"],
   // Written by TanStack Router.
   "ignoreFindings": ["apps/web/src/routeTree.gen.ts"],
   "ignoreExports": [

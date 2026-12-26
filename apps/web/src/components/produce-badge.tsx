@@ -1,4 +1,4 @@
-import type { BadgeVariant } from '@estcequecestlasaison/shared'
+import type { BadgeVariant } from '@estcequecestlasaison/shared/season-label'
 
 type ProduceBadgeProps = {
   variant: BadgeVariant

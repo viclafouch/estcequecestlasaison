@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Month, Produce } from '#src/types'
-import { getDefaultProduceBadge, getSeasonDisplay } from '../season'
+import { getDefaultProduceBadge, getSeasonDisplay } from '../season-label'
 
 const APPLE: Produce = {
   id: 'apple',

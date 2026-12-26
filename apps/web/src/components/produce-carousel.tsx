@@ -1,10 +1,7 @@
 import React from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import type {
-  Month,
-  Produce,
-  ProduceSection
-} from '@estcequecestlasaison/shared'
+import type { Month, Produce } from '@estcequecestlasaison/shared'
+import type { ProduceSection } from '@estcequecestlasaison/shared/season-label'
 import { useCarouselScroll } from '@/hooks/use-carousel-scroll'
 import { ProduceCard } from './produce-card'
 import { CountingNumber } from './ui/counting-number'

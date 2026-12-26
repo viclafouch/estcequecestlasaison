@@ -19,6 +19,7 @@
   },
   "exports": {
     ".": "./src/index.ts",
+    "./season-label": "./src/helpers/season-label.ts",
     "./services": "./src/services/index.ts",
     "./types": "./src/types.ts"
   },

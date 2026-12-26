@@ -1,4 +1,5 @@
-import type { BadgeVariant, SeasonStatus } from '@estcequecestlasaison/shared'
+import type { SeasonStatus } from '@estcequecestlasaison/shared'
+import type { BadgeVariant } from '@estcequecestlasaison/shared/season-label'
 
 type SeasonDotStyle = {
   className: string

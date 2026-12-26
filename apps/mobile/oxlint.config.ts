@@ -10,8 +10,12 @@ import {
 
 export default defineConfig({
   extends: [typescript, react, hooks, reactNative, imports],
-  ignorePatterns: ['uniwind-types.d.ts'],
+  ignorePatterns: [
+    // Written by Uniwind
+    'uniwind-types.d.ts'
+  ],
   rules: {
+    // The native tab bar draws the text of this label itself, with no <Text>
     'react-native/no-raw-text': [
       'error',
       {

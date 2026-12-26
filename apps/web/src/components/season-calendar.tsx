@@ -6,10 +6,12 @@ import {
   ALL_MONTHS,
   getCurrentYear,
   getMonthName,
-  getSeasonRangeLabel,
-  getShortMonthName,
-  SEASON_STATUS_LABELS
+  getShortMonthName
 } from '@estcequecestlasaison/shared'
+import {
+  getSeasonRangeLabel,
+  SEASON_STATUS_LABELS
+} from '@estcequecestlasaison/shared/season-label'
 import { STANDARD_EASING } from '@/constants/animation'
 import { SEASON_DOT_STYLES } from '@/constants/season'
 

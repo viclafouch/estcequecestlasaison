@@ -19,5 +19,8 @@ export default defineConfig({
     tanstackStart,
     imports
   ],
-  ignorePatterns: ['src/routeTree.gen.ts']
+  ignorePatterns: [
+    // Written by TanStack Router
+    'src/routeTree.gen.ts'
+  ]
 })
