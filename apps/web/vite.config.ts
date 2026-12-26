@@ -8,6 +8,11 @@ const IMMUTABLE_CACHE = {
   'Cache-Control': 'public, max-age=31536000, immutable'
 }
 
+const REACT_CHUNK = {
+  name: 'react',
+  test: /\/node_modules\/(?:react|react-dom|scheduler)\//u
+}
+
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
@@ -19,11 +24,35 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true
   },
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              groups: [REACT_CHUNK]
+            }
+          }
+        }
+      }
+    }
+  },
+  server: {
+    fs: {
+      strict: 'extended'
+    }
+  },
   plugins: [
     tailwindcss(),
-    tanstackStart(),
+    tanstackStart({
+      importProtection: {
+        client: {
+          // The produce data stays on the server, the pages get it from the server functions
+          specifiers: ['@estcequecestlasaison/shared/services']
+        }
+      }
+    }),
     nitro({
-      preset: 'vercel',
       routeRules: {
         '/**': { headers: SECURITY_HEADERS },
         '/images/**': { headers: { ...SECURITY_HEADERS, ...IMMUTABLE_CACHE } },
@@ -34,9 +63,6 @@ export default defineConfig({
         '/.well-known/assetlinks.json': {
           headers: { ...SECURITY_HEADERS, 'Content-Type': 'application/json' }
         }
-      },
-      rollupConfig: {
-        external: ['ws']
       }
     }),
     viteReact()

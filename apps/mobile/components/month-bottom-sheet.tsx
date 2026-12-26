@@ -1,6 +1,6 @@
 import React from 'react'
 import { Text, View } from 'react-native'
-import { BottomSheet, Button, useThemeColor } from 'heroui-native'
+import { Button } from 'heroui-native/button'
 import {
   getMonthName,
   getNextMonth,
@@ -8,25 +8,24 @@ import {
   type Month
 } from '@estcequecestlasaison/shared'
 import { getMonthStatsData } from '@estcequecestlasaison/shared/services'
-import Ionicons from '@expo/vector-icons/Ionicons'
-import { GlassSheetBackground } from '@/components/glass-sheet-background'
+import { BottomSheet, RNHostView } from '@expo/ui'
+import { ROW_FONT_SCALE } from '@/constants/font-scale'
+import { StyledIonicons } from '@/constants/styled'
+import { announceOnIos } from '@/utils/announce'
 
 type MonthBottomSheetProps = {
   selectedMonth: Month
   onMonthChange: (month: Month) => void
   isOpen: boolean
-  onOpenChange: (open: boolean) => void
+  onClose: () => void
 }
-
-const SNAP_POINTS = ['50%', '80%']
 
 export const MonthBottomSheet = ({
   selectedMonth,
   onMonthChange,
   isOpen,
-  onOpenChange
+  onClose
 }: MonthBottomSheetProps) => {
-  const defaultForeground = useThemeColor('default-foreground')
   const stats = getMonthStatsData({ month: selectedMonth })
   const previousMonth = getPreviousMonth(selectedMonth)
   const nextMonth = getNextMonth(selectedMonth)
@@ -44,37 +43,36 @@ export const MonthBottomSheet = ({
 
   const handlePreviousMonth = () => {
     onMonthChange(previousMonth)
+    announceOnIos(previousMonthName)
   }
 
   const handleNextMonth = () => {
     onMonthChange(nextMonth)
+    announceOnIos(nextMonthName)
   }
 
   return (
-    <BottomSheet isOpen={isOpen} onOpenChange={onOpenChange}>
-      <BottomSheet.Portal>
-        <BottomSheet.Overlay />
-        <BottomSheet.Content
-          snapPoints={SNAP_POINTS}
-          backgroundComponent={GlassSheetBackground}
-          backgroundClassName="bg-transparent"
-        >
+    <BottomSheet isPresented={isOpen} onDismiss={onClose}>
+      <RNHostView matchContents={{ vertical: true }}>
+        <View>
           <View className="flex-row items-center justify-center gap-4 py-2">
             <Button
               variant="secondary"
               size="sm"
               isIconOnly
+              hitSlop={2}
               onPress={handlePreviousMonth}
               accessibilityLabel={`Mois précédent : ${previousMonthName}`}
               accessibilityHint="Naviguer vers le mois précédent"
             >
-              <Ionicons
+              <StyledIonicons
                 name="chevron-back"
                 size={20}
-                color={defaultForeground}
+                className="text-default-foreground"
               />
             </Button>
             <Text
+              maxFontSizeMultiplier={ROW_FONT_SCALE}
               className="text-xl font-bold text-black capitalize min-w-30 text-center"
               accessibilityRole="header"
               accessibilityLiveRegion="polite"
@@ -85,14 +83,15 @@ export const MonthBottomSheet = ({
               variant="secondary"
               size="sm"
               isIconOnly
+              hitSlop={2}
               onPress={handleNextMonth}
               accessibilityLabel={`Mois suivant : ${nextMonthName}`}
               accessibilityHint="Naviguer vers le mois suivant"
             >
-              <Ionicons
+              <StyledIonicons
                 name="chevron-forward"
                 size={20}
-                color={defaultForeground}
+                className="text-default-foreground"
               />
             </Button>
           </View>
@@ -100,18 +99,24 @@ export const MonthBottomSheet = ({
             {statItems.map((stat) => {
               return (
                 <View key={stat.label} className="items-center gap-1">
-                  <Text className="text-3xl font-bold text-primary-500">
+                  <Text
+                    maxFontSizeMultiplier={ROW_FONT_SCALE}
+                    className="text-3xl font-bold text-primary-700"
+                  >
                     {stat.value}
                   </Text>
-                  <Text className="text-xs text-gray-500 font-medium">
+                  <Text
+                    maxFontSizeMultiplier={ROW_FONT_SCALE}
+                    className="text-xs text-gray-600 font-medium"
+                  >
                     {stat.label}
                   </Text>
                 </View>
               )
             })}
           </View>
-        </BottomSheet.Content>
-      </BottomSheet.Portal>
+        </View>
+      </RNHostView>
     </BottomSheet>
   )
 }

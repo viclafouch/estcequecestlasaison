@@ -7,11 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "estcequecestlasaison",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/images/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
+    "platforms": ["ios", "android"],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "fr.estcequecestlasaison.app",
@@ -49,7 +45,6 @@
         "backgroundColor": "#ffffff"
       },
       "package": "fr.estcequecestlasaison.app",
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "intentFilters": [
         {
@@ -69,6 +64,16 @@
       "expo-router",
       "expo-image",
       "expo-sqlite",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#ffffff",
+          "image": "./assets/images/splash-icon.png",
+          "ios": { "imageWidth": 393 },
+          "android": { "imageWidth": 200 }
+        }
+      ],
+      "@react-native-vector-icons/ionicons",
       [
         "@sentry/react-native/expo",
         {

@@ -7,7 +7,7 @@
 - **Profil** : 10 ans d'experience front-end web, zero experience mobile
 - **Appareil de test Android** : Google Pixel 9 — tests via dev build local
 - **Appareil de test iOS** : iPhone physique (Backmarket) iOS 26.1 + simulateur Xcode
-- **macOS** : Darwin 25.2.0, Xcode 26.0 installe
+- **macOS** : Darwin 25.2.0, Xcode 26.4 au minimum (demande par le SDK 58)
 - **Comptes stores** : aucun — a creer pendant le developpement (Apple Developer $99/an, Google Play $25 one-time)
 
 > Adapter toute la documentation et les instructions au niveau debutant mobile. Ne jamais supposer que les outils natifs sont deja installes ou connus.
@@ -28,7 +28,6 @@
 
 | Outil | Commande | Pourquoi |
 |-------|----------|----------|
-| Watchman | `brew install watchman` | File watcher, hot reload performant |
 | CocoaPods | `brew install cocoapods` | Dependances iOS natives |
 | JDK 17+ | `brew install openjdk@17` | Builds Android |
 | Android Studio | A installer | Emulateur Android, dev builds natifs |
@@ -41,11 +40,11 @@
 
 | Technologie | Version | Notes |
 |-------------|---------|-------|
-| React Native | 0.83.4 | New Architecture obligatoire (legacy supprimee) |
-| Expo SDK | 55 (stable) | New Architecture par defaut, `newArchEnabled` supprime |
-| React | 19.2.4 | React Compiler non activé (à évaluer Phase 2 si besoin perf) |
-| Hermes | v1 | Opt-in, nouveau compilateur + VM, gains de performance significatifs |
-| Expo Router | v5 (55.0.8 stable) | File-based routing, Native Tabs API, deep linking |
+| React Native | 0.88.2 | New Architecture obligatoire (legacy supprimee) |
+| Expo SDK | 58 | iOS 16.4 minimum : iPhone 6s, 7 et premier SE restent sur la version 1.0.0 |
+| React | 19.3.0 | Une seule version avec le web, dans le `catalog` pnpm. React Compiler non activé (à évaluer Phase 2 si besoin perf) |
+| Hermes | v1 | Par defaut depuis React Native 0.84 |
+| Expo Router | 58.1.2 | File-based routing, Native Tabs API, deep linking |
 
 Statut : **en cours (M0)**
 
@@ -60,10 +59,10 @@ Statut : **en cours (M0)**
 | Data layer | Couche service locale | Module service centralise, pas de server functions, offline by design |
 | Data updates | JSON bundle dans le binary | Mise a jour = nouvelle version app sur les stores, zero infra |
 | Recherche | Fuse.js direct (JS thread) | 80 items negligeable, debounce suffisant, partage avec shared |
-| UI library | @heroui/react-native (all-in) | Tous les composants via HeroUI Native v1.0.0 stable |
+| UI library | HeroUI Native | Tous les composants, sauf le panneau du mois (`BottomSheet` d'Expo UI, natif) |
 | Styling | Uniwind (Tailwind v4 RN) | Build-time, classes utilitaires familieres depuis le web |
 | Animations | Reanimated 4 (riches) | CSS animations/transitions, layout animations, transitions ecrans |
-| Icones UI | Icones HeroUI | Zero dependance supplementaire, integre a la UI library |
+| Icones UI | Ionicons (`@react-native-vector-icons/ionicons`) | La police part dans le binary. SF Symbols et Material Symbols pour les onglets |
 | Images produits | Bundlees dans l'app (1024x1024 WebP, ~6.5 MB total) | Offline garanti, zero latence, source 1024x1024 PNG convertie en WebP q85 |
 | Listes | @shopify/flash-list v2 | Mainstream, mesure auto, JS-only, New Architecture only |
 | Design | Hybride web/natif | Couleurs et composants du web + patterns natifs (blur, navigation) |
@@ -87,39 +86,29 @@ Statut : **en cours (M0)**
 
 | Librairie | Version | Usage |
 |-----------|---------|-------|
-| heroui-native | 1.0.0 (stable) | UI library — v1.0.0 stable, toutes les issues beta corrigees |
-| uniwind | 1.6.1+ | Tailwind v4 bindings pour React Native, build-time, dark mode, pseudo-classes |
-| react-native-reanimated | ~4.2.1 | CSS animations/transitions, layout animations. Worklets dans react-native-worklets 0.7.2 |
-| expo-linear-gradient | ~55.0.9 | Gradient overlay sur les cartes immersives (feed homepage, carousel produit) |
+| heroui-native | ^1.1.2 | UI library, chaque composant importe par son chemin |
+| @expo/ui | ~58.2.1 | Panneau du mois natif (`BottomSheet`) |
+| uniwind | ^1.14.1 | Tailwind v4 bindings pour React Native, build-time, dark mode, pseudo-classes |
+| react-native-reanimated | 4.7.1 | CSS animations/transitions, layout animations. Worklets dans react-native-worklets 0.13.3 |
 
-### HeroUI Native — notes (v1.0.0)
+### HeroUI Native — notes
 
-**Workaround `animation="disable-all"` retire** : bugs animations corriges RC-1 a RC-3. Plus aucun composant n'utilise ce workaround.
+**Composants utilises** : `Accordion`, `Button`, `SearchField`, `Surface`, `Tabs`
 
-**Composants utilises** : `Accordion`, `Button`, `BottomSheet`, `Chip`, `Input`, `SearchField`, `Surface`, `Tabs`
-
-**`SearchField` non adopte** : bug Uniwind — `pl-9` interne ne surcharge pas `px-3` de Input base (icone chevauche placeholder). Garder Input custom.
-
-**Separator HeroUI remplace** : la refonte theme surface (RC-1) a change les bordures par defaut. Tous les `Separator` HeroUI remplaces par `<View className="h-px bg-gray-100" />`.
-
-**Accordion `variant="surface"`** : ajouter `className="border-0"` pour retirer la bordure ajoutee par le theme surface refactor.
-
-**Nouveaux composants disponibles (non adoptes)** : `Alert`, `ListGroup`, `Slider`, `TagGroup`, `Menu`, `SubMenu`, `InputGroup`, `InputField`, `LinkButton`
-
-**A re-tester** : `Avatar` (crash Reanimated corrige en RC-3), `Button variant="ghost"` (issue #262 fermee)
+**Couleur d'accent** : le vert de la marque (`--accent` dans `global.css`) remplace le bleu de HeroUI sur le curseur et l'anneau des champs.
 
 ### Navigation & Ecrans
 
 | Librairie | Version | Usage |
 |-----------|---------|-------|
-| expo-router | v5 (55.0.8 stable) | File-based routing, Native Tabs API, deep linking, typed routes |
-| react-native-screens | ~4.23.0 | Primitives de navigation natives, dependance Expo Router |
+| expo-router | ~58.1.2 | File-based routing, Native Tabs API, deep linking, typed routes |
+| react-native-screens | ~4.31.0 | Primitives de navigation natives, dependance Expo Router |
 
 ### Listes & Performance
 
 | Librairie | Version | Usage |
 |-----------|---------|-------|
-| @shopify/flash-list | 2.3.1 | Listes virtualisees haute performance, mesure auto v2, New Architecture only |
+| @shopify/flash-list | ~2.3.3 | Listes virtualisees haute performance, mesure auto v2, New Architecture only |
 
 ### Widgets & Features natives
 
@@ -129,7 +118,7 @@ Statut : **en cours (M0)**
 
 | Librairie | Version | Usage |
 |-----------|---------|-------|
-| @sentry/react-native | latest | Crash reporting, performance monitoring, SDK Expo officiel |
+| @sentry/react-native | ^8.41.0 (plus haut que la version du SDK, qui ne connait pas Expo Router 58) | Crash reporting, performance monitoring, SDK Expo officiel |
 
 ### Donnees (via packages/shared)
 
@@ -141,8 +130,8 @@ Statut : **en cours (M0)**
 
 | Librairie | Version | Usage |
 |-----------|---------|-------|
-| expo-store-review | ~55.0.9 | Demande de rating natif (SKStoreReviewController iOS / ReviewManager Android) |
-| expo-sqlite | ~55.0.11 | KV store synchrone (`expo-sqlite/kv-store`) pour tracker les vues produit, demandes de rating, et dernier produit consulte |
+| expo-store-review | ~58.0.3 | Demande de rating natif (SKStoreReviewController iOS / ReviewManager Android) |
+| expo-sqlite | ~58.0.20 | KV store synchrone (`expo-sqlite/kv-store`) pour tracker les vues produit, demandes de rating, et dernier produit consulte |
 
 ### Partage
 
@@ -160,7 +149,7 @@ Utilise `Share` de `react-native` (API native, pas de dependance supplementaire)
 | react-native-unistyles | Uniwind retenu (plus proche de l'experience web Tailwind) |
 | react-native-nitro-modules | Pas de besoin de modules natifs custom |
 | expo-live-activity | expo-widgets couvrira le besoin (widgets iOS). Live Activities a evaluer Phase 2 |
-| lucide-react-native | Icones HeroUI utilisees a la place |
+| lucide-react-native | Ionicons utilisees a la place |
 | Maestro | Vitest uniquement pour le MVP, tests manuels sur device |
 | Radon | Extension VSCode — outil DX, pas une lib. A evaluer separement |
 | agent-device | CLI controle devices pour AI agents (Callstack incubator) — early stage, a surveiller pour Phase 2 (tests E2E + screenshots auto) |
@@ -228,7 +217,7 @@ La couche service est mutualisee dans `packages/shared/src/services/` :
    - `getMonthStatsData({ month })` → stats du mois (arrivants, partants)
    - `getCalendarData({ type })` → produits tries pour le calendrier
 2. Le mobile importe directement depuis `@estcequecestlasaison/shared` (pas de couche service locale)
-3. Le web wrappe ces memes fonctions dans `createServerFn` (Zod validation + dynamic import pour le bundle client)
+3. Le web wrappe ces memes fonctions dans `createServerFn` (Zod validation)
 
 > Le JSON est dans le binary de l'app. Zero reseau, zero latence, 100% offline.
 
@@ -608,7 +597,7 @@ L'app de consultation complete, miroir du site web.
 #### Milestone M2 : Couche service
 
 - [x] Couche service mutualisee dans `packages/shared/src/services/` (PRODUCE_LIST, searchProduce, 5 fonctions service)
-- [x] Web simplifie en thin wrappers `createServerFn` → appel shared (dynamic import pour bundle client)
+- [x] Web simplifie en thin wrappers `createServerFn` → appel shared (JSON hors du bundle client)
 - [x] `fuse.js` retire du mobile (reste dans shared uniquement)
 - [x] Bundler les images produits dans `assets/produce/`
 
@@ -672,7 +661,7 @@ L'app de consultation complete, miroir du site web.
 - [x] accessibilityLabel, accessibilityRole, accessibilityHint
 - [x] Ordre de focus logique
 - [x] Dynamic Type / font scaling
-- [x] Animations respectent prefers-reduced-motion (ReducedMotionConfig)
+- [x] Animations respectent prefers-reduced-motion (defaut de Reanimated)
 - [x] Demande de rating (expo-store-review) apres 5 produits consultes + 3 jours usage + 4 mois entre demandes
 - [x] Tracker les demandes de rating (expo-sqlite KV store, max 3/an)
 - [x] Bouton info header accueil : navigation vers ecran FAQ
@@ -702,13 +691,12 @@ L'app de consultation complete, miroir du site web.
 
 - [x] Retirer `react-dom` et `react-native-web` de package.json (app mobile-only, inutile)
 - [x] Deplacer `@expo/vector-icons` en devDependencies (runtime fourni par Expo, types necessaires pour tsc)
-- [x] Ajouter `borderCurve: 'continuous'` sur les coins arrondis (squircle iOS natif) — constante `squircle` dans `constants/theme.ts`
+- [x] Ajouter `borderCurve: 'continuous'` sur les coins arrondis (squircle iOS natif) — classe `border-continuous`
 - [x] Configurer `eas.json` (profils development + preview + production, Team ID 2CTS2GD4PQ)
 
 **Pre-soumission iOS (audit fevrier 2026)**
 
 - [ ] `npx expo prebuild --platform ios --clean` (corrige bundle ID `com.anonymous.mobile` → `fr.estcequecestlasaison.app` + CFBundleDisplayName "mobile" → nom reel de l'app)
-- [x] Activer privacy manifest aggregation : `"apple.privacyManifestAggregationEnabled": "true"` dans `ios/Podfile.properties.json`
 - [x] Ajouter `privacyManifests` dans `app.json` sous `expo.ios` (4 Required Reason APIs + NSPrivacyCollectedDataTypes vide + NSPrivacyTracking false)
 - [x] Remettre `associatedDomains` dans `app.json` (`["applinks:estcequecestlasaison.fr"]`)
 - [ ] Deployer `apple-app-site-association` sur le serveur web (deep linking)
@@ -775,7 +763,6 @@ Test credentials: Not applicable (no login).
 - [x] Aligner versions : `app.json` = `1.0.0`, `package.json` = `1.0.0` (Xcode se mettra a jour au prebuild)
 - [x] Retirer section `web` de `app.json` + supprimer `favicon.png` inutile
 - [x] Installer + configurer Sentry (`@sentry/react-native@^8.6.0` + Expo plugin + source maps auto)
-- [ ] Verifier `LSMinimumSystemVersion` coherent avec Expo SDK 55 (probablement iOS 16+)
 
 > **Resultat audit `/app-release` (16 fevrier 2026)** : 16/36 PASS, 10 FAIL, 10 WARN. Details dans `apps/mobile/AUDIT-RELEASE.md`. Points critiques : icone 512x512 avec alpha, `privacyManifests` absent de `app.json`, `associatedDomains` vide, placeholders AASA/assetlinks, pas de `eas.json`, pas de comptes stores.
 
@@ -789,9 +776,8 @@ Test credentials: Not applicable (no login).
 
 | Fichier | Quoi | Quand supprimer |
 |---------|------|-----------------|
-| `apps/mobile/polyfills.ts` | Polyfill `Array.prototype.toSorted` (ES2023) — Hermes ne le supporte pas | Quand Hermes ajoute le support natif de `toSorted`. Verifier a chaque upgrade Expo/Hermes. [Tracker Hermes](https://github.com/facebook/hermes/issues?q=toSorted) |
-| `apps/mobile/app/_layout.tsx` | `import '../polyfills'` en premiere ligne | Supprimer en meme temps que le polyfill |
-| `package.json` (racine) | Override pnpm `dnssd-advertise: 1.1.3` — bug de transpilation `const enum` dans v1.1.2 ([issue #25](https://github.com/kitten/dnssd-advertise/issues/25), [fix PR #23](https://github.com/kitten/dnssd-advertise/pull/23)) | Quand `@expo/cli` bump sa dep `dnssd-advertise` a `>=1.1.3`. Verifier dans le lockfile apres chaque upgrade Expo. |
+| `apps/mobile/polyfills.ts` | Polyfill `Array.prototype.toSorted` (ES2023) — Hermes ne le supporte pas | Avec le SDK 59 : React Native 0.89 le fournit |
+| `apps/mobile/app/_layout.tsx` | `installToSortedPolyfill()` | Supprimer en meme temps que le polyfill |
 
 ### Fixes a faire
 
@@ -802,7 +788,7 @@ Test credentials: Not applicable (no login).
 | ~~3~~ | ~~Accueil~~ | ~~Declencher l'animation bento grid apres 200-300px de scroll~~ | ~~Done — ajoute `SCROLL_START_OFFSET = 250` aux interpolations Reanimated~~ |
 | ~~4~~ | ~~Produit + Accueil~~ | ~~Fixer les fallbacks des boutons hero (partage + retour)~~ | ~~Done — `SUPPORTS_TOOLBAR` constant, `headerTintColor` blanc sur produit, `headerRight` fallback Ionicons sur produit + accueil~~ |
 | ~~5~~ | ~~Calendrier~~ | ~~Sticker la legende en haut + retirer "mois courant"~~ | ~~Done — legende deplacee au-dessus de la FlashList (sticky sous toolbar), item "mois courant" retire, design compact inline~~ |
-| 6 | Produit (`[slug]`) | Boutons retour/partage disparaissent apres annulation du swipe-down | Sur device physique : naviguer vers un produit, commencer un swipe-down sur l'image hero (geste d'exit/dismiss), puis annuler (relacher avant completion) → les boutons retour et partage disparaissent definitivement, impossible de les faire reapparaitre. Probablement lie a la Zoom Transition ou au gesture handler |
+| ~~6~~ | ~~Produit (`[slug]`)~~ | ~~Boutons retour/partage disparaissent apres annulation du swipe-down~~ | ~~Done — corrige par react-native-screens 4.30.1~~ |
 | ~~7~~ | ~~Calendrier + Recherche~~ | ~~Espacement vertical asymetrique dans les items de liste~~ | ~~Done — `Link asChild` + `Pressable` (elimine le wrapper Link), `py-3.5` pour un espacement plus genereux~~ |
 | 8 | Produit (`[slug]`) | Tab Bar invisible sur l'ecran produit | La route `product/[slug]` est hors du groupe `(tabs)/` donc la Tab Bar est masquee. Impossible de naviguer vers Calendrier ou Recherche depuis un ecran produit. Afficher la Tab Bar ou trouver une solution de navigation (ex: garder la Tab Bar visible, ou restructurer le routing) |
 | ~~9~~ | ~~Recherche + Calendrier~~ | ~~Impossible de dismiss le clavier sans valider~~ | ~~Done — `keyboardDismissMode="on-drag"` sur FlashList (dismiss au scroll) + `Keyboard.dismiss()` au tap sur l'état vide~~ |
@@ -814,11 +800,11 @@ Test credentials: Not applicable (no login).
 
 | Feature | Description | Impact |
 |---------|-------------|--------|
-| ~~NativeTabs~~ | ~~Migrer `<Tabs>` JS vers `NativeTabs` (`expo-router/unstable-native-tabs`)~~ | ~~Done — liquid glass iOS 26, SF Symbols, minimizeBehavior~~ |
+| ~~NativeTabs~~ | ~~Migrer `<Tabs>` JS vers `NativeTabs` (`expo-router/native-tabs`)~~ | ~~Done — liquid glass iOS 26, SF Symbols, minimizeBehavior~~ |
 | ~~Zoom Transition~~ | ~~`Link.Trigger withAppleZoom` sur ProduceCard/CarouselCard → page produit avec `Link.AppleZoomTarget`~~ | ~~Done — animation zoom fluide iOS 18+~~ |
 | ~~Stack Toolbar Right~~ | ~~Boutons header natifs SF Symbols (FAQ home, share produit) via `Stack.Toolbar placement="right"`~~ | ~~Done — liquid glass automatique~~ |
 | ~~Stack Toolbar Bottom~~ | ~~Toolbar bas produit scroll-aware~~ | ~~Implementé puis retiré — share suffisant dans le toolbar right~~ |
-| Fallback headerRight | `Stack.Toolbar` = iOS 26+ only. Sur Android et iOS < 26, les boutons toolbar (FAQ home, share produit) ne s'affichent pas. Ajouter un fallback `headerRight` conditionnel (`Platform.OS` + version check) pour ces plateformes | Accessibilité cross-platform |
+| ~~Fallback headerRight~~ | ~~`Stack.Toolbar` marche sur toutes les versions d'iOS, Android garde `headerRight`~~ | ~~Done~~ |
 | Link.Preview | Long press sur les liens produit → apercu de la page (convention iOS) | Feel natif, navigation enrichie |
 
 #### Retention & Engagement
@@ -890,17 +876,17 @@ Email support : `contact@estcequecestlasaison.fr` — doit etre fonctionnel et r
 | Footer | Supprime | Tab Bar remplace la navigation |
 | SearchCommand (cmdk) | Ecran Recherche (onglet) | Ecran dedie au lieu de modale Cmd+K |
 | SearchBar | Champ dans ecran Recherche | Plein ecran au lieu de dropdown |
-| MonthDrawer (vaul) | BottomSheet (HeroUI) | Meme contenu, composant natif |
+| MonthDrawer (vaul) | BottomSheet (Expo UI) | Meme contenu, composant natif |
 | MonthBar | Badge mois dans header Accueil | Pas de barre scroll en bas |
 | ProduceCarousel | FlashList horizontal | Meme layout, composant performant |
 | ProduceCard | ProduceCard | Identique (avatar + nom + badge) |
 | CalendarTable (TanStack Table) | FlashList verticale | Liste filtree au lieu de tableau 2D |
 | FAQ accordion | Section homepage + ecran dedie | Pas d'onglet Tab Bar, accessible via homepage |
 | Details expandables | Toujours visibles | Pas d'accordeon, tout affiche dans ScrollView |
-| IconButton (tailwind-variants) | HeroUI Button | Composant HeroUI au lieu de custom |
-| Pill (tailwind-variants) | HeroUI Chip | Composant HeroUI au lieu de custom |
+| IconButton | HeroUI Button | Composant HeroUI au lieu de custom |
+| Pill | HeroUI Chip | Composant HeroUI au lieu de custom |
 | Framer Motion | Reanimated 4 | Meme niveau d'animation, lib differente |
-| lucide-react | Icones HeroUI | Systeme d'icones integre |
+| lucide-react | Ionicons | Police dans le binary |
 | Web Share API | expo-sharing | Texte + image au lieu de texte seul |
 
 ### Hooks

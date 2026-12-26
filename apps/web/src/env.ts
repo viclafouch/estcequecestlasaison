@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from 'zod/mini'
 import { createEnv } from '@t3-oss/env-core'
 
 export const clientEnv = createEnv({

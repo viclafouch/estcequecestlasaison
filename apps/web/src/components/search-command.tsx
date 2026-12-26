@@ -1,17 +1,20 @@
 import React from 'react'
 import { Command } from 'cmdk'
-import { Command as CommandIcon, LoaderCircle, Search, X } from 'lucide-react'
+import { LoaderCircle, Search, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import * as Dialog from '@radix-ui/react-dialog'
+import { useFormatForDisplay } from '@tanstack/react-hotkeys'
 import { useDebouncedValue } from '@tanstack/react-pacer'
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { INSTANT_TRANSITION, SCALE_TRANSITION } from '@/constants/animation'
 import { searchSuggestionsOptions } from '@/constants/queries'
+import { SEARCH_HOTKEY } from '@/constants/search'
 import { cn } from '@/lib/cn'
-import { matchIsMacPlatform } from '@/utils/platform'
 import { ProduceAvatar } from './produce-avatar'
 import { ProduceBadge } from './produce-badge'
+
+const REQUEST_FAILED = 'La recherche n’a pas abouti. Réessayez.'
 
 type SearchCommandContentProps = {
   onClose: () => void
@@ -39,7 +42,7 @@ const SearchCommandContent = ({ onClose }: SearchCommandContentProps) => {
     onClose()
   }
 
-  const isMac = matchIsMacPlatform()
+  const formatForDisplay = useFormatForDisplay()
   const hasQuery = debouncedQuery.trim().length > 0
   const isLoading = suggestionsQuery.isFetching && hasQuery
   const resultCount = suggestionsQuery.data?.length ?? 0
@@ -51,6 +54,10 @@ const SearchCommandContent = ({ onClose }: SearchCommandContentProps) => {
 
     if (isLoading) {
       return 'Recherche en cours'
+    }
+
+    if (suggestionsQuery.isError) {
+      return REQUEST_FAILED
     }
 
     if (resultCount === 0) {
@@ -74,7 +81,7 @@ const SearchCommandContent = ({ onClose }: SearchCommandContentProps) => {
       <Dialog.Content asChild forceMount onOpenAutoFocus={handleOpenAutoFocus}>
         <motion.div
           className={cn(
-            'fixed z-50 flex flex-col overflow-hidden bg-white overscroll-contain rounded-2xl shadow-2xl',
+            'fixed z-50 flex flex-col overflow-hidden overscroll-contain rounded-2xl bg-white shadow-2xl',
             'top-3 right-3 left-3 max-h-[calc(100dvh-1.5rem)]',
             'md:inset-auto md:top-[20%] md:left-1/2 md:max-h-none md:w-full md:max-w-lg md:-translate-x-1/2 md:border md:border-gray-200'
           )}
@@ -89,10 +96,7 @@ const SearchCommandContent = ({ onClose }: SearchCommandContentProps) => {
           </Dialog.Description>
           <Command shouldFilter={false}>
             <div className="flex items-center gap-3 border-b border-gray-200 px-4">
-              <Search
-                className="size-5 shrink-0 text-gray-400"
-                aria-hidden="true"
-              />
+              <Search className="size-5 shrink-0 text-gray-400" />
               <Command.Input
                 value={inputValue}
                 onValueChange={setInputValue}
@@ -101,10 +105,7 @@ const SearchCommandContent = ({ onClose }: SearchCommandContentProps) => {
                 className="flex-1 bg-transparent py-4 text-base text-gray-900 placeholder:text-gray-400 focus-visible:outline-none"
               />
               {isLoading ? (
-                <LoaderCircle
-                  className="size-4 shrink-0 animate-spin text-gray-400"
-                  aria-hidden="true"
-                />
+                <LoaderCircle className="size-4 shrink-0 animate-spin text-gray-400" />
               ) : null}
               <button
                 type="button"
@@ -112,14 +113,16 @@ const SearchCommandContent = ({ onClose }: SearchCommandContentProps) => {
                 className="shrink-0 rounded-full p-3 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 md:hidden"
                 aria-label="Fermer la recherche"
               >
-                <X className="size-5" aria-hidden="true" />
+                <X className="size-5" />
               </button>
             </div>
             <Command.List className="cmdk-list-animated flex-1 overflow-y-auto md:flex-none">
               {hasQuery ? (
                 <>
                   <Command.Empty className="px-4 py-8 text-center text-sm text-gray-500">
-                    Aucun résultat
+                    {suggestionsQuery.isError
+                      ? REQUEST_FAILED
+                      : 'Aucun résultat'}
                   </Command.Empty>
                   {suggestionsQuery.data?.map((item) => {
                     return (
@@ -149,7 +152,7 @@ const SearchCommandContent = ({ onClose }: SearchCommandContentProps) => {
                 </>
               ) : (
                 <div className="flex flex-col items-center gap-2 px-4 py-10">
-                  <Search className="size-8 text-gray-300" aria-hidden="true" />
+                  <Search className="size-8 text-gray-300" />
                   <p className="text-sm text-gray-400">
                     Tapez le nom d&apos;un fruit ou légume
                   </p>
@@ -165,16 +168,16 @@ const SearchCommandContent = ({ onClose }: SearchCommandContentProps) => {
               Naviguer avec les flèches
             </span>
             <div className="flex items-center gap-1">
-              <kbd className="inline-flex items-center justify-center rounded-md border border-gray-200 bg-gray-50 px-1.5 py-1 font-mono text-[11px] font-medium leading-none text-gray-500">
-                {isMac ? (
-                  <CommandIcon className="size-3" aria-hidden="true" />
-                ) : (
-                  'Ctrl'
-                )}
-              </kbd>
-              <kbd className="inline-flex items-center justify-center rounded-md border border-gray-200 bg-gray-50 px-1.5 py-1 font-mono text-[11px] font-medium leading-none text-gray-500">
-                K
-              </kbd>
+              {formatForDisplay(SEARCH_HOTKEY, { parts: true }).map((key) => {
+                return (
+                  <kbd
+                    key={key}
+                    className="inline-flex items-center justify-center rounded-md border border-gray-200 bg-gray-50 px-1.5 py-1 font-mono text-[11px] leading-none font-medium text-gray-500"
+                  >
+                    {key}
+                  </kbd>
+                )
+              })}
             </div>
           </div>
         </motion.div>

@@ -4,7 +4,8 @@ import {
   type Seasons,
   type SeasonStatus,
   ALL_MONTHS,
-  getShortMonthName
+  getShortMonthName,
+  matchTextIncludes
 } from '@estcequecestlasaison/shared'
 import { createColumnHelper, type FilterFn } from '@tanstack/react-table'
 import type { CalendarItem } from '@/types/calendar'
@@ -79,10 +80,7 @@ export const globalFilterFn: FilterFn<CalendarItem> = (
   _columnId,
   filterValue
 ) => {
-  return row
-    .getValue<string>('name')
-    .toLowerCase()
-    .includes(String(filterValue).toLowerCase().trim())
+  return matchTextIncludes(row.getValue<string>('name'), String(filterValue))
 }
 
 const columnHelper = createColumnHelper<CalendarItem>()

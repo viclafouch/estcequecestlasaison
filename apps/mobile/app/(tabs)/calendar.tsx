@@ -1,13 +1,16 @@
 import React from 'react'
 import { Keyboard, Pressable, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Button, cn, Input, Tabs, useThemeColor } from 'heroui-native'
+import { Button } from 'heroui-native/button'
+import { SearchField } from 'heroui-native/search-field'
+import { Tabs } from 'heroui-native/tabs'
+import { cn } from 'heroui-native/utils'
 import {
   getCurrentMonth,
+  matchTextIncludes,
   type SeasonStatus
 } from '@estcequecestlasaison/shared'
 import { getCalendarData } from '@estcequecestlasaison/shared/services'
-import Ionicons from '@expo/vector-icons/Ionicons'
 import {
   FlashList,
   type FlashListRef,
@@ -16,8 +19,10 @@ import {
 import { useDebouncedValue } from '@tanstack/react-pacer'
 import { CalendarRow } from '@/components/calendar-row'
 import { CATEGORIES, type CategoryFilter } from '@/constants/categories'
+import { FIXED_BOX_FONT_SCALE } from '@/constants/font-scale'
 import { SEASON_DOT_STYLES } from '@/constants/season'
 import { StyledIonicons } from '@/constants/styled'
+import { announceOnIos } from '@/utils/announce'
 
 type CalendarProduce = ReturnType<typeof getCalendarData>['produceList'][number]
 
@@ -51,14 +56,19 @@ const renderLegendItem = (item: LegendItem) => {
         className={cn('w-2.5 h-2.5', item.style.className)}
         importantForAccessibility="no"
       />
-      <Text className="text-xs text-gray-500">{item.style.label}</Text>
+      <Text
+        className="text-xs text-gray-500"
+        maxFontSizeMultiplier={FIXED_BOX_FONT_SCALE}
+      >
+        {item.style.label}
+      </Text>
     </View>
   )
 }
 
 const Legend = () => {
   return (
-    <View className="flex-row items-center gap-4 px-4 pb-2">
+    <View className="flex-row flex-wrap items-center gap-x-4 px-4 pb-2">
       {LEGEND_ITEMS.map(renderLegendItem)}
     </View>
   )
@@ -77,7 +87,6 @@ const handleDismissKeyboard = () => {
 const CalendarScreen = () => {
   const insets = useSafeAreaInsets()
   const currentMonth = getCurrentMonth()
-  const defaultForeground = useThemeColor('default-foreground')
   const listRef = React.useRef<FlashListRef<CalendarProduce>>(null)
   const scrollOffsetRef = React.useRef(0)
   const [searchQuery, setSearchQuery] = React.useState('')
@@ -105,7 +114,7 @@ const CalendarScreen = () => {
     return getCalendarData({ type: category })
   }, [category])
 
-  const query = debouncedQuery.trim().toLowerCase()
+  const query = debouncedQuery.trim()
   const hasQuery = query.length > 0
 
   const filtered = React.useMemo(() => {
@@ -114,7 +123,7 @@ const CalendarScreen = () => {
     }
 
     return produceList.filter((item) => {
-      return item.name.toLowerCase().includes(query)
+      return matchTextIncludes(item.name, query)
     })
   }, [produceList, hasQuery, query])
 
@@ -136,7 +145,13 @@ const CalendarScreen = () => {
   }, [filtered, sortBy])
 
   const hasNoResults = hasQuery && sorted.length === 0
-  const hasSearchInput = searchQuery.length > 0
+  const emptyText = `Aucun résultat pour « ${debouncedQuery.trim()} »`
+
+  React.useEffect(() => {
+    if (hasNoResults) {
+      announceOnIos(emptyText)
+    }
+  }, [hasNoResults, emptyText])
 
   const scrollToTopIfNeeded = () => {
     if (scrollOffsetRef.current > SCROLL_TOP_THRESHOLD) {
@@ -162,10 +177,6 @@ const CalendarScreen = () => {
     scrollToTopIfNeeded()
   }
 
-  const handleClear = () => {
-    setSearchQuery('')
-  }
-
   const handleToggleSort = () => {
     setSortBy((current) => {
       return current === 'alpha' ? 'months' : 'alpha'
@@ -174,51 +185,40 @@ const CalendarScreen = () => {
   }
 
   return (
-    <View className="flex-1 bg-white" style={{ paddingTop: insets.top }}>
-      <View
-        className="mx-4 mt-2 flex-row items-center"
-        accessibilityRole="search"
+    <View
+      className="flex-1 bg-white"
+      style={{
+        paddingTop: insets.top,
+        paddingLeft: insets.left,
+        paddingRight: insets.right
+      }}
+    >
+      <SearchField
+        value={searchQuery}
+        onChange={setSearchQuery}
+        className="mx-4 mt-2"
       >
-        <Input
-          variant="secondary"
-          className="flex-1 pl-10 pr-10"
-          placeholder="Rechercher..."
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-          returnKeyType="search"
-          autoCorrect={false}
-          autoCapitalize="none"
-          accessibilityLabel="Rechercher un produit"
-          accessibilityHint="Filtrer la liste par nom"
-        />
-        <StyledIonicons
-          name="search"
-          size={18}
-          className="absolute left-3.5 text-muted"
-          pointerEvents="none"
-        />
-        {hasSearchInput ? (
-          <Pressable
-            onPress={handleClear}
-            className="absolute right-4"
-            hitSlop={8}
-            accessibilityRole="button"
+        <SearchField.Group>
+          <SearchField.SearchIcon />
+          <SearchField.Input
+            variant="secondary"
+            placeholder="Rechercher..."
+            autoCorrect={false}
+            autoCapitalize="none"
+            accessibilityLabel="Rechercher un produit"
+            accessibilityHint="Filtrer la liste par nom"
+          />
+          <SearchField.ClearButton
+            hitSlop={10}
             accessibilityLabel="Effacer la recherche"
-          >
-            <StyledIonicons
-              name="close-circle"
-              size={18}
-              className="text-muted"
-            />
-          </Pressable>
-        ) : null}
-      </View>
-      <View className="flex-row items-center px-4 py-3 gap-2">
+          />
+        </SearchField.Group>
+      </SearchField>
+      <View className="flex-row flex-wrap items-center justify-between px-4 py-3 gap-2">
         <Tabs
           value={category}
           onValueChange={handleCategoryChange}
           variant="primary"
-          className="flex-1"
         >
           <Tabs.List>
             <Tabs.Indicator />
@@ -229,7 +229,9 @@ const CalendarScreen = () => {
                   value={categoryOption.value}
                   accessibilityLabel={categoryOption.label}
                 >
-                  <Tabs.Label>{categoryOption.label}</Tabs.Label>
+                  <Tabs.Label maxFontSizeMultiplier={FIXED_BOX_FONT_SCALE}>
+                    {categoryOption.label}
+                  </Tabs.Label>
                 </Tabs.Trigger>
               )
             })}
@@ -238,16 +240,17 @@ const CalendarScreen = () => {
         <Button
           variant="ghost"
           size="sm"
+          hitSlop={2}
           onPress={handleToggleSort}
           accessibilityLabel={
             sortBy === 'alpha' ? 'Tri alphabétique' : 'Tri par mois de saison'
           }
           accessibilityHint="Basculer entre tri alphabétique et tri par nombre de mois"
         >
-          <Ionicons
+          <StyledIonicons
             name={sortBy === 'alpha' ? 'text-outline' : 'leaf-outline'}
             size={14}
-            color={defaultForeground}
+            className="text-default-foreground"
           />
           <Button.Label>{sortBy === 'alpha' ? 'A-Z' : 'Saison'}</Button.Label>
         </Button>
@@ -261,7 +264,7 @@ const CalendarScreen = () => {
           accessibilityLiveRegion="assertive"
         >
           <Text className="text-base text-gray-500 text-center">
-            {`Aucun résultat pour « ${debouncedQuery.trim()} »`}
+            {emptyText}
           </Text>
         </Pressable>
       ) : (

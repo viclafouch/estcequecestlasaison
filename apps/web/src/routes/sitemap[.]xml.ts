@@ -1,4 +1,5 @@
 import type { Produce } from '@estcequecestlasaison/shared'
+import { PRODUCE_LIST } from '@estcequecestlasaison/shared/services'
 import { createFileRoute } from '@tanstack/react-router'
 import { clientEnv } from '@/env'
 
@@ -16,10 +17,7 @@ function buildUrlEntry(produce: Produce, lastmod: string) {
 export const Route = createFileRoute('/sitemap.xml')({
   server: {
     handlers: {
-      GET: async () => {
-        const { PRODUCE_LIST } =
-          await import('@estcequecestlasaison/shared/services')
-
+      GET: () => {
         const now = new Date()
         const firstOfMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`
 

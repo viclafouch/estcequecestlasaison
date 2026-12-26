@@ -230,7 +230,6 @@ const FaqAccordionItem = ({
           <ChevronDown
             className="faq-chevron size-5 shrink-0 text-gray-500 transition-transform duration-200 data-expanded:rotate-180"
             data-expanded={isExpanded || undefined}
-            aria-hidden="true"
           />
         </button>
       </h2>
@@ -240,6 +239,7 @@ const FaqAccordionItem = ({
         itemType="https://schema.org/Answer"
         id={`faq-panel-${id}`}
         aria-labelledby={`faq-heading-${id}`}
+        inert={!isExpanded}
         data-expanded={isExpanded || undefined}
         className="faq-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 data-expanded:grid-rows-[1fr]"
       >

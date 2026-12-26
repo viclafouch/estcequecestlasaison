@@ -1,9 +1,16 @@
 import { z } from 'zod'
 import type { Month } from '@estcequecestlasaison/shared'
+import {
+  getCalendarData as getCalendarDataShared,
+  getGroupedProduce,
+  getMonthStatsData as getMonthStatsDataShared,
+  getProductBySlug,
+  getSearchSuggestions as getSearchSuggestionsShared
+} from '@estcequecestlasaison/shared/services'
 import { createServerFn } from '@tanstack/react-start'
+import { MAX_QUERY_LENGTH } from '@/constants/search'
 import { produceJsonLd } from '@/lib/seo'
 
-const MAX_QUERY_LENGTH = 200
 const LAST_MONTH = 12
 
 function matchIsMonth(value: number): value is Month {
@@ -36,18 +43,13 @@ const monthStatsInputSchema = z.object({
 
 export const getSearchSuggestions = createServerFn({ method: 'GET' })
   .validator(searchSuggestionsInputSchema)
-  .handler(async ({ data }) => {
-    const { getSearchSuggestions: getSearchSuggestionsShared } =
-      await import('@estcequecestlasaison/shared/services')
-
+  .handler(({ data }) => {
     return getSearchSuggestionsShared({ query: data.query })
   })
 
 export const getSlugPageData = createServerFn({ method: 'GET' })
   .validator(slugInputSchema)
-  .handler(async ({ data }) => {
-    const { getProductBySlug } =
-      await import('@estcequecestlasaison/shared/services')
+  .handler(({ data }) => {
     const result = getProductBySlug({ slug: data.slug })
 
     if (!result) {
@@ -65,10 +67,7 @@ export const getSlugPageData = createServerFn({ method: 'GET' })
 
 export const getGroupedProduceData = createServerFn({ method: 'GET' })
   .validator(groupedProduceInputSchema)
-  .handler(async ({ data }) => {
-    const { getGroupedProduce } =
-      await import('@estcequecestlasaison/shared/services')
-
+  .handler(({ data }) => {
     return getGroupedProduce({
       searchQuery: data.searchQuery,
       category: data.category,
@@ -78,18 +77,12 @@ export const getGroupedProduceData = createServerFn({ method: 'GET' })
 
 export const getMonthStatsData = createServerFn({ method: 'GET' })
   .validator(monthStatsInputSchema)
-  .handler(async ({ data }) => {
-    const { getMonthStatsData: getMonthStatsDataShared } =
-      await import('@estcequecestlasaison/shared/services')
-
+  .handler(({ data }) => {
     return getMonthStatsDataShared({ month: data.month })
   })
 
 export const getCalendarData = createServerFn({ method: 'GET' })
   .validator(calendarInputSchema)
-  .handler(async ({ data }) => {
-    const { getCalendarData: getCalendarDataShared } =
-      await import('@estcequecestlasaison/shared/services')
-
+  .handler(({ data }) => {
     return getCalendarDataShared({ type: data.type })
   })

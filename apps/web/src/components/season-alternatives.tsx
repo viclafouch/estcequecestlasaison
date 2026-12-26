@@ -35,10 +35,7 @@ export const SeasonAlternatives = ({
                 className="size-7 rounded-lg"
               />
               <span className="truncate">{item.name}</span>
-              <ChevronRight
-                className="ml-auto size-3.5 shrink-0 text-gray-400"
-                aria-hidden="true"
-              />
+              <ChevronRight className="ml-auto size-3.5 shrink-0 text-gray-400" />
             </Link>
           )
         })}

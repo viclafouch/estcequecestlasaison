@@ -7,7 +7,8 @@ export const PRODUCE_LIST = produceJson as Produce[]
 
 const fuseInstance = new Fuse(PRODUCE_LIST, {
   keys: ['name'],
-  threshold: 0.3
+  threshold: 0.3,
+  ignoreDiacritics: true
 })
 
 export function searchProduce(query: string) {

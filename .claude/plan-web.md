@@ -14,7 +14,7 @@ Site web permettant de connaitre la saisonnalite des fruits et legumes en France
 
 | Aspect | Choix |
 |--------|-------|
-| Monorepo | pnpm workspaces (pnpm 10.28.2) |
+| Monorepo | pnpm workspaces (version dans `devEngines` du `package.json` racine) |
 | Hosting Web | Vercel (auto-deploy depuis main), Cloudflare (CDN, DNS, protection) |
 | Icones UI | lucide-react (fleches, menu, recherche, partage) |
 | Icones produits | SVG inline emojione (shadcn.io) pour header, images WebP pour produits |
@@ -120,12 +120,11 @@ Coeur du projet, donnees et helpers partages.
 |-----------|-------|
 | `clsx` | Construction de classNames conditionnels |
 | `tailwind-merge` | Merge les classes Tailwind sans conflits |
-| `tailwind-variants` | Variants de composants (tv) pour IconButton, Pill, CardSection |
+| `class-variance-authority` | Variants de composants (cva) pour IconButton |
 | `@radix-ui/react-dialog` | Modal accessible (SearchCommand) |
 | `vaul` | Drawer mobile-friendly (MonthDrawer) |
 | `lucide-react` | Icones UI (fleches, fermer, menu, recherche, partage, calendrier) |
 | `cmdk` | Command palette accessible (recherche globale Cmd+K) |
-| `react-hotkeys-hook` | Raccourcis clavier declaratifs (useHotkeys) |
 
 ### Donnees & Etat (`apps/web`)
 
@@ -134,6 +133,7 @@ Coeur du projet, donnees et helpers partages.
 | `@tanstack/react-query` | Gestion cache et fetching (useQuery, queryOptions) |
 | `@tanstack/react-table` | Tableau calendrier (colonnes, tri, filtrage) |
 | `@tanstack/react-pacer` | Debounce recherche (useDebouncedValue, 200ms) |
+| `@tanstack/react-hotkeys` | Raccourci clavier de la recherche (useHotkey, Mod+K) |
 | `fuse.js` | Recherche fuzzy sur les produits (via packages/shared, server-side) |
 
 ### Animation (`apps/web`)
@@ -150,7 +150,7 @@ Coeur du projet, donnees et helpers partages.
 | `@tanstack/react-router` | Routing file-based |
 | `nitro` | Runtime serveur |
 | `react` + `react-dom` | React 19 |
-| `vite` | Bundler (v7) |
+| `vite` | Bundler (v8) |
 | `tailwindcss` | Tailwind CSS 4 |
 
 ### SEO (`apps/web`)
@@ -214,12 +214,12 @@ Coeur du projet, donnees et helpers partages.
 Pattern : **Server Function** → **Query Options** → **Loader (SSR prefetch)** → **useQuery (client)**
 
 - `packages/shared/src/services/` : logique metier pure (PRODUCE_LIST, Fuse.js, 5 fonctions service)
-- `src/server/produce.functions.ts` : thin wrappers `createServerFn` avec Zod validation, dynamic import de shared
+- `src/server/produce.functions.ts` : thin wrappers `createServerFn` avec Zod validation
 - `src/constants/queries.ts` : wraps les server functions en `queryOptions` (TanStack Query)
-- Les routes utilisent `loader` pour precharger via `queryClient.ensureQueryData()`
+- Les routes utilisent `loader` pour precharger via `queryClient.query()`
 - Les composants consomment via `useQuery()` / `Route.useLoaderData()`
 
-Shared n'est JAMAIS importe statiquement dans les server functions (dynamic import pour le bundle client).
+Les donnees de shared (`/services`) restent sur le serveur : `importProtection` fait echouer le build si une page les importe.
 
 **Server Functions :**
 
@@ -342,7 +342,7 @@ Shared n'est JAMAIS importe statiquement dans les server functions (dynamic impo
 
 | Composant | Description |
 |-----------|-------------|
-| `IconButton` | Bouton icone avec variants (ghost, outline) via tailwind-variants |
+| `IconButton` | Bouton icone avec variants (ghost, outline) via class-variance-authority |
 | `Pill` | Badge/chip avec variants (positive, warning, neutral) |
 | `CardSection` | Conteneur section avec variants |
 | `CountingNumber` | Compteur anime (utilise dans MonthDrawer) |
@@ -356,7 +356,7 @@ Shared n'est JAMAIS importe statiquement dans les server functions (dynamic impo
 
 | Hook | Description |
 |------|-------------|
-| `useSearch` | Context + provider pour la recherche globale (etat modale, raccourci Cmd+K) |
+| `useSearch` | Ouvre la recherche globale (`SearchProvider` tient l'etat de la modale et le raccourci Cmd+K) |
 | `useCarouselScroll` | Logique scroll horizontal avec fleches + scrollToStart |
 | `useMonthBarScroll` | Scroll snap horizontal du selecteur de mois (mobile, scroll infini) |
 | `useCanShare` | Detection Web Share API disponible |

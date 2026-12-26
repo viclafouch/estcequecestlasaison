@@ -115,7 +115,7 @@ export const CalendarTable = ({
       </span>
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white print:overflow-visible print:rounded-none print:border-none">
         <section
-          className="overflow-auto max-h-[calc(100vh-13rem)] md:max-h-[calc(100vh-11rem)] print:overflow-visible print:max-h-none"
+          className="max-h-[calc(100vh-13rem)] overflow-auto md:max-h-[calc(100vh-11rem)] print:max-h-none print:overflow-visible"
           // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the keyboard scrolls the region only once it takes the focus
           tabIndex={0}
           aria-label="Tableau du calendrier, défilable horizontalement"
@@ -137,7 +137,7 @@ export const CalendarTable = ({
                           <th
                             key={header.id}
                             scope="col"
-                            className="sticky left-0 z-40 w-28 min-w-28 bg-gray-50 py-3 pr-2 pl-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-600 md:w-auto md:min-w-0 md:px-4 print:static"
+                            className="sticky left-0 z-40 w-28 min-w-28 bg-gray-50 py-3 pr-2 pl-3 text-left text-xs font-semibold tracking-wide text-gray-600 uppercase md:w-auto md:min-w-0 md:px-4 print:static"
                           >
                             {flexRender(
                               header.column.columnDef.header,
@@ -160,7 +160,7 @@ export const CalendarTable = ({
                           scope="col"
                           data-current={isHighlightedAsCurrent || undefined}
                           data-selected={isSelectedMonth || undefined}
-                          className="bg-gray-50 py-3 text-center text-xs font-semibold uppercase tracking-wide text-gray-600 data-current:bg-active-50 data-current:text-active-700 data-selected:bg-active-50 data-selected:text-active-700"
+                          className="bg-gray-50 py-3 text-center text-xs font-semibold tracking-wide text-gray-600 uppercase data-current:bg-active-50 data-current:text-active-700 data-selected:bg-active-50 data-selected:text-active-700"
                         >
                           <button
                             type="button"
@@ -228,7 +228,7 @@ export const CalendarTable = ({
                           <th
                             key={cell.id}
                             scope="row"
-                            className="sticky left-0 z-10 w-28 min-w-28 bg-white py-2 pr-2 pl-3 text-left font-normal shadow-[2px_0_4px_-2px_rgba(0,0,0,0.05)] transition-colors group-hover:bg-gray-50 md:w-auto md:min-w-0 md:py-2.5 md:px-4 print:static print:shadow-none"
+                            className="sticky left-0 z-10 w-28 min-w-28 bg-white py-2 pr-2 pl-3 text-left font-normal shadow-[2px_0_4px_-2px_rgba(0,0,0,0.05)] transition-colors group-hover:bg-gray-50 md:w-auto md:min-w-0 md:px-4 md:py-2.5 print:static print:shadow-none"
                           >
                             {flexRender(
                               cell.column.columnDef.cell,
@@ -253,7 +253,7 @@ export const CalendarTable = ({
                           data-season={seasonType}
                           data-current={isHighlightedAsCurrent || undefined}
                           data-selected={isSelectedMonth || undefined}
-                          className="py-2 text-center md:py-2.5 data-current:bg-active-50/50 data-selected:bg-active-50/50"
+                          className="py-2 text-center data-current:bg-active-50/50 data-selected:bg-active-50/50 md:py-2.5"
                           aria-label={SEASON_STATUS_LABELS[seasonType]}
                         >
                           {flexRender(
@@ -279,11 +279,11 @@ export const CalendarTable = ({
             </tbody>
           </table>
         </section>
-        <div className="sticky bottom-0 flex items-center justify-between gap-4 border-t border-gray-200 bg-white px-4 py-3 rounded-b-xl print:static print:rounded-none print:border-none">
+        <div className="sticky bottom-0 flex items-center justify-between gap-4 rounded-b-xl border-t border-gray-200 bg-white px-4 py-3 print:static print:rounded-none print:border-none">
           <SeasonLegend />
           {isFiltered ? (
             <span
-              className="shrink-0 text-xs tabular-nums text-gray-600 print:hidden"
+              className="shrink-0 text-xs text-gray-600 tabular-nums print:hidden"
               aria-label={`${rows.length} produits affichés sur ${produceList.length}`}
             >
               {rows.length}&nbsp;/&nbsp;{produceList.length}

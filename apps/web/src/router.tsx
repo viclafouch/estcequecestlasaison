@@ -1,26 +1,16 @@
 import { QueryClient } from '@tanstack/react-query'
 import { createRouter } from '@tanstack/react-router'
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
-import { clientEnv } from '@/env'
 import { routeTree } from './routeTree.gen'
 
-const DEFAULT_STALE_TIME_MS = 30_000
-const DEFAULT_GC_TIME_MS = 300_000
+const FRESH_UNTIL_THE_NEXT_DEPLOYMENT = Infinity
 
 export function getRouter() {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
-        staleTime: DEFAULT_STALE_TIME_MS,
-        gcTime: DEFAULT_GC_TIME_MS,
-        refetchOnWindowFocus: clientEnv.PROD,
-        networkMode: 'online',
+        staleTime: FRESH_UNTIL_THE_NEXT_DEPLOYMENT,
         retry: false
-      },
-      mutations: {
-        retry: false,
-        networkMode: 'online',
-        gcTime: DEFAULT_GC_TIME_MS
       }
     }
   })
@@ -31,13 +21,8 @@ export function getRouter() {
       queryClient
     },
     defaultPreload: 'intent',
-    defaultPreloadDelay: 50,
-    defaultPreloadStaleTime: 30_000,
-    defaultPendingMs: 1000,
     defaultPendingMinMs: 200,
-    notFoundMode: 'fuzzy',
-    defaultViewTransition: true,
-    scrollRestoration: false
+    defaultViewTransition: true
   })
 
   setupRouterSsrQueryIntegration({

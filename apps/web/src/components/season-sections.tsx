@@ -14,6 +14,8 @@ type GroupedProduce = {
 
 type SeasonSectionsProps = {
   grouped: GroupedProduce | undefined
+  isError: boolean
+  onRetry: () => void
   displayMonth: Month
   categoryLabel: string
   isCurrentMonth: boolean
@@ -29,6 +31,8 @@ const NO_PRODUCE: GroupedProduce = {
 
 export const SeasonSections = ({
   grouped = NO_PRODUCE,
+  isError,
+  onRetry,
   displayMonth,
   categoryLabel,
   isCurrentMonth
@@ -43,6 +47,26 @@ export const SeasonSections = ({
   const hasInSeason = inSeason.length > 0
   const hasOffSeason = offSeason.length > 0
   const hasComingNextMonth = isCurrentMonth && comingNextMonth.length > 0
+
+  if (isError) {
+    return (
+      <div
+        role="alert"
+        className="flex flex-col items-center gap-2 py-20 text-center"
+      >
+        <p className="text-lg font-semibold text-gray-900">
+          La liste n’a pas pu être chargée
+        </p>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="focus-ring mt-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white hover:bg-gray-800"
+        >
+          Réessayer
+        </button>
+      </div>
+    )
+  }
 
   if (!hasInSeason && !hasComingNextMonth && !hasOffSeason) {
     return (

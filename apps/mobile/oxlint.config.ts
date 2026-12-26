@@ -21,6 +21,19 @@ export default defineConfig({
       {
         skip: ['NativeTabs.Trigger.Label']
       }
+    ],
+    // One plain import of HeroUI Native puts its whole library in the bundle
+    'no-restricted-imports': [
+      'error',
+      {
+        paths: [
+          {
+            name: 'heroui-native',
+            message:
+              'Import the component by its path, as heroui-native/button: this one loads the whole library.'
+          }
+        ]
+      }
     ]
   },
   overrides: [createNodeFilesOverride(['metro.config.ts'])]

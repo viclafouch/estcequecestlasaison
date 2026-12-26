@@ -1,5 +1,5 @@
 import type { Month, ProduceType } from '@estcequecestlasaison/shared'
-import { queryOptions } from '@tanstack/react-query'
+import { keepPreviousData, queryOptions } from '@tanstack/react-query'
 import {
   getCalendarData,
   getGroupedProduceData,
@@ -20,10 +20,7 @@ export function searchSuggestionsOptions(query: string) {
       return getSearchSuggestions({ data: { query } })
     },
     enabled: query.trim().length > 0,
-    staleTime: 60_000,
-    placeholderData: (previous) => {
-      return previous
-    }
+    placeholderData: keepPreviousData
   })
 }
 

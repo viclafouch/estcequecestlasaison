@@ -129,7 +129,7 @@ Run `/app-release` before every store submission. Nearly 40% of first-time submi
 - [ ] No crashes during normal navigation flows
 - [ ] App size optimized (under 200MB for iOS cellular downloads)
 - [ ] Android App Bundle format (.aab), not APK
-- [ ] iOS built with minimum Xcode 15 / iOS 17 SDK
+- [ ] iOS built with minimum Xcode 26 / iOS 26 SDK (required since April 28, 2026)
 - [ ] Android targets API level 35+ (required from August 2025)
 - [ ] 16KB page size support (Android 15+, required November 2025)
 

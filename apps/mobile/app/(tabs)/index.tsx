@@ -1,12 +1,6 @@
 import React from 'react'
-import {
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-  StyleSheet,
-  Text,
-  View
-} from 'react-native'
-import { useSharedValue } from 'react-native-reanimated'
+import { Text, View, type ViewStyle } from 'react-native'
+import { useAnimatedRef, useScrollOffset } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from 'expo-router'
 import {
@@ -16,13 +10,28 @@ import {
   type Produce
 } from '@estcequecestlasaison/shared'
 import { getGroupedProduce } from '@estcequecestlasaison/shared/services'
-import { FlashList, type ListRenderItemInfo } from '@shopify/flash-list'
+import {
+  FlashList,
+  type FlashListRef,
+  type ListRenderItemInfo
+} from '@shopify/flash-list'
 import { BentoGrid } from '@/components/bento-grid'
 import { CompactProduceCard } from '@/components/compact-produce-card'
 import { FaqSection } from '@/components/faq-section'
 import { MonthBottomSheet } from '@/components/month-bottom-sheet'
+import { BENTO_GRID_HEIGHT } from '@/constants/bento-grid'
 import type { CategoryFilter } from '@/constants/categories'
 import { getLastViewedSlug } from '@/utils/last-viewed'
+
+const LIST_CONTENT_STYLE = {
+  paddingTop: BENTO_GRID_HEIGHT,
+  paddingHorizontal: 16,
+  paddingBottom: 32
+} as const satisfies ViewStyle
+
+const DISABLE_MAINTAIN_POSITION = { disabled: true } as const satisfies {
+  disabled: boolean
+}
 
 const keyExtractor = (item: Produce) => {
   return item.id
@@ -54,8 +63,6 @@ const deriveCategoryFilter = (
 }
 
 const HomeScreen = () => {
-  'use no memo'
-
   const insets = useSafeAreaInsets()
   const [isFruitEnabled, setIsFruitEnabled] = React.useState(true)
   const [isVegetableEnabled, setIsVegetableEnabled] = React.useState(true)
@@ -66,14 +73,12 @@ const HomeScreen = () => {
     return getLastViewedSlug()
   })
 
-  const scrollY = useSharedValue(0)
+  const listRef = useAnimatedRef<FlashListRef<Produce>>()
+  const scrollY = useScrollOffset(listRef)
 
-  const handleListScroll = React.useCallback(
-    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-      scrollY.set(event.nativeEvent.contentOffset.y)
-    },
-    [scrollY]
-  )
+  const scrollToTop = React.useCallback(() => {
+    listRef.current?.scrollToTop({ animated: false })
+  }, [listRef])
 
   const activeCategory = deriveCategoryFilter(
     isFruitEnabled,
@@ -116,27 +121,34 @@ const HomeScreen = () => {
   )
 
   const handleFruitToggle = React.useCallback(() => {
-    setIsFruitEnabled((prev) => {
-      if (prev && !isVegetableEnabled) {
-        return true
-      }
-
-      return !prev
-    })
-  }, [isVegetableEnabled])
+    if (isVegetableEnabled) {
+      setIsFruitEnabled((prev) => {
+        return !prev
+      })
+      scrollToTop()
+    }
+  }, [isVegetableEnabled, scrollToTop])
 
   const handleVegetableToggle = React.useCallback(() => {
-    setIsVegetableEnabled((prev) => {
-      if (prev && !isFruitEnabled) {
-        return true
-      }
+    if (isFruitEnabled) {
+      setIsVegetableEnabled((prev) => {
+        return !prev
+      })
+      scrollToTop()
+    }
+  }, [isFruitEnabled, scrollToTop])
 
-      return !prev
-    })
-  }, [isFruitEnabled])
+  const handleMonthChange = (month: Month) => {
+    setSelectedMonth(month)
+    scrollToTop()
+  }
 
   const handleOpenBottomSheet = React.useCallback(() => {
     setIsBottomSheetOpen(true)
+  }, [])
+
+  const handleCloseBottomSheet = React.useCallback(() => {
+    setIsBottomSheetOpen(false)
   }, [])
 
   const listFooter = React.useMemo(() => {
@@ -144,8 +156,27 @@ const HomeScreen = () => {
   }, [inSeason.length])
 
   return (
-    <View className="flex-1 bg-white" style={{ paddingTop: insets.top }}>
-      <View className="px-4">
+    <View
+      className="flex-1 bg-white"
+      style={{
+        paddingTop: insets.top,
+        paddingLeft: insets.left,
+        paddingRight: insets.right
+      }}
+    >
+      <View className="flex-1 overflow-hidden">
+        <FlashList
+          ref={listRef}
+          data={inSeason}
+          renderItem={renderItem}
+          numColumns={2}
+          keyExtractor={keyExtractor}
+          ListEmptyComponent={ListEmpty}
+          ListFooterComponent={listFooter}
+          contentContainerStyle={LIST_CONTENT_STYLE}
+          contentInsetAdjustmentBehavior="automatic"
+          maintainVisibleContentPosition={DISABLE_MAINTAIN_POSITION}
+        />
         <BentoGrid
           scrollY={scrollY}
           lastViewedSlug={lastViewedSlug}
@@ -158,36 +189,14 @@ const HomeScreen = () => {
           onMonthPress={handleOpenBottomSheet}
         />
       </View>
-      <View className="flex-1">
-        <FlashList
-          key={`${selectedMonth}-${activeCategory}`}
-          data={inSeason}
-          renderItem={renderItem}
-          numColumns={2}
-          keyExtractor={keyExtractor}
-          ListEmptyComponent={ListEmpty}
-          ListFooterComponent={listFooter}
-          contentContainerStyle={styles.scrollContent}
-          contentInsetAdjustmentBehavior="automatic"
-          onScroll={handleListScroll}
-          scrollEventThrottle={16}
-        />
-      </View>
       <MonthBottomSheet
         selectedMonth={selectedMonth}
-        onMonthChange={setSelectedMonth}
+        onMonthChange={handleMonthChange}
         isOpen={isBottomSheetOpen}
-        onOpenChange={setIsBottomSheetOpen}
+        onClose={handleCloseBottomSheet}
       />
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  scrollContent: {
-    paddingHorizontal: 16,
-    paddingBottom: 32
-  }
-})
 
 export default HomeScreen

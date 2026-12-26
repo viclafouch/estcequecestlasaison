@@ -1,18 +1,16 @@
 import React from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { Image } from 'expo-image'
-import { LinearGradient } from 'expo-linear-gradient'
 import { Link } from 'expo-router'
-import { cn } from 'heroui-native'
-import { useCSSVariable } from 'uniwind'
+import { cn } from 'heroui-native/utils'
 import type { Month, Produce } from '@estcequecestlasaison/shared'
 import { getProduceBadge } from '@estcequecestlasaison/shared/season-label'
 import {
   BADGE_DOT_CLASSES,
   BADGE_TEXT_CLASSES
 } from '@/components/season-badge'
+import { FIXED_BOX_FONT_SCALE } from '@/constants/font-scale'
 import { getProduceImage } from '@/constants/produce-images'
-import { squircle } from '@/constants/styles'
 
 type CompactProduceCardProps = {
   produce: Produce
@@ -23,19 +21,15 @@ export const CompactProduceCard = React.memo(
   ({ produce, month }: CompactProduceCardProps) => {
     const badge = getProduceBadge({ produce, month, section: 'in-season' })
     const imageSource = getProduceImage(produce.slug)
-    const [gradientDark] = useCSSVariable(['--color-gradient-dark'])
 
     return (
-      <View
-        className="rounded-2xl overflow-hidden"
-        style={[styles.card, squircle]}
-      >
+      <View className="h-55 rounded-2xl border-continuous overflow-hidden">
         <Link href={`/product/${produce.slug}`} asChild>
           <Link.Trigger withAppleZoom>
             <Pressable
               style={StyleSheet.absoluteFill}
               accessibilityRole="link"
-              accessibilityLabel={produce.name}
+              accessibilityLabel={`${produce.name}, ${badge.label}`}
             >
               <Image
                 source={imageSource}
@@ -43,11 +37,8 @@ export const CompactProduceCard = React.memo(
                 contentFit="cover"
                 accessibilityLabel={produce.name}
               />
-              <LinearGradient
-                colors={['transparent', String(gradientDark)]}
-                style={styles.gradient}
-              />
-              <View className="absolute top-2.5 left-2.5 flex-row items-center gap-1.5 rounded-full border px-2.5 py-1 bg-pill-bg border-pill-border">
+              <View className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/65 to-transparent" />
+              <View className="absolute top-2.5 left-2.5 max-w-[88%] flex-row items-center gap-1.5 rounded-full border px-2.5 py-1 bg-white/85 border-black/8">
                 <View
                   className={cn(
                     'w-1.5 h-1.5 rounded-full',
@@ -56,9 +47,10 @@ export const CompactProduceCard = React.memo(
                 />
                 <Text
                   className={cn(
-                    'text-xs font-semibold',
+                    'shrink text-xs font-semibold',
                     BADGE_TEXT_CLASSES[badge.variant]
                   )}
+                  maxFontSizeMultiplier={FIXED_BOX_FONT_SCALE}
                   numberOfLines={1}
                 >
                   {badge.label}
@@ -66,7 +58,8 @@ export const CompactProduceCard = React.memo(
               </View>
               <Text
                 className="absolute bottom-3 left-3 right-3 text-lg font-bold text-white"
-                numberOfLines={1}
+                maxFontSizeMultiplier={FIXED_BOX_FONT_SCALE}
+                numberOfLines={2}
               >
                 {produce.name}
               </Text>
@@ -77,18 +70,3 @@ export const CompactProduceCard = React.memo(
     )
   }
 )
-
-const CARD_HEIGHT = 220
-
-const styles = StyleSheet.create({
-  card: {
-    height: CARD_HEIGHT
-  },
-  gradient: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: '50%'
-  }
-})

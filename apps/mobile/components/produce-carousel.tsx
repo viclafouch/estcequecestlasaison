@@ -3,16 +3,12 @@ import { StyleSheet, Text, View } from 'react-native'
 import type { Produce } from '@estcequecestlasaison/shared'
 import { FlashList, type ListRenderItemInfo } from '@shopify/flash-list'
 import { CarouselCard } from '@/components/carousel-card'
-import { squircle } from '@/constants/styles'
 
 type ProduceCarouselProps = {
   title: string
   produceList: Produce[]
   subtitle?: string
 }
-
-const CAROUSEL_CARD_WIDTH = 140
-const CAROUSEL_CARD_ASPECT_RATIO = 0.75
 
 const ItemSeparator = () => {
   return <View className="w-3" importantForAccessibility="no" />
@@ -30,7 +26,7 @@ export const ProduceCarousel = ({
   const renderItem = React.useCallback(
     ({ item }: ListRenderItemInfo<Produce>) => {
       return (
-        <View style={[styles.cardWrapper, squircle]}>
+        <View className="w-35 aspect-3/4 rounded-2xl border-continuous overflow-hidden">
           <CarouselCard slug={item.slug} name={item.name} />
         </View>
       )
@@ -72,11 +68,5 @@ export const ProduceCarousel = ({
 const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: 16
-  },
-  cardWrapper: {
-    width: CAROUSEL_CARD_WIDTH,
-    aspectRatio: CAROUSEL_CARD_ASPECT_RATIO,
-    borderRadius: 16,
-    overflow: 'hidden'
   }
 })

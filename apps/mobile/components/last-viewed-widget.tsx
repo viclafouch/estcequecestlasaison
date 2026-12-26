@@ -1,13 +1,11 @@
 import React from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { Image } from 'expo-image'
-import { LinearGradient } from 'expo-linear-gradient'
 import { Link } from 'expo-router'
-import { useCSSVariable } from 'uniwind'
 import type { Produce } from '@estcequecestlasaison/shared'
 import { PRODUCE_LIST } from '@estcequecestlasaison/shared/services'
+import { FIXED_BOX_FONT_SCALE } from '@/constants/font-scale'
 import { getProduceImage } from '@/constants/produce-images'
-import { squircle } from '@/constants/styles'
 
 type LastViewedWidgetProps = {
   slug: string | null
@@ -16,8 +14,6 @@ type LastViewedWidgetProps = {
 
 export const LastViewedWidget = React.memo(
   ({ slug, fallbackProduce }: LastViewedWidgetProps) => {
-    const [gradientDark] = useCSSVariable(['--color-gradient-dark'])
-
     const targetProduce = slug
       ? PRODUCE_LIST.find((item) => {
           return item.slug === slug
@@ -35,16 +31,15 @@ export const LastViewedWidget = React.memo(
     const imageSource = getProduceImage(displayProduce.slug)
 
     return (
-      <View
-        className="flex-1 rounded-2xl overflow-hidden"
-        style={[styles.tallWidget, squircle]}
-      >
+      <View className="h-39 flex-1 rounded-2xl border-continuous overflow-hidden">
         <Link href={`/product/${displayProduce.slug}`} asChild>
           <Link.Trigger withAppleZoom>
             <Pressable
               style={StyleSheet.absoluteFill}
               accessibilityRole="link"
               accessibilityLabel={`${label} : ${displayProduce.name}`}
+              accessibilityShowsLargeContentViewer
+              accessibilityLargeContentTitle={displayProduce.name}
             >
               <Image
                 source={imageSource}
@@ -52,17 +47,18 @@ export const LastViewedWidget = React.memo(
                 contentFit="cover"
                 accessibilityLabel={displayProduce.name}
               />
-              <LinearGradient
-                colors={['transparent', String(gradientDark)]}
-                style={styles.gradient}
-              />
+              <View className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/65 to-transparent" />
               <View className="absolute top-3 left-3">
-                <Text className="text-xs font-semibold text-white">
+                <Text
+                  className="text-xs font-semibold text-white"
+                  maxFontSizeMultiplier={FIXED_BOX_FONT_SCALE}
+                >
                   {label}
                 </Text>
               </View>
               <Text
                 className="absolute bottom-3 left-3 right-3 text-base font-bold text-white"
+                maxFontSizeMultiplier={FIXED_BOX_FONT_SCALE}
                 numberOfLines={1}
               >
                 {displayProduce.name}
@@ -74,18 +70,3 @@ export const LastViewedWidget = React.memo(
     )
   }
 )
-
-const TALL_WIDGET_HEIGHT = 156
-
-const styles = StyleSheet.create({
-  tallWidget: {
-    height: TALL_WIDGET_HEIGHT
-  },
-  gradient: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: '50%'
-  }
-})

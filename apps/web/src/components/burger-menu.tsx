@@ -1,19 +1,17 @@
 import { ChevronRight, Menu, X } from 'lucide-react'
 import * as Dialog from '@radix-ui/react-dialog'
-import { Link, useLocation } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { BURGER_NAV_LINKS } from '@/constants/navigation'
 import { SITE_NAME_DISPLAY } from '@/constants/site'
 import { FrenchFlag } from './french-flag'
 import { IconButton } from './ui/icon-button'
 
 export const BurgerMenu = () => {
-  const location = useLocation()
-
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
         <IconButton variant="ghost" aria-label="Ouvrir le menu">
-          <Menu className="size-5" aria-hidden="true" />
+          <Menu className="size-5" />
         </IconButton>
       </Dialog.Trigger>
       <Dialog.Portal>
@@ -45,7 +43,7 @@ export const BurgerMenu = () => {
                 size="sm"
                 aria-label="Fermer le menu"
               >
-                <X className="size-4" aria-hidden="true" />
+                <X className="size-4" />
               </IconButton>
             </Dialog.Close>
           </div>
@@ -55,33 +53,27 @@ export const BurgerMenu = () => {
             </p>
             <div className="flex flex-col gap-1">
               {BURGER_NAV_LINKS.map((link) => {
-                const isActive = link.exact
-                  ? location.pathname === link.to
-                  : location.pathname.startsWith(link.to)
                 const Icon = link.icon
 
                 return (
                   <Dialog.Close key={link.to} asChild>
                     <Link
                       to={link.to}
-                      data-active={isActive || undefined}
-                      className="focus-ring group flex items-center gap-4 rounded-xl px-3 py-3 transition-colors hover:bg-gray-50 data-active:bg-primary-50"
+                      activeOptions={{ exact: true }}
+                      className="focus-ring group flex items-center gap-4 rounded-xl px-3 py-3 transition-colors hover:bg-gray-50 data-[status=active]:bg-primary-50"
                     >
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-500 transition-colors group-hover:bg-gray-200 group-hover:text-gray-700 group-data-active:bg-primary-100 group-data-active:text-primary-700">
-                        <Icon className="size-5" aria-hidden="true" />
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-500 transition-colors group-hover:bg-gray-200 group-hover:text-gray-700 group-data-[status=active]:bg-primary-100 group-data-[status=active]:text-primary-700">
+                        <Icon className="size-5" />
                       </span>
                       <span className="flex flex-1 flex-col gap-0.5">
-                        <span className="text-sm font-medium text-gray-700 group-data-active:text-primary-900">
+                        <span className="text-sm font-medium text-gray-700 group-data-[status=active]:text-primary-900">
                           {link.label}
                         </span>
-                        <span className="text-xs text-gray-500 group-data-active:text-primary-600">
+                        <span className="text-xs text-gray-500 group-data-[status=active]:text-primary-600">
                           {link.description}
                         </span>
                       </span>
-                      <ChevronRight
-                        className="size-4 text-gray-300 transition-colors group-hover:text-gray-500 group-data-active:text-primary-400"
-                        aria-hidden="true"
-                      />
+                      <ChevronRight className="size-4 text-gray-300 transition-colors group-hover:text-gray-500 group-data-[status=active]:text-primary-400" />
                     </Link>
                   </Dialog.Close>
                 )

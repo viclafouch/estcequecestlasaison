@@ -45,9 +45,9 @@ React Native apps typically need these Required Reason APIs:
 - [ ] App Privacy — nutrition label accurate
 - [ ] Review Notes — demo credentials, feature explanations, contact info
 
-### Build Requirements (2025+)
+### Build Requirements (2026+)
 
-- [ ] Built with Xcode 15+ / iOS 17 SDK minimum
+- [ ] Built with Xcode 26+ / iOS 26 SDK minimum
 - [ ] Supports all declared screen sizes (iPhone + iPad if `supportsTablet`)
 - [ ] No private API usage
 - [ ] Archive validated in Xcode Organizer before upload
@@ -89,7 +89,7 @@ Max 10 screenshots per size. First 3 visible in search results.
 
 ## Google Play Store
 
-### Build Requirements (2025+)
+### Build Requirements (2026+)
 
 - [ ] Target API level 35+ (Android 15) — required from August 2025
 - [ ] Android App Bundle (.aab) format — APK not accepted
@@ -220,7 +220,7 @@ Google Play API (used by EAS Submit) requires at least one manual upload before 
 
 ### React Native Technical Checks
 
-- [ ] Hermes enabled (default in Expo SDK 55) — faster startup
+- [ ] Hermes enabled (default in Expo) — faster startup
 - [ ] Source maps uploaded to crash reporting (Sentry)
 - [ ] Polyfills load BEFORE any code that uses them (root `_layout.tsx` first import)
 - [ ] All native modules compatible with current RN version

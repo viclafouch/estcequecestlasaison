@@ -10,6 +10,11 @@ import type { Produce } from '@estcequecestlasaison/shared'
 import { CategoryToggleWidget } from '@/components/category-toggle-widget'
 import { LastViewedWidget } from '@/components/last-viewed-widget'
 import { MonthWidget } from '@/components/month-widget'
+import {
+  BENTO_GRID_HEIGHT,
+  GRID_TOTAL_HEIGHT,
+  WIDGET_GAP
+} from '@/constants/bento-grid'
 
 type BentoGridProps = {
   lastViewedSlug: string | null
@@ -23,13 +28,6 @@ type BentoGridProps = {
   scrollY: SharedValue<number>
 }
 
-const WIDGET_ROW_HEIGHT = 48
-const WIDGET_GAP = 6
-const WIDGET_ROW_COUNT = 3
-const GRID_TOTAL_HEIGHT =
-  WIDGET_ROW_HEIGHT * WIDGET_ROW_COUNT + WIDGET_GAP * (WIDGET_ROW_COUNT - 1)
-const CONTAINER_PADDING_TOP = 8
-const CONTAINER_PADDING_BOTTOM = 12
 const SCROLL_START_OFFSET = 250
 const SCROLL_COLLAPSE_DISTANCE = 80
 
@@ -41,9 +39,6 @@ const RIGHT_COLUMN_FADE_DISTANCE =
   SCROLL_COLLAPSE_DISTANCE * RIGHT_COLUMN_FADE_RATIO
 const LEFT_COLUMN_TRANSLATE_OFFSET = -10
 const RIGHT_COLUMN_TRANSLATE_OFFSET = -20
-
-const BENTO_GRID_HEIGHT =
-  GRID_TOTAL_HEIGHT + CONTAINER_PADDING_TOP + CONTAINER_PADDING_BOTTOM
 
 type UseColumnFadeParams = {
   scrollY: SharedValue<number>
@@ -64,7 +59,7 @@ const useColumnFade = ({
 
     return {
       opacity: interpolate(
-        scrollY.value,
+        scrollY.get(),
         scrollRange,
         [1, 0],
         Extrapolation.CLAMP
@@ -72,7 +67,7 @@ const useColumnFade = ({
       transform: [
         {
           translateY: interpolate(
-            scrollY.value,
+            scrollY.get(),
             scrollRange,
             [0, translateOffset],
             Extrapolation.CLAMP
@@ -97,12 +92,19 @@ export const BentoGrid = React.memo(
   }: BentoGridProps) => {
     const containerStyle = useAnimatedStyle(() => {
       return {
-        height: interpolate(
-          scrollY.value,
-          [SCROLL_START_OFFSET, SCROLL_START_OFFSET + SCROLL_COLLAPSE_DISTANCE],
-          [BENTO_GRID_HEIGHT, 0],
-          Extrapolation.CLAMP
-        )
+        transform: [
+          {
+            translateY: interpolate(
+              scrollY.get(),
+              [
+                SCROLL_START_OFFSET,
+                SCROLL_START_OFFSET + SCROLL_COLLAPSE_DISTANCE
+              ],
+              [0, -BENTO_GRID_HEIGHT],
+              Extrapolation.CLAMP
+            )
+          }
+        ]
       }
     })
 
@@ -119,8 +121,8 @@ export const BentoGrid = React.memo(
     })
 
     return (
-      <Animated.View style={[styles.collapsible, containerStyle]}>
-        <View className="px-1.5 pt-2 pb-3">
+      <Animated.View style={[styles.header, containerStyle]}>
+        <View className="bg-white px-5.5 pt-2 pb-3">
           <View className="flex-row gap-3">
             <Animated.View style={[styles.leftColumn, leftColumnStyle]}>
               <LastViewedWidget
@@ -151,8 +153,11 @@ export const BentoGrid = React.memo(
 )
 
 const styles = StyleSheet.create({
-  collapsible: {
-    overflow: 'hidden'
+  header: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0
   },
   leftColumn: {
     flex: 1,

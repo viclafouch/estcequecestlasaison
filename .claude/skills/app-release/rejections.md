@@ -192,7 +192,7 @@
 
 **Prevention:**
 - Set `targetSdkVersion` to 35+ in build config
-- For Expo: SDK 55 handles this automatically
+- For Expo: the SDK handles this automatically
 - If using native modules: verify 16KB page alignment
 
 ### 5. Content Rating

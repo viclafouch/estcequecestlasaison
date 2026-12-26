@@ -75,10 +75,7 @@ export const MonthBar = ({
                 <span className="month-bar-label capitalize">
                   {getMonthName(month)}
                 </span>
-                <ChevronUp
-                  className="month-bar-chevron text-active-500"
-                  aria-hidden="true"
-                />
+                <ChevronUp className="month-bar-chevron text-active-500" />
               </button>
             )
           })

@@ -1,5 +1,4 @@
 import React from 'react'
-import { z } from 'zod'
 import { type ProduceType, getCurrentMonth } from '@estcequecestlasaison/shared'
 import { useDebouncedValue } from '@tanstack/react-pacer'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
@@ -10,11 +9,16 @@ import { SearchBar } from '@/components/search-bar'
 import { SeasonSections } from '@/components/season-sections'
 import { SiteHeader } from '@/components/site-header'
 import { groupedProduceOptions, monthStatsOptions } from '@/constants/queries'
+import { MAX_QUERY_LENGTH } from '@/constants/search'
 import { seo } from '@/lib/seo'
 
-const homeSearchSchema = z.object({
-  q: z.string().optional()
-})
+type HomeSearchInput = {
+  q?: unknown
+}
+
+type HomeSearch = {
+  q?: string
+}
 
 const CATEGORY_SUBTITLE_LABELS = {
   all: 'Fruits et légumes',
@@ -24,13 +28,12 @@ const CATEGORY_SUBTITLE_LABELS = {
 
 const Home = () => {
   const { q } = Route.useSearch()
+  const { currentMonth } = Route.useLoaderData()
   const [activeCategory, setActiveCategory] = React.useState<
     ProduceType | 'all'
   >('all')
   const [searchQuery, setSearchQuery] = React.useState(q ?? '')
-  // oxlint-disable-next-line react/hook-use-state -- the state freezes the month of the first render, nothing ever sets it
-  const [currentMonth] = React.useState(getCurrentMonth)
-  const [selectedMonth, setSelectedMonth] = React.useState(getCurrentMonth)
+  const [selectedMonth, setSelectedMonth] = React.useState(currentMonth)
   const [isDrawerOpen, setIsDrawerOpen] = React.useState(false)
 
   const [debouncedSearch] = useDebouncedValue(searchQuery, { wait: 200 })
@@ -47,6 +50,7 @@ const Home = () => {
   })
 
   if (
+    groupedProduceQuery.isSuccess &&
     !groupedProduceQuery.isPlaceholderData &&
     lastLoadedMonth !== selectedMonth
   ) {
@@ -95,6 +99,10 @@ const Home = () => {
         className="mx-auto max-w-7xl space-y-12 overflow-x-clip px-6 pt-6 pb-24 md:pt-0 md:pb-20"
       >
         <SeasonSections
+          isError={groupedProduceQuery.isLoadingError}
+          onRetry={() => {
+            void groupedProduceQuery.refetch()
+          }}
           grouped={groupedProduceQuery.data}
           displayMonth={displayMonth}
           categoryLabel={categoryLabel}
@@ -111,26 +119,36 @@ const Home = () => {
 }
 
 export const Route = createFileRoute('/')({
-  validateSearch: (search) => {
-    return homeSearchSchema.parse(search)
+  validateSearch: ({ q }: HomeSearchInput): HomeSearch => {
+    return {
+      q:
+        typeof q === 'string' || typeof q === 'number' || typeof q === 'boolean'
+          ? String(q).slice(0, MAX_QUERY_LENGTH)
+          : undefined
+    }
   },
   loaderDeps: ({ search }) => {
     return { q: search.q }
   },
   loader: async ({ context: { queryClient }, deps: { q } }) => {
-    const month = getCurrentMonth()
+    const currentMonth = getCurrentMonth()
 
     await Promise.all([
       queryClient.query({
         ...groupedProduceOptions({
           searchQuery: q ?? '',
           category: 'all',
-          month
+          month: currentMonth
         }),
         staleTime: 'static'
       }),
-      queryClient.query({ ...monthStatsOptions(month), staleTime: 'static' })
+      queryClient.query({
+        ...monthStatsOptions(currentMonth),
+        staleTime: 'static'
+      })
     ])
+
+    return { currentMonth }
   },
   head: () => {
     const headData = seo({
