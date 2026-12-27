@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { Month, Produce } from '#src/types'
-import { getDefaultProduceBadge, getSeasonDisplay } from '../season-label'
+import {
+  getDefaultProduceBadge,
+  getSeasonDisplay,
+  getSeasonRangeLabel
+} from '../season-label'
 
 const APPLE: Produce = {
   id: 'apple',
@@ -92,5 +96,13 @@ describe('getSeasonDisplay', () => {
       detail: 'Juin à Septembre',
       variant: 'neutral'
     })
+  })
+})
+
+describe('getSeasonRangeLabel', () => {
+  it('names a season that never stops', () => {
+    expect(getSeasonRangeLabel({ ...APPLE, seasons: ALL_YEAR })).toBe(
+      "Toute l'année"
+    )
   })
 })

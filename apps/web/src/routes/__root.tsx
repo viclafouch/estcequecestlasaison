@@ -9,11 +9,11 @@ import {
 import { Footer } from '@/components/footer'
 import { NotFound } from '@/components/not-found'
 import { SearchProvider } from '@/components/search-provider'
+import { CDN_CACHE_FOR_ONE_HOUR } from '@/constants/http'
 import { WEBSITE_JSON_LD } from '@/constants/json-ld'
 import { SITE_DOMAIN, SITE_NAME, THEME_COLOR } from '@/constants/site'
 import appCss from '@/styles.css?url'
-
-const CDN_CACHE_FOR_ONE_HOUR = 'public, max-age=0, s-maxage=3600'
+import { LLMS_PATHNAME } from '@/utils/markdown'
 
 type RootDocumentProps = {
   children: React.ReactNode
@@ -70,7 +70,6 @@ export const Route = createRootRouteWithContext<{
         },
         { name: 'theme-color', content: THEME_COLOR },
         { name: 'color-scheme', content: 'light' },
-        { name: 'robots', content: 'index,follow,noai,noimageai' },
         { name: 'application-name', content: SITE_NAME },
         { name: 'apple-mobile-web-app-title', content: SITE_NAME },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
@@ -104,7 +103,8 @@ export const Route = createRootRouteWithContext<{
           sizes: '180x180',
           href: '/apple-touch-icon.png'
         },
-        { rel: 'manifest', href: '/site.webmanifest' }
+        { rel: 'manifest', href: '/site.webmanifest' },
+        { rel: 'describedby', type: 'text/plain', href: LLMS_PATHNAME }
       ],
       scripts: [{ type: 'application/ld+json', children: WEBSITE_JSON_LD }]
     }

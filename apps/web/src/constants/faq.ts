@@ -61,8 +61,8 @@ export const FAQ_ITEMS = [
   },
   {
     id: 'application-mobile',
-    question: 'Une application mobile est-elle prévue\u00A0?',
+    question: 'Existe-t-il une application mobile\u00A0?',
     answer:
-      'Oui, une application mobile pour iOS et Android est en cours de développement. Elle sera 100\u00A0% gratuite, sans publicité, et fonctionnera entièrement hors-ligne pour consulter la saisonnalité des fruits et légumes où que vous soyez.'
+      "Oui, l'application est disponible sur l'App Store pour iPhone\u00A0: apps.apple.com/fr/app/id6761363386. Elle est 100\u00A0% gratuite, sans publicité, et fonctionne entièrement hors-ligne pour consulter la saisonnalité des fruits et légumes où que vous soyez. Une version Android est prévue."
   }
 ] as const satisfies readonly FaqItem[]

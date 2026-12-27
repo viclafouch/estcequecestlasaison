@@ -30,6 +30,8 @@ export const SEASON_STATUS_LABELS = {
   off: 'Hors saison'
 } as const satisfies Record<SeasonStatus, string>
 
+const ALL_YEAR_LABEL = "Toute l'année"
+
 type SeasonRange = {
   start: Month
   end: Month
@@ -76,6 +78,10 @@ function formatSeasonRange({ start, end }: FormatSeasonRangeParams) {
 }
 
 export function getSeasonRangeLabel(produce: Produce) {
+  if (matchIsInSeasonAllYear(produce)) {
+    return ALL_YEAR_LABEL
+  }
+
   return getSeasonRanges(produce).map(formatSeasonRange).join(', ')
 }
 
@@ -105,7 +111,7 @@ export function getProduceBadge({
   }
 
   if (matchIsInSeasonAllYear(produce)) {
-    return { label: "Toute l'année", variant: 'positive' as const }
+    return { label: ALL_YEAR_LABEL, variant: 'positive' as const }
   }
 
   const previousMonth = getPreviousMonth(month)

@@ -11,6 +11,7 @@ import { SiteHeader } from '@/components/site-header'
 import { groupedProduceOptions, monthStatsOptions } from '@/constants/queries'
 import { MAX_QUERY_LENGTH } from '@/constants/search'
 import { seo } from '@/lib/seo'
+import { markdownMiddleware } from '@/server/markdown.middleware'
 
 type HomeSearchInput = {
   q?: unknown
@@ -119,6 +120,7 @@ const Home = () => {
 }
 
 export const Route = createFileRoute('/')({
+  server: { middleware: [markdownMiddleware] },
   validateSearch: ({ q }: HomeSearchInput): HomeSearch => {
     return {
       q:
@@ -157,7 +159,8 @@ export const Route = createFileRoute('/')({
         "Découvrez quels fruits et légumes sont de saison en France. Calendrier interactif mois par mois pour manger local et de saison toute l'année.",
       keywords:
         "fruits de saison, légumes de saison, est-ce que c'est la saison, calendrier fruits et légumes, produits de saison france, manger de saison, fruits et légumes du mois, saison fruits france, saison légumes france, alimentation locale",
-      pathname: '/'
+      pathname: '/',
+      hasMarkdown: true
     })
 
     return {
