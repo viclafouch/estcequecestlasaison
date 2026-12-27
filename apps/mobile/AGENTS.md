@@ -4,7 +4,7 @@ What it wants to be: [the app](../../knowledge/app.md). Before HeroUI Native cod
 
 - **Style with Tailwind classes, through Uniwind**, as on the site. `style` is for what a class cannot reach: a prop of a library, an animated style, an image that fills a `Link asChild`.
 - **A component that is not from React Native ignores `className` in silence**, `Image` of Expo and the icons included: wrap it with `withUniwind` in `constants/styled.ts`.
-- **A theme variable declared outside `:root` is lost in silence.** Give it the same name in `light` and in `dark`.
+- **A variable that follows the theme, such as `--accent`, is lost in silence outside `:root`**: it goes under both variants. A fixed colour goes in `@theme`.
 - **A Tailwind `@source` that points nowhere says nothing.** HeroUI declares its own sources.
 - **The Metro config stays an ES module in TypeScript**: written as CommonJS, it is ignored in silence and every style disappears.
 - **Text in a box of fixed size takes a cap** from `constants/font-scale.ts`. Long text grows with no cap.

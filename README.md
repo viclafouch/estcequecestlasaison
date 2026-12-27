@@ -1,29 +1,19 @@
-# estcequecestlasaison
+[![The products in season in December](.github/screenshot.webp)](https://www.estcequecestlasaison.fr)
 
-Check whether a fruit or vegetable is in season in France.
+# Est-ce que c'est la saison ?
 
-- **Web**: [estcequecestlasaison.fr](https://www.estcequecestlasaison.fr)
-- **iPhone**: [on the App Store](https://apps.apple.com/fr/app/id6761363386), offline, free, with no ads
+Which fruits and vegetables are in season in France, [on the web](https://www.estcequecestlasaison.fr) and [on iPhone](https://apps.apple.com/fr/app/id6761363386).
 
-What it wants to be: [`knowledge/`](knowledge/README.md).
+## Run it
 
-## Installation
+```bash
+pnpm install
+cp .env.example .env.local
+pnpm dev
+```
 
-1. Clone the repo
-2. `pnpm install`
-3. `cp .env.example .env.local` and fill in the values
+## Add a product
 
-`GOOGLE_API_KEY` is only required for `pnpm generate-images` (not needed for dev/build).
-
-## Adding a fruit or vegetable
-
-1. Add the object to `packages/shared/src/data/produce.json`
-2. `pnpm generate-images` — generates the image via Gemini AI with interactive validation (`o` accept, `n` regenerate, `s` skip)
-3. `pnpm optimize-images` — creates WebP variants for web (256w, 512w) and mobile (1024w)
-4. Add the import and its map entry in `apps/mobile/constants/produce-images.ts` (alphabetical order)
-5. `pnpm generate-og` — creates the Open Graph image
-6. `pnpm lint:fix && pnpm test`
-
-## License
-
-UNLICENSED
+1. Add it to `packages/shared/src/data/produce.json`.
+2. Run `pnpm generate-images` and accept its picture, then `pnpm optimize-images` and `pnpm generate-og`.
+3. Add its picture to `apps/mobile/constants/produce-images.ts`.
