@@ -4,6 +4,7 @@ packages:
 
 nodeLinker: hoisted
 
+# One React for the site and the app: the version that the Expo SDK asks for
 catalog:
   '@types/react': 19.3.4
   react: 19.3.0

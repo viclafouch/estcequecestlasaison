@@ -12,7 +12,6 @@ import {
   init as initSentry,
   wrap as wrapWithSentry
 } from '@sentry/react-native'
-import { installToSortedPolyfill } from '@/polyfills'
 import { initializeReviewTracking } from '@/utils/review-tracker'
 import '@/global.css'
 
@@ -22,8 +21,6 @@ export { ErrorBoundary } from 'expo-router'
 export const unstable_settings = {
   anchor: '(tabs)'
 }
-
-installToSortedPolyfill()
 
 initSentry({
   dsn: __DEV__
