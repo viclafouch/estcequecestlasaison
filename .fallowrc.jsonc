@@ -6,5 +6,12 @@
   "ignoreDependencies": [
     // app.json names it through `userInterfaceStyle`, which Android ignores until the app installs it.
     "expo-system-ui"
+  ],
+  "overrides": [
+    {
+      // The CI runs it on the site that it has just built, on the same machine.
+      "files": ["scripts/check-agents.ts"],
+      "rules": { "cleartext-transport": "off", "ssrf": "off" }
+    }
   ]
 }
