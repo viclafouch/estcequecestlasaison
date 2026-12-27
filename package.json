@@ -36,6 +36,7 @@
     "format:check": "oxfmt --check",
     "fallow": "fallow --skip-analyses health && fallow health --css --complexity --format compact && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow security",
     "test": "vitest run",
+    "check:agents": "node scripts/check-agents.ts",
     "generate-images": "node --env-file=.env.local scripts/generate-images.ts",
     "optimize-images": "node scripts/optimize-images.ts",
     "generate-og": "node scripts/generate-og-images.ts"
