@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import 'uniwind';
 
+/* HeroUI declares its own sources. Tailwind says nothing of a `@source` that points nowhere. */
 @import 'heroui-native/styles';
 
 @theme {
@@ -33,7 +34,7 @@
   --color-season-warning: #fcd34d;
 }
 
-/* The brand green replaces the blue of HeroUI. Uniwind wants the variable in both themes. */
+/* The brand green replaces the blue of HeroUI. Uniwind wants the variable in both themes, and loses it in silence outside `:root`. */
 @layer theme {
   :root {
     @variant light {

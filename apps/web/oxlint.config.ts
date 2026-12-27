@@ -9,6 +9,8 @@ import {
   imports
 } from '@viclafouch/oxc-config'
 
+const [, reactRestrictedImports] = react.rules['no-restricted-imports']
+
 export default defineConfig({
   extends: [
     typescript,
@@ -22,5 +24,26 @@ export default defineConfig({
   ignorePatterns: [
     // Written by TanStack Router
     'src/routeTree.gen.ts'
+  ],
+  overrides: [
+    {
+      // Vercel keeps a page for an hour: read outside the loader, the month could differ between the cached HTML and the browser
+      files: ['src/components/**', 'src/hooks/**'],
+      rules: {
+        'no-restricted-imports': [
+          'error',
+          {
+            ...reactRestrictedImports,
+            paths: [
+              {
+                name: '@estcequecestlasaison/shared',
+                importNames: ['getCurrentMonth'],
+                message: 'Take the month from the loader of the route.'
+              }
+            ]
+          }
+        ]
+      }
+    }
   ]
 })
