@@ -13,6 +13,7 @@ import { SeasonCalendar } from '@/components/season-calendar'
 import { SiteHeader } from '@/components/site-header'
 import { BADGE_VARIANT_TO_SEASON, SEASON_DOT_STYLES } from '@/constants/season'
 import { produceSeo } from '@/lib/seo'
+import { markdownMiddleware } from '@/server/markdown.middleware'
 import { getSlugPageData } from '@/server/produce.functions'
 
 const ProductPage = () => {
@@ -178,6 +179,7 @@ const ProductPage = () => {
 }
 
 export const Route = createFileRoute('/$slug')({
+  server: { middleware: [markdownMiddleware] },
   loader: async ({ params }) => {
     const data = await getSlugPageData({ data: { slug: params.slug } })
 

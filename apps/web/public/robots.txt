@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://estcequecestlasaison.fr/sitemap.xml
+Sitemap: https://www.estcequecestlasaison.fr/sitemap.xml

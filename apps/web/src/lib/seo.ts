@@ -14,6 +14,7 @@ import {
 import { getSeasonRangeLabel } from '@estcequecestlasaison/shared/season-label'
 import { SITE_NAME } from '@/constants/site'
 import { clientEnv } from '@/env'
+import { buildMarkdownPathname, MARKDOWN_MEDIA_TYPE } from '@/utils/markdown'
 
 const OG_IMAGE_WIDTH = 1200
 const OG_IMAGE_HEIGHT = 630
@@ -26,9 +27,10 @@ type SeoParams = {
   imageAlt?: string
   keywords?: string
   pathname?: string
+  hasMarkdown?: boolean
 }
 
-function buildUrl(pathname: string) {
+export function buildUrl(pathname: string) {
   try {
     return new URL(pathname, clientEnv.VITE_SITE_URL).href
   } catch {
@@ -52,7 +54,8 @@ export function seo({
   keywords,
   image,
   imageAlt,
-  pathname = '/'
+  pathname = '/',
+  hasMarkdown = false
 }: SeoParams) {
   const url = buildUrl(pathname)
   const ogImage = buildOgImageUrl(image)
@@ -89,7 +92,16 @@ export function seo({
   const meta = [...baseMeta, ...descriptionMeta, ...keywordsMeta]
   const links = [
     { rel: 'canonical', href: url },
-    { rel: 'alternate', hrefLang: 'fr', href: url }
+    { rel: 'alternate', hrefLang: 'fr', href: url },
+    ...(hasMarkdown
+      ? [
+          {
+            rel: 'alternate',
+            type: MARKDOWN_MEDIA_TYPE,
+            href: buildUrl(buildMarkdownPathname(pathname))
+          }
+        ]
+      : [])
   ]
 
   return { meta, links }
@@ -184,6 +196,7 @@ export function produceSeo({ produce, month }: ProduceSeoParams) {
     description: `${descriptionParts.join('. ')}.`,
     keywords: `${produce.name.toLowerCase()}, saison ${produce.name.toLowerCase()}, est-ce que c'est la saison ${produce.name.toLowerCase()}, ${typeLabel} de saison, calendrier saisonnalité ${produce.name.toLowerCase()}`,
     pathname: `/${produce.slug}`,
+    hasMarkdown: true,
     image: `/images/og/${produce.slug}.png`,
     imageAlt: `${produce.name} - ${typeLabel} de saison`
   })

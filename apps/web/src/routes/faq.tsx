@@ -4,6 +4,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { SiteHeader } from '@/components/site-header'
 import { FAQ_ITEMS } from '@/constants/faq'
 import { seo } from '@/lib/seo'
+import { markdownMiddleware } from '@/server/markdown.middleware'
 
 type FaqRichAnswers = Partial<
   Record<(typeof FAQ_ITEMS)[number]['id'], React.ReactNode>
@@ -180,11 +181,19 @@ const FAQ_RICH_ANSWERS: FaqRichAnswers = {
   ),
   'application-mobile': (
     <>
-      Oui, une <strong>application mobile</strong> pour{' '}
-      <strong>iOS et Android</strong> est en cours de développement. Elle sera{' '}
-      <strong>100&nbsp;% gratuite</strong>, sans publicité, et fonctionnera
-      entièrement <strong>hors-ligne</strong> pour consulter la saisonnalité des
-      fruits et légumes où que vous soyez.
+      Oui, l&apos;application est disponible sur l&apos;
+      <a
+        href="https://apps.apple.com/fr/app/id6761363386"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-link"
+      >
+        App Store
+      </a>{' '}
+      pour iPhone. Elle est <strong>100&nbsp;% gratuite</strong>, sans
+      publicité, et fonctionne entièrement <strong>hors-ligne</strong> pour
+      consulter la saisonnalité des fruits et légumes où que vous soyez. Une
+      version Android est prévue.
     </>
   )
 }
@@ -306,6 +315,7 @@ const FaqPage = () => {
 }
 
 export const Route = createFileRoute('/faq')({
+  server: { middleware: [markdownMiddleware] },
   head: () => {
     return seo({
       title: 'Questions fréquentes',
@@ -313,7 +323,8 @@ export const Route = createFileRoute('/faq')({
         'Retrouvez les réponses à vos questions sur estcequecestlasaison.fr\u00A0: sources des données, saisonnalité, contact et plus encore.',
       keywords:
         'faq, questions fréquentes, saisonnalité, fruits et légumes de saison, sources données',
-      pathname: '/faq'
+      pathname: '/faq',
+      hasMarkdown: true
     })
   },
   component: FaqPage

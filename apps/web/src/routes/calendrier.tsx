@@ -8,6 +8,7 @@ import {
   calendarItemListJsonLd,
   seo
 } from '@/lib/seo'
+import { markdownMiddleware } from '@/server/markdown.middleware'
 
 const CalendarPage = () => {
   return (
@@ -22,6 +23,7 @@ const CalendarPage = () => {
 }
 
 export const Route = createFileRoute('/calendrier')({
+  server: { middleware: [markdownMiddleware] },
   loader: async ({ context: { queryClient } }) => {
     return queryClient.query({
       ...calendarOptions(),
@@ -33,7 +35,7 @@ export const Route = createFileRoute('/calendrier')({
       CALENDAR_ALL_CONFIG
 
     return {
-      ...seo({ title, description, keywords, pathname }),
+      ...seo({ title, description, keywords, pathname, hasMarkdown: true }),
       scripts: [
         calendarBreadcrumbJsonLd(breadcrumbs),
         calendarItemListJsonLd({
