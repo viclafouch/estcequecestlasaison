@@ -1,79 +1,17 @@
-# AGENTS.md — Mobile
+# The app
 
-## Stack
+What it wants to be: [the app](../../knowledge/app.md). Before HeroUI Native code, read https://heroui.com/native/llms.txt.
 
-Expo + React Native + HeroUI Native + Uniwind
-
-Versions exactes → voir `package.json` ou `.claude/plan-mobile.md`
-
----
-
-## Styling — Tailwind (Uniwind) first
-
-**Règle absolue** : utiliser Tailwind (className) par défaut, comme sur le web.
-
-**Source unique pour les couleurs** : `global.css`
-
-- Couleurs solides : `@theme { --color-xxx: #hex; }`
-- Couleurs avec opacité : le modificateur Tailwind (`bg-white/85`)
-- Dégradés : `bg-linear-to-t from-black/65 to-transparent` sur une `View`
-- Variables du thème HeroUI (`--accent`) : dans `:root`, avec la même valeur en `light` et en `dark`
-- Composants tiers : `className` ne marche qu'à travers `withUniwind`. Ajouter le composant dans `constants/styled.ts` (`StyledIonicons`, `StyledImage`)
-
-**Texte sur une ligne ou dans une boîte de taille fixe** : `maxFontSizeMultiplier`, avec un plafond de `constants/font-scale.ts`. Les textes longs grandissent sans plafond.
-
-`StyleSheet` et `style={}` uniquement quand Tailwind est impossible :
-
-- Props de composants tiers (`headerTintColor`, `contentContainerStyle` de FlashList)
-- `StyleSheet.absoluteFill` sur Image/Pressable dans un `<Link asChild>`
-- Styles animés de Reanimated
-
----
-
-## Plan
-
-Voir `.claude/plan-mobile.md` pour les specs et milestones.
-
----
-
-## Docs HeroUI Native
-
-Toujours consulter avant d'utiliser :
-
-- https://heroui.com/native/llms.txt
-- https://heroui.com/native/llms-patterns.txt
-
-Importer chaque composant par son chemin (`heroui-native/button`) : `heroui-native` seul charge toute la librairie. OxLint le refuse.
-
----
-
-## Data Flow
-
-**JSON (shared) → Service Layer → Composants**
-
-Pas de server functions. Données dans le binary, 100% offline.
-
----
-
-## MCP
-
-| MCP           | Usage                         |
-| ------------- | ----------------------------- |
-| Context7      | Expo, React Native, FlashList |
-| heroui-native | Composants + theming          |
-
----
-
-## Skills
-
-| Skill          | Usage                            |
-| -------------- | -------------------------------- |
-| `/app-release` | Audit avant une release en store |
-
----
-
-## Learning
-
-`learning-mobile.md` (racine mobile) — Journal des erreurs rencontrées et limitations découvertes.
-
-**Mettre à jour ce fichier** à chaque bug, crash ou limitation Uniwind/HeroUI/RN découvert.
+- **Style with Tailwind classes, through Uniwind**, as on the site. `style` is for what a class cannot reach: a prop of a library, an animated style, an image that fills a `Link asChild`.
+- **A component that is not from React Native ignores `className` in silence**, `Image` of Expo and the icons included: wrap it with `withUniwind` in `constants/styled.ts`.
+- **A theme variable declared outside `:root` is lost in silence.** Give it the same name in `light` and in `dark`.
+- **A Tailwind `@source` that points nowhere says nothing.** HeroUI declares its own sources.
+- **The Metro config stays an ES module in TypeScript**: written as CommonJS, it is ignored in silence and every style disappears.
+- **Text in a box of fixed size takes a cap** from `constants/font-scale.ts`. Long text grows with no cap.
+- **Hermes lacks `toSorted` until React Native 0.89.** The polyfill loads first, and a route can still evaluate before it: call `toSorted` inside a component, never at module level.
+- **A list inside the native tabs takes `contentInsetAdjustmentBehavior="automatic"`**, or the tab bar hides its end.
+- **A header button on iOS 26 takes no padding**: the glass wraps it, and padding pushes the icon out.
+- **The tab bar keeps the system tint**: a saturated colour clashes with the glass.
+- **An Android tab icon shows nothing without `expo-symbols` installed.**
+- **FlashList calls its own `onScroll`**: follow the scroll with `useScrollOffset`, since a Reanimated handler crashes there.
+- **The splash screen is hidden by hand**: left to Expo Router, the white between the logo and the home lasts longer.

@@ -14,7 +14,7 @@ Run `/app-release` before every store submission. Nearly 40% of first-time submi
 
 ## Audit Process
 
-1. **Read the mobile plan** (`.claude/plan-mobile.md`) to understand current state
+1. **Read `knowledge/app.md`** for what the app promises and where each store stands
 2. **Scan config files** (`app.json`, `package.json`, `Info.plist`, `AndroidManifest.xml`) for missing or incorrect values
 3. **Run checklists** platform by platform (iOS, Android, universal)
 4. **Check for common Expo/React Native pitfalls** (privacy manifest, 16KB pages, etc.)
