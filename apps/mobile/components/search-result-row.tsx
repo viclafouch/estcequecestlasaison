@@ -1,11 +1,12 @@
 import React from 'react'
 import { Pressable, Text } from 'react-native'
 import { Link } from 'expo-router'
-import { cn } from 'heroui-native'
+import { cn } from 'heroui-native/utils'
 import type { Month, Produce } from '@estcequecestlasaison/shared'
 import { getDefaultProduceBadge } from '@estcequecestlasaison/shared/season-label'
 import { ProduceAvatar } from '@/components/produce-avatar'
 import { BADGE_TEXT_CLASSES } from '@/components/season-badge'
+import { FIXED_BOX_FONT_SCALE, ROW_FONT_SCALE } from '@/constants/font-scale'
 
 type SearchResultRowProps = {
   produce: Produce
@@ -21,12 +22,13 @@ export const SearchResultRow = React.memo(
         <Pressable
           className="flex-row items-center px-4 py-3.5 gap-3"
           accessibilityRole="link"
-          accessibilityLabel={produce.name}
+          accessibilityLabel={`${produce.name}, ${badge.label}`}
         >
           <ProduceAvatar slug={produce.slug} name={produce.name} size="md" />
           <Text
             className="flex-1 text-base font-medium text-black"
-            numberOfLines={1}
+            maxFontSizeMultiplier={ROW_FONT_SCALE}
+            numberOfLines={2}
           >
             {produce.name}
           </Text>
@@ -35,6 +37,7 @@ export const SearchResultRow = React.memo(
               'text-sm font-medium',
               BADGE_TEXT_CLASSES[badge.variant]
             )}
+            maxFontSizeMultiplier={FIXED_BOX_FONT_SCALE}
             numberOfLines={1}
           >
             {badge.label}

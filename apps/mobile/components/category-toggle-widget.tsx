@@ -1,8 +1,8 @@
 import React from 'react'
 import { Pressable, Text } from 'react-native'
-import { cn } from 'heroui-native'
+import { cn } from 'heroui-native/utils'
+import { FIXED_BOX_FONT_SCALE } from '@/constants/font-scale'
 import { StyledIonicons } from '@/constants/styled'
-import { squircle } from '@/constants/styles'
 
 type CategoryToggleWidgetProps = {
   label: string
@@ -19,13 +19,14 @@ export const CategoryToggleWidget = React.memo(
         accessibilityRole="checkbox"
         accessibilityState={{ checked: isEnabled }}
         accessibilityLabel={label}
+        accessibilityShowsLargeContentViewer
+        accessibilityLargeContentTitle={label}
         className={cn(
-          'flex-1 flex-row items-center rounded-2xl border px-3 gap-2',
+          'flex-1 flex-row items-center rounded-2xl border-continuous border px-3 gap-2',
           isEnabled
             ? 'bg-primary-50 border-primary-500'
             : 'bg-gray-100 border-gray-200'
         )}
-        style={squircle}
       >
         <StyledIonicons
           name={icon}
@@ -39,6 +40,7 @@ export const CategoryToggleWidget = React.memo(
             'flex-1 text-sm font-semibold',
             isEnabled ? 'text-primary-700' : 'text-gray-400'
           )}
+          maxFontSizeMultiplier={FIXED_BOX_FONT_SCALE}
           numberOfLines={1}
         >
           {label}

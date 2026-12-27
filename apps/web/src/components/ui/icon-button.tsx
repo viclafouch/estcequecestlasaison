@@ -1,4 +1,5 @@
-import type { VariantProps } from 'tailwind-variants'
+import type { VariantProps } from 'class-variance-authority'
+import { cn } from '@/lib/cn'
 import { iconButtonVariants } from './icon-button-variants'
 
 type IconButtonProps = React.ComponentProps<'button'> &
@@ -13,11 +14,11 @@ export const IconButton = ({
   return (
     <button
       type="button"
-      className={iconButtonVariants({
-        size,
-        variant,
-        class: ['focus-ring', className]
-      })}
+      className={cn(
+        iconButtonVariants({ size, variant }),
+        'focus-ring',
+        className
+      )}
       {...props}
     />
   )

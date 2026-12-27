@@ -6,7 +6,7 @@
 
 - **Web** : SEO + AdSense
 - **Mobile** : Offline, gratuit, sans pub
-- **Données** : 80 produits, JSON statique, français uniquement
+- **Données** : 86 produits, JSON statique, français uniquement
 
 ---
 
@@ -45,15 +45,17 @@ pnpm fallow      # Fallow : code mort, copies, complexité
 pnpm test        # Vitest
 ```
 
-`typescript` reste dans `apps/mobile` seul : Expo CLI 55 lit les `paths` du tsconfig avec lui.
+`typescript` reste dans `apps/mobile` seul : Expo CLI vérifie qu'il est installé, `tsrs` fait le contrôle des types.
+
+React a une seule version pour le web et le mobile, dans le `catalog` de `pnpm-workspace.yaml` : celle que demande le SDK Expo.
 
 ### Builds mobile (EAS CLI)
 
 ```bash
 cd apps/mobile
-npx eas-cli build --platform ios --profile production    # Build iOS (cloud)
-npx eas-cli build --platform android --profile production # Build Android (cloud)
-npx eas-cli submit --platform ios --latest               # Soumettre à l'App Store
+npx eas-cli@latest build --platform ios --profile production    # Build iOS (cloud)
+npx eas-cli@latest build --platform android --profile production # Build Android (cloud)
+npx eas-cli@latest submit --platform ios --latest         # Soumettre à l'App Store
 ```
 
 > Ne pas utiliser Xcode Archive local (bloqué par `com.apple.provenance` sur macOS 26).

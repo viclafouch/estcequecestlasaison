@@ -1,7 +1,13 @@
 import React from 'react'
-import { type TextInput, Keyboard, Pressable, Text, View } from 'react-native'
+import {
+  Keyboard,
+  Pressable,
+  Text,
+  type TextInputInstance,
+  View
+} from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Input } from 'heroui-native'
+import { SearchField } from 'heroui-native/search-field'
 import { getCurrentMonth, type Produce } from '@estcequecestlasaison/shared'
 import {
   getGroupedProduce,
@@ -10,7 +16,7 @@ import {
 import { FlashList, type ListRenderItemInfo } from '@shopify/flash-list'
 import { useDebouncedValue } from '@tanstack/react-pacer'
 import { SearchResultRow } from '@/components/search-result-row'
-import { StyledIonicons } from '@/constants/styled'
+import { announceOnIos } from '@/utils/announce'
 
 const DEBOUNCE_WAIT = 150
 
@@ -28,7 +34,7 @@ const handleDismissKeyboard = () => {
 
 const SearchScreen = () => {
   const insets = useSafeAreaInsets()
-  const inputRef = React.useRef<TextInput>(null)
+  const inputRef = React.useRef<TextInputInstance>(null)
   const [searchQuery, setSearchQuery] = React.useState('')
   const [debouncedQuery] = useDebouncedValue(searchQuery, {
     wait: DEBOUNCE_WAIT
@@ -54,56 +60,52 @@ const SearchScreen = () => {
   const hasNoResults = hasQuery && results.length === 0
 
   const handleClear = () => {
-    setSearchQuery('')
     inputRef.current?.focus()
   }
 
-  const hasSearchInput = searchQuery.length > 0
   const headerText = hasQuery
     ? `${results.length} résultat${results.length !== 1 ? 's' : ''}`
     : 'En saison'
+  const emptyText = `Aucun résultat pour « ${debouncedQuery.trim()} »`
+
+  React.useEffect(() => {
+    if (hasQuery) {
+      announceOnIos(hasNoResults ? emptyText : headerText)
+    }
+  }, [hasQuery, hasNoResults, emptyText, headerText])
 
   return (
-    <View className="flex-1 bg-white" style={{ paddingTop: insets.top }}>
-      <View
-        className="mx-4 mt-2 mb-3 flex-row items-center"
-        accessibilityRole="search"
+    <View
+      className="flex-1 bg-white"
+      style={{
+        paddingTop: insets.top,
+        paddingLeft: insets.left,
+        paddingRight: insets.right
+      }}
+    >
+      <SearchField
+        value={searchQuery}
+        onChange={setSearchQuery}
+        className="mx-4 mt-2 mb-3"
       >
-        <Input
-          ref={inputRef}
-          variant="secondary"
-          className="flex-1 pl-10 pr-10"
-          placeholder="Rechercher un fruit ou légume"
-          value={searchQuery}
-          onChangeText={setSearchQuery}
-          returnKeyType="search"
-          autoCorrect={false}
-          autoCapitalize="none"
-          accessibilityLabel="Rechercher un fruit ou légume"
-          accessibilityHint="Saisissez le nom d'un fruit ou légume"
-        />
-        <StyledIonicons
-          name="search"
-          size={20}
-          className="absolute left-3.5 text-muted"
-          pointerEvents="none"
-        />
-        {hasSearchInput ? (
-          <Pressable
+        <SearchField.Group>
+          <SearchField.SearchIcon />
+          <SearchField.Input
+            ref={inputRef}
+            variant="secondary"
+            placeholder="Rechercher un fruit ou légume"
+            autoCorrect={false}
+            autoCapitalize="none"
+            accessibilityLabel="Rechercher un fruit ou légume"
+            accessibilityHint="Saisissez le nom d'un fruit ou légume"
+          />
+          <SearchField.ClearButton
             onPress={handleClear}
-            className="absolute right-4"
-            hitSlop={8}
-            accessibilityRole="button"
+            hitSlop={10}
             accessibilityLabel="Effacer la recherche"
-          >
-            <StyledIonicons
-              name="close-circle"
-              size={20}
-              className="text-muted"
-            />
-          </Pressable>
-        ) : null}
-      </View>
+          />
+        </SearchField.Group>
+      </SearchField>
       {hasNoResults ? (
         <Pressable
           className="flex-1 items-center justify-center px-8"
@@ -111,7 +113,7 @@ const SearchScreen = () => {
           accessibilityLiveRegion="assertive"
         >
           <Text className="text-base text-gray-500 text-center">
-            {`Aucun résultat pour « ${debouncedQuery.trim()} »`}
+            {emptyText}
           </Text>
         </Pressable>
       ) : (

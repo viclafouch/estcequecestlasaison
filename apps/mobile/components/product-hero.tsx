@@ -1,9 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { Image } from 'expo-image'
-import { LinearGradient } from 'expo-linear-gradient'
 import { Link } from 'expo-router'
-import { cn } from 'heroui-native'
-import { useCSSVariable } from 'uniwind'
+import { cn } from 'heroui-native/utils'
 import type { Month, Produce } from '@estcequecestlasaison/shared'
 import {
   type BadgeVariant,
@@ -11,14 +9,13 @@ import {
   getSeasonDisplay
 } from '@estcequecestlasaison/shared/season-label'
 import { BADGE_DOT_CLASSES } from '@/components/season-badge'
+import { FIXED_BOX_FONT_SCALE } from '@/constants/font-scale'
 import { getProduceImage } from '@/constants/produce-images'
-
-const HERO_HEIGHT = 400
 
 const SEASON_DETAIL_CLASSES = {
   positive: 'text-season-positive',
   warning: 'text-season-warning',
-  neutral: 'text-text-on-image'
+  neutral: 'text-white/50'
 } as const satisfies Record<BadgeVariant, string>
 
 type ProductHeroProps = {
@@ -35,10 +32,9 @@ export const ProductHero = ({ produce, currentMonth }: ProductHeroProps) => {
     badge
   })
   const imageSource = getProduceImage(produce.slug)
-  const [gradientHero] = useCSSVariable(['--color-gradient-hero'])
 
   return (
-    <View className="overflow-hidden" style={styles.percentageHeightParent}>
+    <View className="h-100 overflow-hidden">
       <Link.AppleZoomTarget>
         <Image
           source={imageSource}
@@ -47,18 +43,16 @@ export const ProductHero = ({ produce, currentMonth }: ProductHeroProps) => {
           accessibilityLabel={`${produce.name}, ${typeLabel}`}
         />
       </Link.AppleZoomTarget>
-      <LinearGradient
-        colors={['transparent', String(gradientHero)]}
-        style={styles.gradient}
-      />
+      <View className="absolute inset-x-0 bottom-0 h-7/10 bg-linear-to-t from-black/70 to-transparent" />
       <View className="absolute bottom-6 left-6 right-6">
         <Text
-          className="text-[11px] font-semibold mb-1 text-text-on-image"
-          style={styles.typeLabel}
+          maxFontSizeMultiplier={FIXED_BOX_FONT_SCALE}
+          className="text-[11px] font-semibold mb-1 tracking-[2px] text-white/50"
         >
           {typeLabel}
         </Text>
         <Text
+          maxFontSizeMultiplier={FIXED_BOX_FONT_SCALE}
           className="text-[34px] font-extrabold text-white mb-2"
           accessibilityRole="header"
         >
@@ -72,12 +66,16 @@ export const ProductHero = ({ produce, currentMonth }: ProductHeroProps) => {
             )}
             importantForAccessibility="no"
           />
-          <Text className="text-[15px] font-bold text-white">
+          <Text
+            maxFontSizeMultiplier={FIXED_BOX_FONT_SCALE}
+            className="text-[15px] font-bold text-white"
+          >
             {seasonDisplay.label}
           </Text>
         </View>
         {seasonDisplay.detail ? (
           <Text
+            maxFontSizeMultiplier={FIXED_BOX_FONT_SCALE}
             className={cn(
               'text-[13px] font-medium mt-1',
               SEASON_DETAIL_CLASSES[seasonDisplay.variant]
@@ -90,19 +88,3 @@ export const ProductHero = ({ produce, currentMonth }: ProductHeroProps) => {
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  percentageHeightParent: {
-    height: HERO_HEIGHT
-  },
-  gradient: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: '70%'
-  },
-  typeLabel: {
-    letterSpacing: 2
-  }
-})

@@ -40,7 +40,7 @@ export const SeasonLegend = () => {
 
 export const PrintLegend = () => {
   return (
-    <div className="hidden items-center gap-6 mt-4 text-xs text-gray-600 print:flex">
+    <div className="mt-4 hidden items-center gap-6 text-xs text-gray-600 print:flex">
       {LEGEND_ENTRIES.map((entry) => {
         return (
           <div key={entry.label} className="flex items-center gap-1.5">

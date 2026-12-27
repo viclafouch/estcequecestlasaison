@@ -5,9 +5,19 @@ export default defineConfig({
   ...oxfmtConfig,
   ignorePatterns: [
     ...oxfmtConfig.ignorePatterns,
-    // Written by TanStack Router
-    'apps/web/src/routeTree.gen.ts',
     // Written by Uniwind
     'apps/mobile/uniwind-types.d.ts'
+  ],
+  overrides: [
+    {
+      // The theme of the web app, whose classes the mobile app does not share
+      files: ['apps/web/**'],
+      options: {
+        sortTailwindcss: {
+          stylesheet: './apps/web/src/styles.css',
+          functions: ['cn', 'cva']
+        }
+      }
+    }
   ]
 })

@@ -1,14 +1,16 @@
 import React from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { Link } from 'expo-router'
-import { cn } from 'heroui-native'
+import { cn } from 'heroui-native/utils'
 import {
   ALL_MONTHS,
   type Month,
   type Seasons,
   type SeasonStatus
 } from '@estcequecestlasaison/shared'
+import { SEASON_STATUS_LABELS } from '@estcequecestlasaison/shared/season-label'
 import { ProduceAvatar } from '@/components/produce-avatar'
+import { ROW_FONT_SCALE } from '@/constants/font-scale'
 import { SEASON_DOT_STYLES } from '@/constants/season'
 
 type CalendarRowProps = {
@@ -29,12 +31,13 @@ export const CalendarRow = React.memo(
         <Pressable
           className="flex-row items-center px-4 py-3.5 gap-3"
           accessibilityRole="link"
-          accessibilityLabel={name}
+          accessibilityLabel={`${name}, ${SEASON_STATUS_LABELS[getSeasonStatus(seasons, currentMonth)]}`}
         >
           <ProduceAvatar slug={slug} name={name} size="sm" />
           <Text
             className="flex-1 text-sm font-medium text-black"
-            numberOfLines={1}
+            maxFontSizeMultiplier={ROW_FONT_SCALE}
+            numberOfLines={2}
           >
             {name}
           </Text>

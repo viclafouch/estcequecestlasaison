@@ -1,19 +1,20 @@
 import React from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { cn } from 'heroui-native'
+import { Text, View } from 'react-native'
+import { cn } from 'heroui-native/utils'
 import {
   type Month,
   type Produce,
   type SeasonStatus,
   ALL_MONTHS,
+  getMonthName,
   getShortMonthName
 } from '@estcequecestlasaison/shared'
 import {
   getSeasonRangeLabel,
   SEASON_STATUS_LABELS
 } from '@estcequecestlasaison/shared/season-label'
+import { FIXED_BOX_FONT_SCALE } from '@/constants/font-scale'
 import { SEASON_DOT_STYLES } from '@/constants/season'
-import { squircle } from '@/constants/styles'
 
 type SeasonCalendarProps = {
   produce: Produce
@@ -78,12 +79,16 @@ export const SeasonCalendar = ({
           return (
             <View
               key={month}
-              className={cn('items-center gap-1.5 rounded-2xl py-3', bgClass)}
-              style={[styles.calendarCell, squircle]}
+              className={cn(
+                'w-[23%] items-center gap-1.5 rounded-2xl border-continuous py-3',
+                bgClass
+              )}
+              accessible
               accessibilityRole="text"
-              accessibilityLabel={`${getShortMonthName(month)} - ${SEASON_STATUS_LABELS[seasonType]}`}
+              accessibilityLabel={`${getMonthName(month)} - ${SEASON_STATUS_LABELS[seasonType]}`}
             >
               <Text
+                maxFontSizeMultiplier={FIXED_BOX_FONT_SCALE}
                 className={cn('text-xs font-semibold uppercase', textClass)}
               >
                 {getShortMonthName(month)}
@@ -115,9 +120,3 @@ export const SeasonCalendar = ({
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  calendarCell: {
-    width: '23%'
-  }
-})

@@ -34,37 +34,37 @@
     "lint:fix": "oxlint --fix && oxfmt",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "fallow": "fallow && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow security",
+    "fallow": "fallow --skip-analyses health && fallow health --css --complexity --format compact && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow security",
     "test": "vitest run",
     "generate-images": "node --env-file=.env.local scripts/generate-images.ts",
     "optimize-images": "node scripts/optimize-images.ts",
     "generate-og": "node scripts/generate-og-images.ts"
   },
   "dependencies": {
-    "@tanstack/ai": "^0.3.0",
-    "@tanstack/ai-gemini": "^0.3.2"
+    "@tanstack/ai": "^1.16.0",
+    "@tanstack/ai-gemini": "^1.8.0"
   },
   "devDependencies": {
-    "@tanstack/eslint-plugin-query": "^5.108.9",
-    "@tanstack/eslint-plugin-router": "^1.163.0",
+    "@tanstack/eslint-plugin-query": "^5.108.10",
+    "@tanstack/eslint-plugin-router": "^1.163.1",
     "@types/node": "^26.6.12",
-    "@viclafouch/fallow-config": "^1.1.0",
-    "@viclafouch/oxc-config": "^5.0.0",
-    "@viclafouch/tsconfig": "^1.0.0",
+    "@viclafouch/fallow-config": "^1.2.0",
+    "@viclafouch/oxc-config": "^6.0.0",
+    "@viclafouch/tsconfig": "^2.0.0",
     "eslint-plugin-react-native": "^5.0.0",
     "fallow": "~4.0.1",
     "lefthook": "^2.3.3",
     "oxfmt": "~0.84.0",
     "oxlint": "~1.99.0",
-    "satori": "^0.19.1",
-    "sharp": "^0.34.5",
+    "satori": "^0.67.1",
+    "sharp": "^0.35.6",
     "tsrs": "^7.1.0",
     "vitest": "^5.1.2"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.30.1",
+      "version": "12.31.0",
       "onFail": "download"
     }
   },

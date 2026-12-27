@@ -16,7 +16,7 @@ import { produceSeo } from '@/lib/seo'
 import { getSlugPageData } from '@/server/produce.functions'
 
 const ProductPage = () => {
-  const { produce, relatedProduce, currentMonth, jsonLd, alternatives } =
+  const { produce, relatedProduce, currentMonth, alternatives } =
     Route.useLoaderData()
   const [isDetailsExpanded, setIsDetailsExpanded] = React.useState(false)
 
@@ -31,22 +31,12 @@ const ProductPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <SiteHeader />
-      {jsonLd.map((schema) => {
-        return (
-          <script
-            key={schema}
-            type="application/ld+json"
-            // oxlint-disable-next-line react/no-danger -- the JSON-LD is serialized from our own data, and React has no other way to fill a script
-            dangerouslySetInnerHTML={{ __html: schema }}
-          />
-        )
-      })}
       <main
         id="main-content"
         className="mx-auto max-w-7xl space-y-12 overflow-x-clip px-6 pt-8 pb-24 md:pt-12 md:pb-20"
       >
         <section className="flex flex-col gap-6 md:grid md:grid-cols-[1fr_2fr] md:items-stretch md:gap-12">
-          <div className="aspect-square w-full max-w-125 self-center overflow-hidden rounded-3xl bg-gray-100 md:aspect-auto md:max-w-none md:w-auto md:self-stretch">
+          <div className="aspect-square w-full max-w-125 self-center overflow-hidden rounded-3xl bg-gray-100 md:aspect-auto md:w-auto md:max-w-none md:self-stretch">
             <ProduceImage
               produce={produce}
               altSuffix={`${typeLabel} de saison`}
@@ -62,7 +52,7 @@ const ProductPage = () => {
               </h1>
               <p className="text-sm text-gray-500">{typeLabel}</p>
             </div>
-            <div className="flex flex-col items-center gap-1 md:flex-row md:items-center md:gap-2.5 md:justify-start">
+            <div className="flex flex-col items-center gap-1 md:flex-row md:items-center md:justify-start md:gap-2.5">
               <div className="flex items-center gap-2.5">
                 <span
                   className={`size-3 shrink-0 ${SEASON_DOT_STYLES[BADGE_VARIANT_TO_SEASON[seasonDisplay.variant]].className}`}
@@ -82,7 +72,7 @@ const ProductPage = () => {
                   </span>
                   <span
                     data-variant={seasonDisplay.variant}
-                    className="text-sm font-medium text-gray-500 md:text-base data-[variant=positive]:text-primary-700 data-[variant=warning]:text-warning-600 data-[variant=neutral]:text-gray-500"
+                    className="text-sm font-medium text-gray-500 data-[variant=neutral]:text-gray-500 data-[variant=positive]:text-primary-700 data-[variant=warning]:text-warning-600 md:text-base"
                   >
                     {seasonDisplay.detail}
                   </span>
@@ -136,7 +126,6 @@ const ProductPage = () => {
               <ChevronDown
                 className="size-4 transition-transform data-expanded:rotate-180"
                 data-expanded={isDetailsExpanded || undefined}
-                aria-hidden="true"
               />
             </button>
             <dl
@@ -205,10 +194,15 @@ export const Route = createFileRoute('/$slug')({
       }
     }
 
-    return produceSeo({
-      produce: loaderData.produce,
-      month: loaderData.currentMonth
-    })
+    return {
+      ...produceSeo({
+        produce: loaderData.produce,
+        month: loaderData.currentMonth
+      }),
+      scripts: loaderData.jsonLd.map((schema) => {
+        return { type: 'application/ld+json', children: schema }
+      })
+    }
   },
   notFoundComponent: NotFound,
   component: ProductPage

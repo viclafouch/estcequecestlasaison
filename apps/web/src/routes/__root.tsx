@@ -8,10 +8,12 @@ import {
 /// <reference types="vite/client" />
 import { Footer } from '@/components/footer'
 import { NotFound } from '@/components/not-found'
+import { SearchProvider } from '@/components/search-provider'
 import { WEBSITE_JSON_LD } from '@/constants/json-ld'
 import { SITE_DOMAIN, SITE_NAME, THEME_COLOR } from '@/constants/site'
-import { SearchProvider } from '@/hooks/use-search'
 import appCss from '@/styles.css?url'
+
+const CDN_CACHE_FOR_ONE_HOUR = 'public, max-age=0, s-maxage=3600'
 
 type RootDocumentProps = {
   children: React.ReactNode
@@ -21,11 +23,6 @@ const RootDocument = ({ children }: RootDocumentProps) => {
   return (
     <html lang="fr">
       <head>
-        <script
-          type="application/ld+json"
-          // oxlint-disable-next-line react/no-danger -- the JSON-LD is serialized from our own data, and React has no other way to fill a script
-          dangerouslySetInnerHTML={{ __html: WEBSITE_JSON_LD }}
-        />
         <HeadContent />
       </head>
       <body>
@@ -108,8 +105,12 @@ export const Route = createRootRouteWithContext<{
           href: '/apple-touch-icon.png'
         },
         { rel: 'manifest', href: '/site.webmanifest' }
-      ]
+      ],
+      scripts: [{ type: 'application/ld+json', children: WEBSITE_JSON_LD }]
     }
+  },
+  headers: () => {
+    return { 'Cache-Control': CDN_CACHE_FOR_ONE_HOUR }
   },
   shellComponent: RootDocument,
   notFoundComponent: NotFound,

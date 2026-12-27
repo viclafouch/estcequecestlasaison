@@ -17,7 +17,6 @@ const MONTH_NUMBERS = {
   december: 12
 } as const satisfies Record<string, Month>
 
-const SHORT_MONTH_NAME_LENGTH = 3
 const REFERENCE_YEAR = 2024
 
 export const ALL_MONTHS = Object.values(MONTH_NUMBERS)
@@ -61,6 +60,9 @@ export function getNextMonth(month: Month) {
   return toMonth(month === MONTHS_IN_YEAR ? 1 : month + 1)
 }
 
+const SHORT_MONTH_NAME_FORMATTER = new Intl.DateTimeFormat('fr-FR', {
+  month: 'short'
+})
 const MONTH_NAME_CACHE = new Map<Month, string>()
 const MONTH_NAME_FORMATTER = new Intl.DateTimeFormat('fr-FR', { month: 'long' })
 
@@ -80,5 +82,7 @@ export function getMonthName(month: Month) {
 }
 
 export function getShortMonthName(month: Month) {
-  return getMonthName(month).slice(0, SHORT_MONTH_NAME_LENGTH)
+  return SHORT_MONTH_NAME_FORMATTER.format(
+    new Date(REFERENCE_YEAR, month - 1, 1)
+  )
 }

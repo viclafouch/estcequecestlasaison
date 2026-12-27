@@ -1,4 +1,5 @@
 export * from './helpers/date'
 export * from './helpers/season'
 export * from './helpers/share'
+export * from './helpers/text'
 export type * from './types'

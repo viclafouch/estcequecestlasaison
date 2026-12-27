@@ -77,7 +77,7 @@ export const ProduceCarousel = ({
               disabled={!canScrollLeft}
               aria-label="Défiler vers la gauche"
             >
-              <ChevronLeft aria-hidden="true" className="size-4" />
+              <ChevronLeft className="size-4" />
             </IconButton>
             <IconButton
               size="sm"
@@ -88,7 +88,7 @@ export const ProduceCarousel = ({
               disabled={!canScrollRight}
               aria-label="Défiler vers la droite"
             >
-              <ChevronRight aria-hidden="true" className="size-4" />
+              <ChevronRight className="size-4" />
             </IconButton>
           </div>
         ) : null}
@@ -99,7 +99,7 @@ export const ProduceCarousel = ({
           aria-label={`${title}, défilable horizontalement`}
           // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the keyboard scrolls the region only once it takes the focus
           tabIndex={0}
-          className="focus-ring scrollbar-hide flex snap-x snap-mandatory gap-2 overflow-x-auto scroll-px-6 px-6 sm:gap-3"
+          className="focus-ring scrollbar-hide flex snap-x snap-mandatory scroll-px-6 gap-2 overflow-x-auto px-6 sm:gap-3"
         >
           {produceList.map((produce, index) => {
             return (

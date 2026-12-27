@@ -1,20 +1,27 @@
 import React from 'react'
-import { Pressable, ScrollView, Share, Text, View } from 'react-native'
+import {
+  Platform,
+  Pressable,
+  ScrollView,
+  Share,
+  Text,
+  View
+} from 'react-native'
 import { Stack, useLocalSearchParams } from 'expo-router'
 import { isAvailableAsync, requestReview } from 'expo-store-review'
-import { Surface } from 'heroui-native'
+import { Surface } from 'heroui-native/surface'
 import {
   getShareText,
   matchIsInSeason,
   SITE_DOMAIN
 } from '@estcequecestlasaison/shared'
 import { getProductBySlug } from '@estcequecestlasaison/shared/services'
-import Ionicons from '@expo/vector-icons/Ionicons'
+import { Ionicons } from '@react-native-vector-icons/ionicons/static'
 import { ProduceCarousel } from '@/components/produce-carousel'
 import { ProductHero } from '@/components/product-hero'
 import { SeasonAlternatives } from '@/components/season-alternatives'
 import { SeasonCalendar } from '@/components/season-calendar'
-import { HAS_TOOLBAR_SUPPORT } from '@/constants/styles'
+import { ROW_FONT_SCALE } from '@/constants/font-scale'
 import { saveLastViewedSlug } from '@/utils/last-viewed'
 import {
   recordReviewRequest,
@@ -22,11 +29,24 @@ import {
   trackProductView
 } from '@/utils/review-tracker'
 
+const HAS_NATIVE_TOOLBAR = Platform.OS === 'ios'
+
 async function requestReviewWhenAvailable() {
   const isAvailable = await isAvailableAsync()
 
-  if (isAvailable) {
-    void requestReview()
+  if (!isAvailable) {
+    return
+  }
+
+  const isAsked = await requestReview()
+    .then(() => {
+      return true
+    })
+    .catch(() => {
+      return false
+    })
+
+  if (isAsked) {
     recordReviewRequest()
   }
 }
@@ -45,15 +65,20 @@ const NotFoundScreen = () => {
 const ProductScreen = () => {
   const { slug } = useLocalSearchParams<{ slug: string }>()
   const data = getProductBySlug({ slug })
+  const isKnownProduct = Boolean(data)
 
   React.useEffect(() => {
+    if (!isKnownProduct) {
+      return
+    }
+
     trackProductView(slug)
     saveLastViewedSlug(slug)
 
     if (shouldRequestReview()) {
       void requestReviewWhenAvailable()
     }
-  }, [slug])
+  }, [slug, isKnownProduct])
 
   if (!data) {
     return <NotFoundScreen />
@@ -91,18 +116,24 @@ const ProductScreen = () => {
           <View className="px-4 gap-3">
             <View className="flex-row gap-3">
               <Surface variant="secondary" className="flex-1 gap-1">
-                <Text className="text-xs font-medium text-gray-500">
+                <Text
+                  maxFontSizeMultiplier={ROW_FONT_SCALE}
+                  className="text-xs font-medium text-gray-600"
+                >
                   Calories
                 </Text>
                 <Text className="text-base font-semibold text-black">
                   {produce.nutrition.calories}{' '}
-                  <Text className="text-xs font-normal text-gray-500">
+                  <Text className="text-xs font-normal text-gray-600">
                     kcal
                   </Text>
                 </Text>
               </Surface>
               <Surface variant="secondary" className="flex-1 gap-1">
-                <Text className="text-xs font-medium text-gray-500">
+                <Text
+                  maxFontSizeMultiplier={ROW_FONT_SCALE}
+                  className="text-xs font-medium text-gray-600"
+                >
                   Vitamines
                 </Text>
                 <Text className="text-base font-semibold text-black">
@@ -111,25 +142,25 @@ const ProductScreen = () => {
               </Surface>
             </View>
             <Surface variant="secondary" className="gap-1">
-              <Text className="text-xs font-medium text-gray-500">Origine</Text>
+              <Text className="text-xs font-medium text-gray-600">Origine</Text>
               <Text className="text-sm font-medium text-black">
                 {produce.origin}
               </Text>
             </Surface>
             <Surface variant="secondary" className="gap-1">
-              <Text className="text-xs font-medium text-gray-500">
+              <Text className="text-xs font-medium text-gray-600">
                 Conservation
               </Text>
               <Text className="text-sm text-black">{produce.conservation}</Text>
             </Surface>
             <Surface variant="secondary" className="gap-1">
-              <Text className="text-xs font-medium text-gray-500">
+              <Text className="text-xs font-medium text-gray-600">
                 Bien choisir
               </Text>
               <Text className="text-sm text-black">{produce.buyingTip}</Text>
             </Surface>
             <Surface variant="secondary" className="gap-1">
-              <Text className="text-xs font-medium text-gray-500">
+              <Text className="text-xs font-medium text-gray-600">
                 Bienfaits
               </Text>
               <Text className="text-sm text-black">
@@ -154,14 +185,14 @@ const ProductScreen = () => {
           headerTransparent: true,
           headerShadowVisible: false,
           headerTintColor: '#FFFFFF',
-          headerRight: HAS_TOOLBAR_SUPPORT
+          headerRight: HAS_NATIVE_TOOLBAR
             ? undefined
             : // oxlint-disable-next-line react/no-unstable-nested-components -- React Navigation calls headerRight as a function, it never mounts it as a component
               () => {
                 return (
                   <Pressable
                     onPress={handleShare}
-                    hitSlop={8}
+                    hitSlop={11}
                     accessibilityRole="button"
                     accessibilityLabel={`Partager ${produce.name}`}
                   >
@@ -171,7 +202,7 @@ const ProductScreen = () => {
               }
         }}
       />
-      {HAS_TOOLBAR_SUPPORT ? (
+      {HAS_NATIVE_TOOLBAR ? (
         <Stack.Toolbar placement="right">
           <Stack.Toolbar.Button
             icon="square.and.arrow.up"

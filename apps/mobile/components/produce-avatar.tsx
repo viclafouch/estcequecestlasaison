@@ -1,45 +1,25 @@
 import React from 'react'
-import { Image } from 'expo-image'
+import { cn } from 'heroui-native/utils'
 import { getProduceImage } from '@/constants/produce-images'
+import { StyledImage } from '@/constants/styled'
 
 type ProduceAvatarProps = {
   slug: string
   name: string
-  size?: 'sm' | 'md' | 'lg'
+  size: 'sm' | 'md'
 }
 
-const SIZE_MAP = {
-  sm: 32,
-  md: 48,
-  lg: 64
-} as const satisfies Record<NonNullable<ProduceAvatarProps['size']>, number>
-
-const createAvatarStyle = (dimension: number) => {
-  return {
-    width: dimension,
-    height: dimension,
-    borderRadius: dimension / 2
-  }
-}
-
-const SIZE_STYLES = {
-  sm: createAvatarStyle(SIZE_MAP.sm),
-  md: createAvatarStyle(SIZE_MAP.md),
-  lg: createAvatarStyle(SIZE_MAP.lg)
-} as const satisfies Record<
-  keyof typeof SIZE_MAP,
-  ReturnType<typeof createAvatarStyle>
->
+const SIZE_CLASSES = {
+  sm: 'size-8',
+  md: 'size-12'
+} as const satisfies Record<ProduceAvatarProps['size'], string>
 
 export const ProduceAvatar = React.memo(
-  ({ slug, name, size = 'md' }: ProduceAvatarProps) => {
-    const imageSource = getProduceImage(slug)
-
+  ({ slug, name, size }: ProduceAvatarProps) => {
     return (
-      <Image
-        source={imageSource}
-        className="bg-gray-200"
-        style={SIZE_STYLES[size]}
+      <StyledImage
+        source={getProduceImage(slug)}
+        className={cn('rounded-full bg-gray-200', SIZE_CLASSES[size])}
         accessibilityLabel={name}
       />
     )

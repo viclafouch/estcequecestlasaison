@@ -4,28 +4,32 @@ packages:
 
 nodeLinker: hoisted
 
+catalog:
+  '@types/react': 19.3.4
+  react: 19.3.0
+  react-dom: 19.3.0
+
+engineStrict: true
 strictPeerDependencies: true
 
 trustPolicy: no-downgrade
 trustPolicyExcludePrune: true
-trustPolicyExclude:
-  - 'react-native-worklets@0.7.2'
-  - 'semver@6.3.1'
-
 minimumReleaseAgeStrict: true
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - '@viclafouch/*'
 
-allowBuilds:
-  '@sentry/cli': false
-  esbuild: true
-  lefthook: true
-  protobufjs: false
-  sharp: true
+permissions:
+  unused: prune
+  rules:
+    '@google/genai':
+      build: false
+    '@sentry/cli':
+      build: false
+    lefthook:
+      build: true
+    protobufjs:
+      build: false
 
 skills:
   dirs: []
-
-overrides:
-  '@tanstack/ai-gemini>@tanstack/ai:peer': '>=0.2.2'

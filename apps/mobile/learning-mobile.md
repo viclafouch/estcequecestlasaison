@@ -2,65 +2,51 @@
 
 ## Uniwind / Tailwind
 
-| Ce qui ne marche PAS                                                                      | Testé le   | Symptome                                                                                                                                                                                                   |
-| ----------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bg-white/85`, `text-white/50` (opacity modifiers)                                        | —          | Crash serializer global, TOUS les styles sautent                                                                                                                                                           |
-| `tracking-[2px]` (arbitrary tracking)                                                     | —          | Crash serializer global, meme effet                                                                                                                                                                        |
-| `h-[65%]` sur LinearGradient                                                              | —          | Hauteur 0, le gradient est invisible                                                                                                                                                                       |
-| `h-[400]` parent className + `h-[70%]` enfant                                             | —          | L'enfant ne résout pas sa hauteur (0), car Yoga ne voit pas le parent className comme contrainte                                                                                                           |
-| `className` + `style` sur LinearGradient                                                  | —          | Le positionnement ne fonctionne pas quand on mixe les deux sur LinearGradient                                                                                                                              |
-| `className="absolute top-0 right-0 bottom-0 left-0"` au lieu de `StyleSheet.absoluteFill` | 2026-02-09 | Les images et pressables deviennent invisibles (hauteur/largeur 0). Uniwind ne génère pas le meme résultat que `absoluteFill` natif. Testé sur produce-card, carousel-card, product-hero — revert immédiat |
-
-**Workaround opacité** : `color-mix(in oklab, ...)` dans `global.css`. HeroUI l'utilise en interne pour `-soft`.
+| Erreur | Cause | Fix |
+| --- | --- | --- |
+| `className` sans effet sur `Image` d'expo-image ou sur Ionicons | Ce ne sont pas des composants React Native : Uniwind ne les connaît pas | `withUniwind(Composant)` dans `constants/styled.ts` |
+| Une classe absente sans aucun message | Tailwind ne dit rien quand un `@source` pointe un dossier qui n'existe pas | HeroUI déclare ses propres sources depuis la 1.0.8 : ne pas ajouter de `@source` |
 
 ## Uniwind / CSS Variables
 
-| Erreur                                 | Cause                                                                      | Fix                                                                                                            |
-| -------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| "Theme dark is missing variable --xxx" | Variables `@layer theme` dans `@variant light` uniquement                  | Uniwind exige les memes variables dans TOUS les variants. Dupliquer dans `@variant dark` meme si memes valeurs |
-| `useCSSVariable` retourne undefined    | La variable n'est référencée nulle part (ni className, ni `@theme static`) | Déclarer dans `@theme inline static` pour que Uniwind la conserve au build sans tree-shaking                   |
+| Erreur | Cause | Fix |
+| --- | --- | --- |
+| Une variable du thème est vide, sans message | Depuis Uniwind 1.12, une variable hors de `:root` est perdue | `@layer theme { :root { @variant light { … } @variant dark { … } } }`, les mêmes variables dans les deux |
 
 ## Metro
 
-| Erreur                                                               | Cause                                                                                                                     | Fix                                                                                                             |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Tous les styles Uniwind/Tailwind disparaissent d'un coup             | `metro.config.js` avec `"type": "module"` dans package.json → `module.exports` ignoré silencieusement → Metro recoit `{}` | Écrire `metro.config.ts` avec `export default`                                                                  |
-| `Unable to resolve module expo-router/entry` en monorepo pnpm        | pnpm utilise des symlinks isolés (`.pnpm/`) que Metro ne résout pas correctement                                          | Ajouter `.npmrc` avec `node-linker=hoisted` à la racine + clean install (`rm -rf node_modules && pnpm install`) |
-| Watchman `Operation not permitted` sur node_modules                  | Watchman n'a pas Full Disk Access sur macOS                                                                               | Réglages Système → Confidentialité → Accès complet au disque → ajouter `/opt/homebrew/bin/watchman`             |
-| `.watchmanconfig` avec `"ignore_dirs": ["node_modules"]` casse Metro | Metro a besoin de Watchman pour résoudre les modules dans node_modules                                                    | `.watchmanconfig` doit être `{}` (vide) — ne jamais ignorer node_modules                                        |
+| Erreur | Cause | Fix |
+| --- | --- | --- |
+| Tous les styles Uniwind/Tailwind disparaissent d'un coup | `metro.config.js` avec `"type": "module"` dans package.json → `module.exports` ignoré silencieusement → Metro reçoit `{}` | Écrire `metro.config.ts` avec `export default` |
 
 ## Hermes (moteur JS React Native)
 
 | Erreur                                    | Cause                                                               | Fix                                                                                                |
 | ----------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `toSorted is not a function`              | Hermes ne supporte pas ES2023 (`toSorted`, `toReversed`, etc.)      | Polyfill dans `polyfills.ts`, importé en premier dans root `_layout.tsx`                           |
+| `toSorted is not a function`              | Il ne manque que `toSorted` à Hermes, `toReversed` et `toSpliced` y sont. React Native 0.89 (SDK 59) l'ajoute | Polyfill dans `polyfills.ts`, importé en premier dans root `_layout.tsx`                           |
 | Polyfill pas chargé dans certaines routes | Expo Router peut évaluer les modules enfants avant le layout parent | Ne JAMAIS appeler `toSorted` au module-level (hors composant). Toujours dans le corps du composant |
 
-## HeroUI Native (v1.0.0)
+## HeroUI Native
 
-**Migration beta.13 → v1.0.0 effectuée le 2026-03-29.**
+| Fait | Détail |
+| --- | --- |
+| Bleu de HeroUI sur le curseur et l'anneau des champs | `--accent` vaut le vert de la marque dans `global.css` |
+| `Separator` | Remplacé par une `View` (`h-px bg-gray-100`) |
+| Texte système très grand | `textProps.maxFontSizeMultiplier` du provider ne couvre ni `Tabs.Label` ni les textes de l'app : ils portent leur propre plafond, pris dans `constants/font-scale.ts` |
 
-| Composant / Changement                     | Détail                                                                                        | Statut                                            |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `Avatar` / `Avatar.Image` crash Reanimated | Corrigé en RC-3 (`combineStyles` fix)                                                         | **À re-tester**                                   |
-| `Button variant="ghost"` crash colorKit    | Issue #262 fermée en RC-3                                                                     | **À re-tester**                                   |
-| `animation="disable-all"` workaround       | Bugs animations corrigés RC-1 à RC-3 — workaround **retiré**                                  | **Fait**                                          |
-| `Separator` bordures visibles              | Theme surface refactor RC-1 a changé les styles par défaut                                    | **Remplacé par View natif** (`h-px bg-gray-100`)  |
-| `Accordion variant="surface"` bordures     | Même cause (theme surface refactor)                                                           | **Fixé** avec `className="border-0"`              |
-| `isBottomSheetAware` supprimé de Input     | Utiliser `useBottomSheetAwareHandlers` hook                                                   | Non impacté (pas d'Input dans BottomSheet)        |
-| Button feedback API refactoré              | `pressableFeedbackVariant` → `feedbackVariant` + `animation`                                  | Non impacté (props non utilisées)                 |
-| `SearchField` nouveau composant            | `pl-9` interne ne surcharge pas `px-3` de Input dans Uniwind → icône chevauche le placeholder | **Non adopté** (bug Uniwind, garder Input custom) |
+## Expo UI
 
-**Nouveaux composants disponibles (non adoptés)** : `Alert`, `ListGroup`, `Slider`, `TagGroup`, `Menu`, `SubMenu`, `InputGroup`, `InputField`, `LinkButton`
+| Fait | Détail |
+| --- | --- |
+| Panneau du mois | `BottomSheet` et `RNHostView` de `@expo/ui` : le verre d'iOS 26 est celui du système, une couleur de fond le remplacerait |
 
 ## Expo Image
 
-| Fait                                                         | Detail                                                                                                       |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `className` fonctionne sur `Image` d'expo-image              | Parce que `ImageProps extends ViewProps` et Uniwind augmente `ViewProps` avec `className`                    |
-| `StyleSheet.absoluteFill` obligatoire pour remplir un parent | `className="absolute top-0 right-0 bottom-0 left-0"` ne fonctionne PAS (testé 2026-02-09, images invisibles) |
+| Fait | Détail |
+| --- | --- |
+| `className` ne marche pas sur `Image` | Utiliser `StyledImage` de `constants/styled.ts`, ou `StyleSheet.absoluteFill` pour remplir un parent |
 
-## NativeTabs (expo-router/unstable-native-tabs)
+## NativeTabs (expo-router/native-tabs)
 
 | Fait                                                                      | Detail                                                                                                                                                                                   |
 | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -68,30 +54,21 @@
 | NativeTabs ne gere pas les headers                                        | Il faut imbriquer un `<Stack>` dans chaque onglet qui a un header (ex: `index/_layout.tsx` avec `Stack.Screen`)                                                                          |
 | `headerRightContainerStyle` n'existe pas sur NativeStackNavigationOptions | Prop specifique a `@react-navigation/bottom-tabs`. Mettre le padding directement sur le composant headerRight                                                                            |
 | `react-native/no-raw-text` et `NativeTabs.Trigger.Label`                  | Ajouter `'NativeTabs.Trigger.Label'` au `skip` de la regle OxLint                                                                                                                        |
-| iOS 26 liquid glass trop transparent par défaut                           | Ajouter `blurEffect="systemThickMaterial"` + `disableTransparentOnScrollEdge` sur `<NativeTabs>`                                                                                         |
+| `blurEffect` et `disableTransparentOnScrollEdge` | Ils n'agissent que sur iOS 18 et avant : sur iOS 26 le verre du système reste seul maître |
 | iOS 26 header buttons : padding interdit                                  | Le header liquid glass wrap les boutons dans un pill natif. `className="pr-4"` sur le Pressable pousse l'icône hors du pill → ne PAS ajouter de padding sur les composants `headerRight` |
 | iOS 26 `tintColor` sur tab bar                                            | Les couleurs saturées (emerald #10b981) clashent avec le liquid glass qui capte les tons du contenu. Mieux : ne pas set `tintColor` (bleu système adaptatif)                             |
 | `contentInsetAdjustmentBehavior="automatic"` obligatoire                  | Toutes les FlashList dans NativeTabs doivent l'avoir, sinon le contenu est masqué par la tab bar flottante                                                                               |
-| `expo-image` + `sf:info.circle` invisible                                 | La syntaxe `source={{ uri: 'sf:...' }}` ne fonctionne pas sans `expo-symbols` installé. Rester sur Ionicons pour les icônes dans les headers                                             |
+| Icônes `md` des onglets (Android) | Rien ne s'affiche sans `expo-symbols` installé |
 
 ## FlashList v2 + Reanimated
 
-| Erreur                                                         | Cause                                                                                                                                            | Fix                                                                                                                                                                                |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `_c.call is not a function` au scroll                          | `useAnimatedScrollHandler` retourne un worklet que FlashList v2 appelle via `.call()` dans RecyclerView.js — les worklets n'ont pas de `.call()` | Ne PAS utiliser `useAnimatedScrollHandler` ni `renderScrollComponent={Animated.ScrollView}` avec FlashList v2. Utiliser un plain `onScroll` JS qui set `scrollY.value` directement |
-| `_c.call is not a function` même après extraction module-level | Le React Compiler transforme aussi les refs passées en props et les worklets                                                                     | Ajouter `'use no memo'` au composant qui utilise le scroll handler (la regle `react-hooks/immutability` n'existe pas dans OxLint, pas besoin de disable)                           |
-| `react-hooks/immutability` sur `scrollY.value = ...`           | Le React Compiler flag les mutations de valeurs retournées par des hooks (`useSharedValue`)                                                      | Regle absente dans OxLint — les SharedValue sont conçues pour être mutées, pas de disable necessaire                                                                               |
+| Erreur | Cause | Fix |
+| --- | --- | --- |
+| `_c.call is not a function` au scroll | FlashList v2 appelle lui-même son `onScroll`, et le worklet de `useAnimatedScrollHandler` ne s'appelle pas depuis JavaScript | `useScrollOffset(listRef)` avec un `useAnimatedRef` : il écoute la vue native, sans passer de prop |
 
-## React Compiler + Reanimated
+## Écran de lancement
 
-| Erreur                                                       | Cause                                                                      | Fix                                                                                       |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `'use no memo'` ne supprime pas l'erreur du linter           | `'use no memo'` opt-out le TRANSFORM du compiler, pas les règles du linter | Combiner `'use no memo'` (runtime) + `oxlint-disable-next-line` (lint) si la regle existe |
-| Le compiler essaie de mémoiser `Animated.ScrollView` en prop | Le compiler cache les refs de composants passées en props JSX              | Extraire au module-level OU ne pas passer de composant Animated en prop du tout           |
-
-## expo-blur (BottomSheet background)
-
-| Erreur                                                | Cause                                                                                       | Fix                                                                  |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| BottomSheet rose/rouge au lieu de frosted glass       | `tint="systemMaterial"` capte les couleurs du contenu derrière (images de produits colorés) | Utiliser `tint="extraLight"` pour un frosted glass blanc neutre      |
-| `WARN Unable to get the view config for ExpoBlurView` | Module natif non inclus dans le dev build actuel                                            | Rebuild natif (`npx expo run:ios`) après installation de `expo-blur` |
+| Fait | Détail |
+| --- | --- |
+| `preventAutoHideAsync` et `hideAsync` dans `_layout.tsx` | Expo Router cache aussi l'écran tout seul, mais plus tôt : sans ces deux appels, le blanc entre le logo et l'accueil dure 0,7 s au lieu de 0,45 s (mesuré en Debug) |
+| Logo | Réglé dans le plugin `expo-splash-screen` de `app.json`. La clé `splash` n'est plus lue par le SDK 58, sans message |

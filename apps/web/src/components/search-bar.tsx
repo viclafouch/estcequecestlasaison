@@ -33,12 +33,12 @@ export const SearchBar = ({
           />
           <div className="flex flex-col text-left">
             <span className="text-sm text-gray-500">Mois</span>
-            <span className="text-base font-semibold capitalize text-gray-900">
+            <span className="text-base font-semibold text-gray-900 capitalize">
               {monthName}
             </span>
           </div>
         </button>
-        <div className="flex-1 pl-6 pr-4 md:px-6">
+        <div className="flex-1 pr-4 pl-6 md:px-6">
           <input
             id="search-produce"
             type="search"
@@ -62,7 +62,7 @@ export const SearchBar = ({
             className="m-2.5"
             aria-label="Effacer la recherche"
           >
-            <X className="size-5" aria-hidden="true" />
+            <X className="size-5" />
           </IconButton>
         ) : null}
       </div>

@@ -6,7 +6,6 @@ import {
   MONTHS_IN_YEAR,
   toMonth
 } from '@estcequecestlasaison/shared'
-import { useIsomorphicLayoutEffect } from './use-isomorphic-layout-effect'
 
 const CENTER_SET = '1'
 
@@ -97,7 +96,7 @@ export function useMonthBarScroll({
     onMonthChange(month)
   })
 
-  useIsomorphicLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     const container = scrollContainerRef.current
 
     if (!container) {

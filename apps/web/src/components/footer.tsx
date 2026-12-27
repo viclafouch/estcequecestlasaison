@@ -126,7 +126,7 @@ export const Footer = () => {
           </nav>
         </div>
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gray-200 pt-6 md:flex-row">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-600" suppressHydrationWarning>
             &copy; {getCurrentYear()} estcequecestlasaison.fr
           </p>
           <nav

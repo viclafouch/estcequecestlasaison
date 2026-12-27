@@ -3,7 +3,11 @@ import { CalendarPageContent } from '@/components/calendar-page'
 import { SiteHeader } from '@/components/site-header'
 import { CALENDAR_ALL_CONFIG } from '@/constants/calendar'
 import { calendarOptions } from '@/constants/queries'
-import { seo } from '@/lib/seo'
+import {
+  calendarBreadcrumbJsonLd,
+  calendarItemListJsonLd,
+  seo
+} from '@/lib/seo'
 
 const CalendarPage = () => {
   return (
@@ -12,8 +16,6 @@ const CalendarPage = () => {
       <CalendarPageContent
         title={CALENDAR_ALL_CONFIG.title}
         description={CALENDAR_ALL_CONFIG.description}
-        pathname={CALENDAR_ALL_CONFIG.pathname}
-        breadcrumbs={CALENDAR_ALL_CONFIG.breadcrumbs}
       />
     </div>
   )
@@ -21,18 +23,28 @@ const CalendarPage = () => {
 
 export const Route = createFileRoute('/calendrier')({
   loader: async ({ context: { queryClient } }) => {
-    await queryClient.query({
+    return queryClient.query({
       ...calendarOptions(),
       staleTime: 'static'
     })
   },
-  head: () => {
-    return seo({
-      title: CALENDAR_ALL_CONFIG.title,
-      description: CALENDAR_ALL_CONFIG.description,
-      keywords: CALENDAR_ALL_CONFIG.keywords,
-      pathname: CALENDAR_ALL_CONFIG.pathname
-    })
+  head: ({ loaderData }) => {
+    const { title, description, keywords, pathname, breadcrumbs } =
+      CALENDAR_ALL_CONFIG
+
+    return {
+      ...seo({ title, description, keywords, pathname }),
+      scripts: [
+        calendarBreadcrumbJsonLd(breadcrumbs),
+        calendarItemListJsonLd({
+          items: loaderData?.produceList ?? [],
+          listName: title,
+          pathname
+        })
+      ].map((schema) => {
+        return { type: 'application/ld+json', children: schema }
+      })
+    }
   },
   component: CalendarPage
 })

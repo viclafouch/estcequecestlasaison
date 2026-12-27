@@ -13,6 +13,7 @@ import {
   getNextMonth,
   getPreviousMonth
 } from '@estcequecestlasaison/shared'
+import { cn } from '@/lib/cn'
 import { ProduceIcon } from './icons'
 import { ProduceAvatar } from './produce-avatar'
 import { CardSection } from './ui/card-section'
@@ -42,9 +43,10 @@ const ProduceIconRow = ({ items }: ProduceIconRowProps) => {
         return (
           <div
             key={item.id}
-            className={iconButtonVariants({
-              class: 'size-8 bg-white/80 shadow-sm'
-            })}
+            className={cn(
+              iconButtonVariants({ size: 'sm' }),
+              'bg-white/80 shadow-sm'
+            )}
             title={item.name}
           >
             <ProduceAvatar
@@ -57,10 +59,10 @@ const ProduceIconRow = ({ items }: ProduceIconRowProps) => {
       })}
       {remainingCount > 0 ? (
         <div
-          className={iconButtonVariants({
-            class:
-              'size-8 bg-white/80 text-xs font-semibold text-gray-500 shadow-sm'
-          })}
+          className={cn(
+            iconButtonVariants({ size: 'sm' }),
+            'bg-white/80 text-xs font-semibold text-gray-500 shadow-sm'
+          )}
         >
           +{remainingCount}
         </div>
@@ -115,12 +117,9 @@ const SeasonChangeCard = ({
     <CardSection className={colors.card}>
       <div className="flex items-center gap-2.5">
         <div
-          className={iconButtonVariants({
-            size: 'sm',
-            class: colors.iconBadge
-          })}
+          className={cn(iconButtonVariants({ size: 'sm' }), colors.iconBadge)}
         >
-          <Icon className={colors.icon} aria-hidden="true" />
+          <Icon className={colors.icon} />
         </div>
         <span className={colors.label}>{label}</span>
       </div>
@@ -179,7 +178,7 @@ export const MonthDrawer = ({
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-0 z-50 bg-black/40" />
         <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 rounded-t-3xl bg-white focus:outline-none">
-          <div className="mx-auto w-full max-w-lg px-6 pb-8 pt-3">
+          <div className="mx-auto w-full max-w-lg px-6 pt-3 pb-8">
             <Drawer.Handle className="mx-auto mb-6 h-1 w-10 rounded-full bg-gray-200" />
             <Drawer.Description className="sr-only">
               Sélectionnez un mois pour voir les fruits et légumes de saison
@@ -195,7 +194,7 @@ export const MonthDrawer = ({
                 <ChevronLeft className="size-4 text-gray-600" />
               </IconButton>
               <div className="flex flex-col items-center gap-0.5">
-                <Drawer.Title className="text-xl font-bold capitalize text-gray-900">
+                <Drawer.Title className="text-xl font-bold text-gray-900 capitalize">
                   {monthName}
                 </Drawer.Title>
                 <p className="text-sm text-gray-600">

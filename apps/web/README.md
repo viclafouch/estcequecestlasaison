@@ -23,7 +23,7 @@ Built with server-side rendering for SEO, the site targets search queries like _
 This package is part of a [pnpm workspaces](https://pnpm.io/workspaces) monorepo. All commands must be run from the **monorepo root**.
 
 - **Node.js** 26 (see `.nvmrc` for the recommended version)
-- **pnpm** (see `packageManager` in root `package.json` for the exact version)
+- **pnpm** (see `devEngines` in root `package.json` for the exact version)
 
 ## Getting Started
 

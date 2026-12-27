@@ -1,7 +1,9 @@
 import { CalendarDays, Search } from 'lucide-react'
 import { motion } from 'motion/react'
 import type { ProduceType } from '@estcequecestlasaison/shared'
+import { useFormatForDisplay } from '@tanstack/react-hotkeys'
 import { Link } from '@tanstack/react-router'
+import { SEARCH_HOTKEY } from '@/constants/search'
 import { SITE_NAME_DISPLAY } from '@/constants/site'
 import { useSearch } from '@/hooks/use-search'
 import { cn } from '@/lib/cn'
@@ -94,6 +96,7 @@ type SiteHeaderProps = {
 
 export const SiteHeader = ({ categoryTabs }: SiteHeaderProps) => {
   const { openSearch } = useSearch()
+  const formatForDisplay = useFormatForDisplay()
 
   return (
     <header className="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-sm md:shadow-none">
@@ -133,20 +136,20 @@ export const SiteHeader = ({ categoryTabs }: SiteHeaderProps) => {
             <IconButton
               variant="ghost"
               onClick={openSearch}
-              aria-label="Rechercher (Ctrl+K)"
+              aria-label={`Rechercher (${formatForDisplay(SEARCH_HOTKEY)})`}
               className={categoryTabs ? 'md:hidden' : undefined}
             >
-              <Search className="size-5" aria-hidden="true" />
+              <Search className="size-5" />
             </IconButton>
             <Link
               to="/calendrier"
-              className={iconButtonVariants({
-                variant: 'ghost',
-                class: 'hidden md:flex'
-              })}
+              className={cn(
+                iconButtonVariants({ variant: 'ghost' }),
+                'hidden md:flex'
+              )}
               aria-label="Voir le calendrier"
             >
-              <CalendarDays className="size-5" aria-hidden="true" />
+              <CalendarDays className="size-5" />
             </Link>
             <BurgerMenu />
           </div>

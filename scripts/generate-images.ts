@@ -10,6 +10,7 @@ import type { Produce } from '#shared/types'
 
 const OUTPUT_DIR = './generated-images'
 const DELAY_MS = 2000
+const PNG_INSTEAD_OF_DEFAULT_JPEG = { mimeType: 'image/png' } as const
 
 // oxlint-disable-next-line node/no-process-env -- the CLI reads the key that `node --env-file` loads
 if (!process.env.GOOGLE_API_KEY && !process.env.GEMINI_API_KEY) {
@@ -19,7 +20,7 @@ if (!process.env.GOOGLE_API_KEY && !process.env.GEMINI_API_KEY) {
   process.exit(1)
 }
 
-const adapter = geminiImage('imagen-4.0-generate-001')
+const adapter = geminiImage('gemini-nano-banana-3')
 
 const rl = createInterface({ input: process.stdin, output: process.stdout })
 
@@ -52,26 +53,6 @@ function buildPrompt(item: Produce) {
   return `Product photography, studio shot: a single fresh ${item.name} centered on a rustic wooden cutting board. Shallow depth of field, blurred kitchen background. Only the ${item.name}, nothing else in the frame. No people, no hands, no text, no watermark. Soft natural window light from the left, clean minimalist composition, 8k resolution.`
 }
 
-async function saveImage(
-  outputPath: string,
-  image: { b64Json?: string; url?: string }
-): Promise<boolean> {
-  if (image.b64Json) {
-    await writeFile(outputPath, Buffer.from(image.b64Json, 'base64'))
-
-    return true
-  }
-
-  if (image.url) {
-    const response = await fetch(image.url)
-    await writeFile(outputPath, Buffer.from(await response.arrayBuffer()))
-
-    return true
-  }
-
-  return false
-}
-
 type GenerateUntilValidParams = {
   item: Produce
   outputPath: string
@@ -86,26 +67,23 @@ async function generateUntilValid({
   const attemptLabel = attempt > 1 ? ` (tentative ${attempt})` : ''
   console.log(`\nGENERATING ${item.name}${attemptLabel}...`)
 
-  const result = await generateImage({
+  const {
+    images: [image]
+  } = await generateImage({
     adapter,
-    prompt: buildPrompt(item)
+    prompt: buildPrompt(item),
+    threadId: item.slug,
+    size: '1:1_1K',
+    modelOptions: { imageConfig: PNG_INSTEAD_OF_DEFAULT_JPEG }
   })
-  const image = result.images[0]
 
-  if (!image) {
+  if (!image?.b64Json) {
     console.error(`  FAIL ${item.name} — pas d'image retournée`)
 
     return 'failed'
   }
 
-  const isSaved = await saveImage(outputPath, image)
-
-  if (!isSaved) {
-    console.error(`  FAIL ${item.name} — format d'image non supporté`)
-
-    return 'failed'
-  }
-
+  await writeFile(outputPath, Buffer.from(image.b64Json, 'base64'))
   console.log(`  ✓ Image sauvegardée → ${outputPath}`)
   openInPreview(outputPath)
 

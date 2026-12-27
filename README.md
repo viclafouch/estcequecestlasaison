@@ -12,11 +12,11 @@ Fruits and vegetables, static JSON data, French only.
 | Directory          | Stack                                         |
 | ------------------ | --------------------------------------------- |
 | `apps/web/`        | TanStack Start, React 19, Tailwind CSS 4      |
-| `apps/mobile/`     | Expo 55, React Native, HeroUI Native, Uniwind |
-| `packages/shared/` | Data, types, helpers (Fuse.js)           |
+| `apps/mobile/`     | Expo 58, React Native, HeroUI Native, Uniwind |
+| `packages/shared/` | Data, types, helpers (Fuse.js)                |
 | `scripts/`         | Image generation and optimization             |
 
-**Package manager**: pnpm 10 — **Node**: 26
+**Package manager**: pnpm 12 — **Node**: 26
 
 ## Deployment
 

@@ -23,10 +23,7 @@ export const CalendarToolbar = ({
   return (
     <div className="mb-4 flex flex-col gap-3 md:mb-6 md:flex-row print:hidden">
       <div className="relative md:flex-1">
-        <Search
-          className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-gray-400"
-          aria-hidden="true"
-        />
+        <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-gray-400" />
         <label
           id="calendar-search-label"
           htmlFor="calendar-search"
@@ -46,10 +43,7 @@ export const CalendarToolbar = ({
       </div>
       {selectedMonth === null ? (
         <div className="relative md:shrink-0">
-          <ArrowUpDown
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-400"
-            aria-hidden="true"
-          />
+          <ArrowUpDown className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-gray-400" />
           <label htmlFor="calendar-sort" className="sr-only">
             Trier les produits
           </label>
@@ -72,11 +66,11 @@ export const CalendarToolbar = ({
         <button
           type="button"
           onClick={onClearSelectedMonth}
-          className="focus-ring inline-flex shrink-0 self-start items-center gap-2 rounded-full bg-active-100 py-2.5 pr-3 pl-4 text-sm font-medium text-active-700"
+          className="focus-ring inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-active-100 py-2.5 pr-3 pl-4 text-sm font-medium text-active-700"
           aria-label={`Retirer le filtre ${getMonthName(selectedMonth)}`}
         >
           <span className="capitalize">{getMonthName(selectedMonth)}</span>
-          <X className="size-3.5" aria-hidden="true" />
+          <X className="size-3.5" />
         </button>
       )}
     </div>
